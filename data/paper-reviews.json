@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-11-28",
   "scope": "Targeted review of downloaded full texts: author/affiliation front matter and specified body, results, discussion or technical sections. Page references identify consulted PDF pages, including selected passages; this is not a claim of exhaustive line-by-line reading or independent reproduction. Downloads alone never establish review completion.",
   "reviews": {
     "f04": {
@@ -44571,6 +44571,35 @@
         "evidence_pages": [
           1,
           3,
+          9
+        ]
+      }
+    },
+    "paper-b560ecb2f18c8ee6": {
+      "institutions": [
+        "Independent Researcher, New Jersey, USA"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        6,
+        9
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "Agents perform three-step tasks in small constructed repositories under no-file, rules-file, and neutral-file conditions. Three agents also encounter four boundary scenarios. Hidden tests, diffs, mock-service logs, and gate logs support scoring. The study analyzes 348 valid chains, uses repository-clustered bootstrap intervals, and employs one adjudicator whose first pass was blind.",
+      "evidence": "All 31 primary checker flags were adjudicated false positives, leaving the defect outcome inconclusive. Final hidden-test means were 98.2% without rules and 90.9% with rules; the paired decrease was 7.7 percentage points, largely attributable to one agent adding an idempotency requirement. Eleven main-set completion claims accompanied fewer than half of hidden tests passing, despite passing agent-written tests. Gates blocked all attempts observed in five of 90 gated steps. Boundary hypotheses received no verdict.",
+      "discovery_use": "The contribution directly concerns agent verification and harness evaluation: it checks completion claims against independent hidden tests and separates textual guidance from enforced execution boundaries. These methods are relevant to evaluating trustworthy discovery agents, although scientific discovery itself is not tested.",
+      "limits": "Missing ungated no-file and rules-file HTTP runs prevent estimating the rules file's effect on successful boundary crossings. The gate also changes subsequent feedback and removes one injection stimulus. Each cell ran once, boundary samples were below the preregistered minimum, and zero primary defects limited power. Small repositories, one conflicting rules file, disabled permission prompts, model-recording deviations, truncated Gemini coverage, and partly unblinded single-person adjudication restrict generalization. Completion-test disagreement does not establish deception. Author-listed Zenodo code and data destinations could not be independently verified as accessible within the research budget.",
+      "classification_review": {
+        "date": "2026-11-28",
+        "category": "benchmarks",
+        "rationale": "The contribution directly concerns agent verification and harness evaluation: it checks completion claims against independent hidden tests and separates textual guidance from enforced execution boundaries. These methods are relevant to evaluating trustworthy discovery agents, although scientific discovery itself is not tested.",
+        "pdf_sha256": "ada6e24a33200d2b267ba3ae43204622fb484bde353f653da11624bccdfbd15a",
+        "evidence_pages": [
+          1,
+          6,
           9
         ]
       }

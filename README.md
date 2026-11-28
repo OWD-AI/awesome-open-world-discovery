@@ -11,8 +11,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
-  <a href="#contents"><img src="https://img.shields.io/badge/works-1377-2563eb?style=flat-square" alt="1377 curated works"></a>
-  <a href="docs/benchmarks.md"><img src="https://img.shields.io/badge/environment_profiles-315-0f766e?style=flat-square" alt="315 environment profiles"></a>
+  <a href="#contents"><img src="https://img.shields.io/badge/works-1378-2563eb?style=flat-square" alt="1378 curated works"></a>
+  <a href="docs/benchmarks.md"><img src="https://img.shields.io/badge/environment_profiles-316-0f766e?style=flat-square" alt="316 environment profiles"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/contributions-welcome-7c3aed?style=flat-square" alt="Contributions welcome"></a>
 </p>
 
@@ -20,7 +20,7 @@
   <a href="https://owd-ai.github.io/awesome-open-world-discovery/">Research observatory ↗</a> · <a href="#what-is-owd">What is OWD?</a> · <a href="#why-owd">Why this focus?</a> · <a href="#updates">Latest papers</a> · <a href="#contents">Browse the list</a> · <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
-<p align="center"><sub>Literature checked through 2026-11-27 · Papers, author blogs, code, and benchmarks</sub></p>
+<p align="center"><sub>Literature checked through 2026-11-28 · Papers, author blogs, code, and benchmarks</sub></p>
 
 <a id="what-is-owd"></a>
 
@@ -54,7 +54,7 @@ Discovery involves deciding what to investigate, gathering evidence, testing exp
 
 **[Explore the research observatory →](https://owd-ai.github.io/awesome-open-world-discovery/#updates)**
 
-The latest 10 source-checked papers from our daily monitor · Updated 2026-11-27.
+The latest 10 source-checked papers from our daily monitor · Updated 2026-11-28.
 
 Visit the website for summaries, figures, today's updates, and the full research library.
 
@@ -84,7 +84,7 @@ Visit the website for summaries, figures, today's updates, and the full research
 | 🔄 [Continual Discovery](#adaptation) | How can agents learn from ongoing investigations? | 167 |
 | 🛠️ [Discovery Systems](#systems) | How can we build reliable discovery systems? | 232 |
 | 🌱 [Open-Ended Discovery](#open_ended) | How can agents expand the scope of discovery? | 111 |
-| 📊 [Discovery Evaluation](#benchmarks) | How can we measure progress in discovery? | 306 |
+| 📊 [Discovery Evaluation](#benchmarks) | How can we measure progress in discovery? | 307 |
 
 [🔗 Related lists](#related) · [🤝 Contributing](#contributing)
 
@@ -2756,6 +2756,8 @@ versity of Science and Technology (GuangZhou); +1 institutions
   Vladimir Dobrovolskii, Ibragim Badertdinov, Alexander Golubev · Nebius
 - <a id="paper-ae4dcdb7e2625d3e"></a>**Lost in the Hallway: Benchmarking Persistent Spatial Memory Across Revisits** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.21485)* · [Paper](https://arxiv.org/abs/2611.21485)<br>
   Henry Zheng et al. · Tsinghua University; PICO; ByteDance
+- <a id="paper-b560ecb2f18c8ee6"></a>**Markdown Is Not a Firewall: four coding agents, one rules file, four boundaries** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.27112)* · [Paper](https://arxiv.org/abs/2611.27112)<br>
+  Sandeep Dhuri · Independent Researcher, New Jersey, USA
 - <a id="paper-96197faf377be404"></a>**Measuring AI Agents as Teammates with Collaborative Intelligence** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.02633)* · [Paper](https://arxiv.org/abs/2611.02633) · [Code](https://github.com/zou-group/collaborative-intelligence) · [Project](https://zou-group.github.io/collaborative-intelligence/)<br>
   Sean Wu et al. · Stanford University; MIT; University of Oxford
 - <a id="paper-b9c8ef732897ca34"></a>**Measuring and Teaching Language Model Agents to Act on Delayed Consequences** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.28158)* · [Paper](https://arxiv.org/abs/2611.28158) · [Project](https://oroagents.com/benchmarks/smb-bench) · [Dataset](https://huggingface.co/datasets/oro-agents/smb-bench) · [Code](https://github.com/ORO-AI/smb-bench)<br>

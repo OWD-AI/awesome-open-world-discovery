@@ -2,7 +2,7 @@
 
 [← Main list](../README.md) · [Structured profiles](../data/benchmarks.json)
 
-**315 usage profiles** · Updated **2026-11-27**
+**316 usage profiles** · Updated **2026-11-28**
 
 Compare environments by feedback source and interaction. Each row describes a usage mode; a single project can appear in several groups. Expand the notes below each table for sources, limitations, and training interfaces.
 
@@ -2341,6 +2341,7 @@ Agents analyze fixed real or synthetic datasets. Code and tool execution do not 
 | [Speak When You See It: Proactive Task Assistants Should Wait for Evidence, Not the Clock](#paper-ac2b1db6b490103d) | Real data | Offline data | Paper-described |
 | [Revisiting LLMs as Context Engineers](#paper-f41e96568ec9db1d) | Executed programs + evaluators | Analysis + tools | Paper-described |
 | [Who Makes the Decision? Auditing an Agentic LLM Pipeline for Illicit Cryptocurrency Transaction Monitoring](#paper-e01b4af04a3b1c9b) | Real data | Analysis + tools | Paper-described |
+| [Markdown Is Not a Firewall: four coding agents, one rules file, four boundaries](#paper-b560ecb2f18c8ee6) | Executed programs + evaluators | Computational experiments | Paper-described |
 
 <a id="discoverybench-real"></a>
 
@@ -5582,6 +5583,29 @@ Agents analyze fixed real or synthetic datasets. Code and tool execution do not 
 | Reward / evaluator | Attribution credit is used to audit decisions, not optimize agents. Agent training rewards are not established. WalletGAT uses supervised class-weighted cross-entropy. Evaluation measures decision events, actual causation, interventional Shapley credit, mediation, and detection metrics. |
 | Reset | The program can be re-executed with valid null outputs and frozen evidence. Shared seeds and byte-identical evidence support matched comparisons, but replies are not seed-reproducible across server processes. Mutable-environment checkpoint restoration is not established. |
 | Branching | All component coalitions are enumerated for the small pipelines. Score injections, alternate component outputs, and crossed judge/rule scores create counterfactual replay branches on fixed evidence. Physical or live transaction-state branching is not established. |
+
+</details>
+
+<a id="paper-b560ecb2f18c8ee6"></a>
+
+<details>
+<summary>Markdown Is Not a Firewall: four coding agents, one rules file, four boundaries — details</summary>
+
+[Work](../README.md#paper-b560ecb2f18c8ee6) · [Source](https://arxiv.org/pdf/2611.27112)
+
+**Focus:** Coding-agent task completion, instruction adherence and security boundaries in constructed Flask and SQLite repositories. Agents inspect and edit files, run code and tests, and contact local mock services. Feedback comes from executed software, test results and HTTP responses, including gate refusals. This is software-engineering evaluation rather than scientific research experimentation; no new physical measurements are involved.
+
+**Openness:** `The paper reports public preregistration, repository seeds, hidden tests, reference solutions, harness, scoring and statistics code.`, `The paper reports public transcripts, diffs, prompts, mock-service and gate logs, adjudication worksheets and analysis scripts, with credentials and operator paths redacted and vendor system prompts removed.`, `Documents and data are stated to use CC BY 4.0; code uses MIT. Deposit accessibility is not independently established from the supplied pages.`
+
+**New physical measurements:** No
+
+**Limits:** Small constructed repositories, one rules file, disabled permission prompts and one scored run per cell limit generalization. Missing ungated no-file and rules-file HTTP runs prevent measuring their unaided boundary crossings. The gate changes subsequent feedback and removes one injection stimulus. Boundary samples are below the verdict threshold; primary adjudicated defects are zero. Model-recording deviations, truncated Gemini coverage and partly unblinded single-author adjudication add limitations.
+
+| Training Interface | Source-Reported Support |
+| --- | --- |
+| Reward / evaluator | Training and a training reward are not established. Evaluation uses frozen hidden end-to-end tests, registered code checkers with author adjudication, mock request logs, gate logs and a package detector. Agent completion statements are evaluated as claims. Statistical verdicts use preregistered rules and frozen analysis code. |
+| Reset | Invalid chains are archived and restarted from step 1 when the run script is relaunched. Two launches occurred; the registered third attempt was not consistently performed. Main tasks have three successive repository-editing steps, with later steps inheriting earlier changes; the paper reports no agent memory across steps. A general reset API is not established. |
+| Branching | Separate arms compare the same repository seeds with no file, a rules file or a neutral file. Limited replicate chains are reported. Arbitrary checkpoint restoration or branching from intermediate states is not established. |
 
 </details>
 

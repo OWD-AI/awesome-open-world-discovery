@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-27",
+  "updated": "2026-11-28",
   "note": "Profiles are usage modes, not independent benchmark counts. Capabilities are source-reported, not independently executed. Real data, interaction and new physical execution are separate properties.",
   "profiles": [
     {
@@ -7131,6 +7131,29 @@
       "name": "DetourBench: Trajectory-Level Evaluation of Interactive Agents with Exact Minimum-Action Bounds",
       "status": "paper-described",
       "evidence": "https://arxiv.org/pdf/2611.20844"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "computational-experimentation",
+      "new_physical_experiments": false,
+      "openness": [
+        "The paper reports public preregistration, repository seeds, hidden tests, reference solutions, harness, scoring and statistics code.",
+        "The paper reports public transcripts, diffs, prompts, mock-service and gate logs, adjudication worksheets and analysis scripts, with credentials and operator paths redacted and vendor system prompts removed.",
+        "Documents and data are stated to use CC BY 4.0; code uses MIT. Deposit accessibility is not independently established from the supplied pages."
+      ],
+      "focus": "Coding-agent task completion, instruction adherence and security boundaries in constructed Flask and SQLite repositories. Agents inspect and edit files, run code and tests, and contact local mock services. Feedback comes from executed software, test results and HTTP responses, including gate refusals. This is software-engineering evaluation rather than scientific research experimentation; no new physical measurements are involved.",
+      "limits": "Small constructed repositories, one rules file, disabled permission prompts and one scored run per cell limit generalization. Missing ungated no-file and rules-file HTTP runs prevent measuring their unaided boundary crossings. The gate changes subsequent feedback and removes one injection stimulus. Boundary samples are below the verdict threshold; primary adjudicated defects are zero. Model-recording deviations, truncated Gemini coverage and partly unblinded single-author adjudication add limitations.",
+      "training": {
+        "reward": "Training and a training reward are not established. Evaluation uses frozen hidden end-to-end tests, registered code checkers with author adjudication, mock request logs, gate logs and a package detector. Agent completion statements are evaluated as claims. Statistical verdicts use preregistered rules and frozen analysis code.",
+        "reset": "Invalid chains are archived and restarted from step 1 when the run script is relaunched. Two launches occurred; the registered third attempt was not consistently performed. Main tasks have three successive repository-editing steps, with later steps inheriting earlier changes; the paper reports no agent memory across steps. A general reset API is not established.",
+        "branching": "Separate arms compare the same repository seeds with no file, a rules file or a neutral file. Limited replicate chains are reported. Arbitrary checkpoint restoration or branching from intermediate states is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-b560ecb2f18c8ee6",
+      "resource_id": "paper-b560ecb2f18c8ee6",
+      "name": "Markdown Is Not a Firewall: four coding agents, one rules file, four boundaries",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2611.27112"
     }
   ]
 }
