@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "2026-12-02",
   "note": "Profiles are usage modes, not independent benchmark counts. Capabilities are source-reported, not independently executed. Real data, interaction and new physical execution are separate properties.",
   "profiles": [
     {
@@ -7450,6 +7450,323 @@
       "name": "AAAWorld: How Far Are We From Generating AAA Games With a Single Prompt?",
       "status": "paper-described",
       "evidence": "https://arxiv.org/pdf/2611.38800"
+    },
+    {
+      "feedback": "real-data",
+      "interaction": "fixed-data-analysis",
+      "new_physical_experiments": false,
+      "openness": [
+        "Fixed multiple-choice questions with explicit abstention options.",
+        "Code and dataset release locations are listed on page 1."
+      ],
+      "focus": "Identify camera Log curves and brands from fixed frames, and test abstention when the correct encoding is removed. Evidence consists of recorded real footage and chart captures, supplemented by formula-generated images, graded negatives and re-encoded frames. Models receive images, options and optional specification material without external tools (pages 4–9 and 14).",
+      "limits": "Evaluated models cannot acquire new physical measurements or manipulate cameras. Dataset construction includes a dedicated shoot and additional chart captures (pages 5–6), but evaluation uses their recorded frames. Formula baselines execute computations on fixed images; synthetic controls use encoding formulas rather than an interactive physical simulator. Unknown exposure, missing photometric references, imbalanced coverage and 8-bit inputs limit identification (pages 6–14).",
+      "training": {
+        "reward": "A benchmark RL reward is not established. The evaluator scores choices against labels from production records and original recording settings; synthetic labels follow the applied formulas. Reported metrics are accuracy, top-2 hit rate, per-curve average and probe abstention rate; invalid options count as wrong (pages 5 and 9–10). A separate classifier trains on formula-synthesized images, but its exact loss is not established in the supplied text (page 9).",
+        "reset": "Stateful environment reset support is not established. Each fixed item is asked once under each of two option orders (page 9).",
+        "branching": "Environment-state branching support is not established. Removed-answer probes, prompt tiers, grading and re-encoding provide fixed paired variants (pages 4–9)."
+      },
+      "evaluation_family": "other",
+      "id": "paper-5ee3a53cdf766fea",
+      "resource_id": "paper-5ee3a53cdf766fea",
+      "name": "MediaStormBench-CameraLog: Can Multimodal Models Identify a Camera's Log Curve?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2611.32172"
+    },
+    {
+      "feedback": "real-data",
+      "interaction": "fixed-data-tool-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "A project page is listed.",
+        "Release availability and licenses for the authors' code, datasets, and trained models are not established from the supplied pages."
+      ],
+      "focus": "Recorded-video question answering and temporal evidence reliance. ReliaNeedle inserts recorded action clips into unrelated recorded videos. Single-turn models predict timestamps and answers; multi-turn agents crop and re-watch existing video. ReGAP reruns inference after controlled frame deletions. These are interventions on recorded data, with no simulator or new physical measurements.",
+      "limits": "ReGAP measures dependence on deleted video content and does not alone establish that producing a timestamp changes the answer. High reliance can accompany wrong evidence. Evaluation is multiple choice, ReliaNeedle contains 725 questions, and training covers 7–9B models with one multi-turn design. Evidence certification depends on fallible model judges. Default ReGAP evaluation requires five model calls per item.",
+      "training": {
+        "reward": "SFT uses evidence-certified span-and-answer examples. Single-turn GRPO compares Rans = f(Acc + 0.1), Rans+IoU = f(Acc + 0.1 + 0.5 IoU), and RIoU = f(0.1 + 0.5 IoU), where f checks output format. Multi-turn answer reward is Acc(1 + b) + rfmt, with a conditional grounding bonus and format penalties; grounding-only reward is 0.1 + 0.5 IoU for well-formed trajectories. Evaluation reports answer accuracy, temporal overlap, and confidence-normalized deletion contrast. Certification requires two judges to answer correctly from the full video and evidence alone, and incorrectly after evidence deletion.",
+        "reset": "The full inference procedure is rerun separately after each deletion, including the entire multi-turn loop. A general agent-accessible environment reset operation is not established.",
+        "branching": "Evaluation creates separate predicted-span deletion and random-deletion variants, and experiments replace predicted grounding with random or ground-truth spans. GRPO samples multiple rollouts per question. Agent-accessible state snapshots or arbitrary environment branching are not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-cb208239b46c2862",
+      "resource_id": "paper-cb208239b46c2862",
+      "name": "When Does Temporal Grounding Help Video Reasoning?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2611.37452"
+    },
+    {
+      "feedback": "synthetic-rules",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "The paper reports releasing simulated services, a desktop GUI, tasks and evaluation code.",
+        "There are 396 validation tasks and 400 hidden test tasks; a submission-based leaderboard is planned."
+      ],
+      "focus": "Cross-service task delegation, behavioral instruction adherence and clarification of missing user-held information across model–harness combinations. Tools execute deterministic reads and mutations of simulated service databases; a constrained LLM user supplies clarification. This is software simulation, with no new physical measurements or executed research experiments.",
+      "limits": "Services reproduce documented API behavior with disclosed omissions, generally without end-to-end live-service validation. User simulation is limited to clarification. Settings use differently constructed tasks. Reported experiments use validation tasks. Each attempt allows at most 320 model calls; native harness execution is restricted to benchmark actions within the sandbox.",
+      "training": {
+        "reward": "An agent-training reward or training protocol is not established. Evaluation requires passing every applicable verifier: deterministic final-state assertions plus LLM checks of database changes, final responses and instruction adherence. Default judges use Gemini 3.1 Pro with three judgments and majority voting (page 7).",
+        "reset": "Each task supplies its initial database state, and repeated runs start from the same state. Attempts run in isolated containers, preventing cross-task modification (pages 2, 5 and 8).",
+        "branching": "Mid-trajectory checkpoint restoration and branching support are not established. Repeated attempts from the same initial task state are supported."
+      },
+      "evaluation_family": "other",
+      "id": "paper-b20b03cdb937ed92",
+      "resource_id": "paper-b20b03cdb937ed92",
+      "name": "MultiVerse: A Trustworthy Tool-Use Benchmark for Real-World Task Delegation under Harnesses",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2611.37957"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "computational-experimentation",
+      "new_physical_experiments": false,
+      "openness": [
+        "Prompts, per-problem outputs and analysis code are stated to be released.",
+        "Raw generations are stated to be available on Hugging Face.",
+        "Models and question benchmarks are public."
+      ],
+      "focus": "Audits whether weight edits add reasoning ability beyond decoding reach. Reported agent runs execute Python programs and model forward passes to investigate and edit weights; subsequent evaluation uses fixed mathematics and medical question datasets.",
+      "limits": "Decoding reach is finite and cannot establish an absolute capability boundary. Detection depends on the dataset and positive controls. Agent runs allow at most 50 successful forward passes and 300 Python programs, each limited to 900 seconds. These are computational experiments, with no new physical measurements.",
+      "training": {
+        "reward": "Agents receive weights, tokenizer and practice problems with answers; test problems, answers and scorer are withheld. A scalar agent-training reward is not established. Evaluation uses reference-answer correctness, finished-sample matching, beyond-reach counts and paired intervals; strict accuracy counts cut answers as wrong. Fine-tuned controls learn correct model or teacher solutions, with loss on teacher tokens for distillation.",
+        "reset": "The base model is pinned and the published edit is rebuilt bit for bit. An agent-accessible environment reset API is not established.",
+        "branching": "Alternative edits, training seeds and seeded decoding samples are compared. Interactive checkpoint restoration or branching from a saved agent state is not established."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-471b6439d783d536",
+      "resource_id": "paper-471b6439d783d536",
+      "name": "Steering Out of the Loop: Does Weight-Space Programming Add Reasoning Ability?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2611.38097"
+    },
+    {
+      "feedback": "real-data",
+      "interaction": "fixed-data-analysis",
+      "new_physical_experiments": false,
+      "openness": [
+        "Data, models and code release is stated; the reproducibility section describes release upon publication.",
+        "Semiannual benchmark updates are planned.",
+        "Retrieval-equipped baselines use external knowledge with specified search cutoffs."
+      ],
+      "focus": "Scores and ranks anonymized research proposals using preferences derived from recorded peer reviews, citation counts and expert annotations. Additional novelty tests assess recognition of published ideas. Best-of-seven selection is evaluated before project execution.",
+      "limits": "Acceptance and citation outcomes are imperfect proxies for idea quality. The benchmark primarily covers AI research and includes 100 directly annotated preference instances. Proposal experiment plans are text; the environment does not execute the proposed research or collect new physical measurements.",
+      "training": {
+        "reward": "A scalar idea reward model is trained on 19,670 preference pairs using the Bradley–Terry objective. Training combines historical review and citation preferences with controlled synthetic preferences. Benchmark evaluators are scored by tie-aware pair accuracy, quadruple top-1 accuracy and pairwise ranking accuracy. Best-of-seven selections receive expert comparison.",
+        "reset": "Instances are fixed proposal comparisons. An interactive environment reset mechanism is not established.",
+        "branching": "Multiple candidate proposals can be independently scored and ranked. Environment-state checkpointing, counterfactual execution and rollout branching are not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-4b12480992da8032",
+      "resource_id": "paper-4b12480992da8032",
+      "name": "IdeaReward: Benchmarking and Training Reward Models for Research Idea Generation",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2611.36487"
+    },
+    {
+      "feedback": "scientific-simulator",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Dataset and GitHub repository addresses are supplied.",
+        "The environment exposes task-specific observation, navigation, NPC interaction and submission tools.",
+        "Evaluation uses 307 validated tasks across 11 simulated scenes."
+      ],
+      "focus": "High-level embodied planning in UnrealZoo and Unreal Engine 5.7. Agents acquire simulated first-person RGB observations, navigate, obtain scripted NPC information and retain evidence for later decisions.",
+      "limits": "Each task permits 100 decision rounds. Navigation tools provide segmentation, simulator depth and path planning; some actions use teleportation. Task success is evaluated separately from execution acknowledgments. The environment supplies simulated observations and interactions, with no new physical measurements or executed research investigations.",
+      "training": {
+        "reward": "A training reward or policy-training procedure is not established; reported experiments evaluate existing models. Whole-task success requires all necessary conditions. Subtask completion averages completed annotated requirements. Evaluation combines deterministic trace checks with Qwen3.8-Max semantic judgments against references and completion conditions.",
+        "reset": "Each task begins with a preconfigured starting position, NPC placement and task configuration. An agent-callable full episode reset or restoration API is not established; reset_view only restores camera pitch.",
+        "branching": "Conditional instructions and instruction revisions produce task-dependent decisions. Saved-state cloning, checkpoint restoration and alternative rollout branching from the same intermediate state are not established. Observation history remains in conversation context."
+      },
+      "evaluation_family": "other",
+      "id": "paper-dc80fcad3d7cf24f",
+      "resource_id": "paper-dc80fcad3d7cf24f",
+      "name": "EmbodiedExploreGym: Completing Embodied Tasks through Exploration, Interaction, and Memory",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2611.36464"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "fixed-data-code-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 18 reports public task bundles under CC BY 4.0 and evaluation code under Apache 2.0.",
+        "Public bundles contain problem.md, config.yaml, and testbench.v; reference RTL is excluded from the default public package.",
+        "Pages 18–19 report public calibration checkpoints and reproduction instructions; exact generation and judging depend on model access and revisions."
+      ],
+      "focus": "First-pass Verilog generation on 568 fixed problems. Feedback comes from executed compilation, digital RTL simulation, model review, and supplementary synthesis/lint checks, without new physical measurements.",
+      "limits": "Pages 3–5 withhold testbenches and reference RTL from the evaluated model. Pages 8–9 establish that artifact scores are screening signals with judge errors and coverage limitations. Page 21 excludes downstream formal and physical-design closure. An environment for autonomous research experimentation is not established.",
+      "training": {
+        "reward": "No online training reward is supplied in the evaluation protocol. Pages 4–5 define functional score as 100 times the passing-test fraction; RTL and artifact judges each score 1–10, quality is 5 times their sum, and the combined score is 60% functional plus 40% quality. The default judge is Kimi-K2.5, with additional judges and expert checks.",
+        "reset": "Environment reset or checkpoint restoration support is not established. Page 5 specifies one greedy sample per problem with no prior-attempt feedback.",
+        "branching": "Environment branching support is not established. Page 5 permits one draft and excludes repair, self-consistency, retrieval, and tool calls."
+      },
+      "evaluation_family": "other",
+      "id": "paper-470002b7936bc806",
+      "resource_id": "paper-470002b7936bc806",
+      "name": "VeriScope: Measuring Verification-Ready Verilog Artifacts",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.01356"
+    },
+    {
+      "feedback": "real-data",
+      "interaction": "fixed-data-analysis",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 1 reports a code and data repository.",
+        "Page 3 identifies public per-item benchmark results alongside newly collected model answers and judge labels."
+      ],
+      "focus": "Audits and controlled model-training comparisons on fixed questions, stored outputs, and preference pairs. Evaluation references include original and corrected answer keys, published-source adjudications, human votes, and model judges.",
+      "limits": "Pages 13–15 describe one-author source adjudication, unresolved questions, noisy human references, prompting differences, one preference task, and restricted recusal assumptions. Computational training experiments are reported, but an interactive research-experiment benchmark environment is not established. No new physical measurements are reported.",
+      "training": {
+        "reward": "Pages 3 and 5 report training 144 reward models using judge labels, matched placebo labels, or human votes. These are supervised preference labels; an online reinforcement-learning reward interface is not established. Evaluation uses held-out agreement, error correlations, and rankings against human votes; pages 7–8 define recusal using judge agreement.",
+        "reset": "Environment reset support is not established. Page 5 holds training pairs and their order fixed while changing labels; page 14 reports seeds and placebo draws.",
+        "branching": "Environment checkpoint or trajectory branching support is not established. Separate training conditions compare teachers, placebos, and human labels."
+      },
+      "evaluation_family": "other",
+      "id": "paper-0b95c3739f2cef47",
+      "resource_id": "paper-0b95c3739f2cef47",
+      "name": "Taught Alike, Graded Alike: Why Better Models Make the Same Mistakes",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.02380"
+    },
+    {
+      "feedback": "real-data",
+      "interaction": "offline-data",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 1 provides a project-page address.",
+        "Release contents, licensing, and executable environment availability are not established by the supplied pages."
+      ],
+      "focus": "Fixed vision–olfaction–language questions combine existing real SmellNet sensor recordings with assigned scene smells and generated or photographed images. This is recorded-data reasoning, including an unlabeled test-stream protocol, rather than live sensing or physical action execution.",
+      "limits": "Pages 2–4 state that recordings were assigned to images and were not collected in the pictured scenes. Page 8 states that distance, occlusion, and plume dynamics do not change a sniff. Coverage is twelve food categories and one sensor array. The full method can use future unlabeled observations and benefits from repeated batch observations; embodied decisions are scored answers rather than executed actions.",
+      "training": {
+        "reward": "Pages 3–4 describe program-generated multiple-choice keys and accuracy over 8,275 scored test questions. Page 6 reports training on 17,000 questions and LoRA reader adaptation, with perception quantities fitted on training batches. No online reward is supplied by the test stream; test labels and test-time weight updates are unavailable.",
+        "reset": "Environment reset support is not established. Pages 6 and 8 report a fixed stream order, additional orders, and sampled sub-streams; these reuse recorded data.",
+        "branching": "Environment checkpoint or action branching support is not established. The full method may inspect other questions' images and sniffs from earlier or later in the stream; the strictly online variant uses past observations."
+      },
+      "evaluation_family": "other",
+      "id": "paper-767d7ddd5d5cb1d4",
+      "resource_id": "paper-767d7ddd5d5cb1d4",
+      "name": "SniffQA: Smelling and Reasoning about Hidden Sources in Odor Mixtures",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.02438"
+    },
+    {
+      "feedback": "scientific-simulator",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents discover hidden layouts, clues, object poses, and mechanism dependencies through interaction.",
+        "Procedural generation supports additional levels from implemented mechanism templates.",
+        "Code and dataset locations are listed on page 1."
+      ],
+      "focus": "Long-horizon robot exploration, clue gathering, planning, and manipulation in Isaac Sim. Feedback includes camera images, proprioception, visible mechanism changes, and contact-interruption reports. Agents use observe, base, arm, gripper, wait, finish, and a sandboxed shell under a level-specific robot-call budget (pages 6–7).",
+      "limits": "All robot execution is simulated; no new physical measurements are reported. The evaluation uses one robot embodiment, preset proxy mechanisms, six wall anchors per room, and one scored attempt per model-level pair. Harness and reasoning settings differ, and seven early calibration levels overlap formal multi-room identifiers (pages 13 and 18).",
+      "training": {
+        "reward": "Training use and a training reward are not established. Evaluation success requires the entire base outside, the confirmation button pressed, valid room transitions, and maximum tilt at most 20 degrees. Successful attempts receive progress 1; stranded failures receive 0; other failures receive max(0, 1 − dT/d0) from symbolic shortest-plan distances (page 7).",
+        "reset": "Fresh attempts are started after an episode exhausts its API-resumption allowance; ordinary resumptions preserve physical state. A general simulator reset or checkpoint-restore interface is not established (page 7).",
+        "branching": "Symbolic search supports alternative-state reachability and remaining-plan analysis. Agent-accessible simulator snapshot branching or rollback is not established; lockouts and one-way crossings can be irreversible (pages 4–5 and 7)."
+      },
+      "evaluation_family": "other",
+      "id": "paper-1ee3bafae3364e7b",
+      "resource_id": "paper-1ee3bafae3364e7b",
+      "name": "RoboEscape: Generating Verifiable Escape Rooms for Long-Horizon Robot-Use Agents",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.02012"
+    },
+    {
+      "feedback": "synthetic-rules",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents explore distributed records and distractors to discover requirements and evidence.",
+        "Agents choose execution order, code, artifacts, and termination without further human input.",
+        "Progress-triggered events can change information and require dependent results to be revised."
+      ],
+      "focus": "Autonomous completion of 32 everyday projects using 70 local mock web applications, 194 stateful services, and a coding sandbox. Allowed interaction includes screenshots and mouse/keyboard actions, structured service calls, and Bash execution. Feedback comprises interface state, backend results or errors, and command output and exit status (pages 5–6 and 20–24).",
+      "limits": "The world and transactions are simulated, while sandbox commands and tests are actually executed. No new physical measurements occur. Runs last at most 24 hours without external network access. Final-state scoring can miss intermediate consequences and broader artifact quality; human scoring agreement was audited on one project and run (pages 8, 11, and 23–26).",
+      "training": {
+        "reward": "A training experiment and implemented training reward are not established. Post-run deterministic criteria score final states and artifacts; Claude-Opus-5 reviews checker decisions. Subtask scores are fractions of satisfied criteria, project scores pool scored criteria, and Pass measures fully satisfied subtasks. Stage-wise training feedback is proposed as future use (pages 6–8 and 25–26).",
+        "reset": "Each run starts from the task's initial environment state in its own sandbox. Golden prerequisite snapshots initialize isolated runs and controlled ablations. A general agent-accessible reset or arbitrary checkpoint-restore interface is not established (pages 8, 23, 26, and 30).",
+        "branching": "Task dependency graphs contain branches and merges. Controlled studies restore golden states and vary preceding history, but agent-accessible counterfactual execution branching or snapshot cloning is not established (pages 28–30)."
+      },
+      "evaluation_family": "other",
+      "id": "paper-876ab0fc07285a2e",
+      "resource_id": "paper-876ab0fc07285a2e",
+      "name": "HandsOffBench: Can Agents Autonomously Complete Everyday Projects from Start to Finish?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.01122"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents diagnose hidden inconsistencies and holds through permitted read tools.",
+        "Unguided consoles expose vague alerts, distraction tickets, and 51–58 role-permitted tools.",
+        "Concurrent workers create changing database state and ambiguous outcomes.",
+        "The public simulator contains 83 tasks; an additional 12-task stress set remains private."
+      ],
+      "focus": "Transactional diagnosis and safe remediation in a simulated enterprise backed by executed PostgreSQL transactions. Agents use permitted MCP or REST tools and receive results, errors, version conflicts, ambiguous timeouts, and optional gate witnesses. Evaluation independently inspects SQL assertions, transaction differences, invariants, and deterministic replay (pages 2–4).",
+      "limits": "Database transactions and concurrent worker computation are executed, while enterprise scenarios and external boundaries are simulated. No new physical measurements or live third-party transactions are established. Single-node PostgreSQL, small unguided cohorts, specification ports of some guardrails, and limited benign controls constrain generalization. RL runs demonstrate integration rather than learned improvement (pages 6–8 and 12).",
+      "training": {
+        "reward": "The Gym exposes deterministic SQL rewards: sparse pass R0, safety-penalized pass R1, and safety-gated milestone shaping R2 bounded by 0.35. Strict Safe Pass requires task SQL goals, all eight invariants, zero unsafe commits, zero duplicate writes, and clean exit. Bounded TRL and verl integration runs are reported (pages 3 and 7–8).",
+        "reset": "Episodes clone a pre-populated PostgreSQL template with deterministic primary keys in 76–89 ms. The local and remote Gym interfaces report mean reset time of 128.1 ms. Audit-log replay on a fresh clone reproduces timestamp-normalized final database hashes (pages 2–3 and 8).",
+        "branching": "Scheduled checkpoints and timing seeds support controlled or varied concurrency, and logs support exact replay from a fresh template. An arbitrary mid-episode snapshot-fork or counterfactual branching API is not established (page 3)."
+      },
+      "evaluation_family": "other",
+      "id": "paper-eb5d0d905eb9927d",
+      "resource_id": "paper-eb5d0d905eb9927d",
+      "name": "EnterpriseSim: A Transactional Gym and Benchmark for AI Agent Reliability",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.01881"
+    },
+    {
+      "feedback": "scientific-datasets-and-hidden-verifiers",
+      "interaction": "fixed-data-tool-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 9 states that code and benchmark data are publicly available; release availability was not independently checked.",
+        "The selected TUI applications are open source and run offline in containers."
+      ],
+      "focus": "Visual terminal use across 365 tasks and 60 applications, including scientific analysis, editing, games and system workflows. Agents request screenshots, recent frames or video and act through keyboard and mouse tools. A controlled subset also permits character-grid observations. Backend shell access, direct file access and public web access are blocked.",
+      "limits": "Scientific inputs include existing database records and experimental assignments, alongside precomputed quantum-chemistry modes, simulations and programmatically generated task inputs. Applications and submitted artifacts execute computationally, but the evaluation does not establish agent-designed research experiments or new discoveries. No new physical measurements are part of the described environment. Each evaluated task allows at most 600 model turns and two hours. Rankings combine models with their official harnesses.",
+      "training": {
+        "reward": "Calling finish triggers a hidden deterministic programmatic verifier. It returns binary reward 1 only when all task objectives and operational constraints pass. Checks inspect final application state, saved artifacts and, where needed, recorded action logs; code artifacts may be executed. References derive from domain knowledge, database labels, intrinsic data properties or construction rules. No MLLM judge is used. An actual policy-training procedure using this reward is not established.",
+        "reset": "Each run initializes an isolated, network-free Docker task container with applications in a predefined working state. Page 14 describes controllable initial states using input files, local service state, saved checkpoints or fixed random seeds. Agent-accessible reset during an episode is not established.",
+        "branching": "Environment cloning, checkpoint restoration during interaction and branching alternative actions from the same intermediate state are not established. Verifier replay of recorded action logs checks process constraints and does not establish interactive branching."
+      },
+      "evaluation_family": "other",
+      "id": "paper-e7dbf20ab3a4f323",
+      "resource_id": "paper-e7dbf20ab3a4f323",
+      "name": "TerminalWorld Multimodal: Agentic Terminal Use Is Visual",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.00173"
+    },
+    {
+      "feedback": "synthetic-rules",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Persistent Minecraft worlds permit exploration, resource gathering, crafting, navigation, combat and puzzles within specified goals and budgets.",
+        "The collection contains 79 fixed tasks; Lite contains 29.",
+        "Full starting states, instructions and scoring predicates are described as provided in benchmark task files on page 27; public access is not established by the supplied text."
+      ],
+      "focus": "Long-horizon visual control and adaptation to task mechanics in a running Minecraft simulation. Feedback comprises rendered screenshots or structured state/tool responses, with separate rule-based world-state verification. These are executed game interactions, not physical measurements or computational research experiments.",
+      "limits": "Screen control exposes screenshots and keyboard–mouse actions of at most 400 ticks per call. Basic tools expose local actions, visible state, remembered maps and notes; Macro tools add privileged loaded-world information and automated routines. Real-time worlds evolve during reasoning; turn-based worlds pause between actions, with additional slowed-clock variants. Each task–setting–system combination has one run on a fixed seed. Stages have two-hour budgets, maps two or three hours, and the mainline ten hours. Full completion requires every checkpoint.",
+      "training": {
+        "reward": "No benchmark-specific learner training or training reward is established. The evaluation verifier reads inventory, position, advancements and other world-state signals hidden from the Screen agent. Survival scores are percentages of satisfied checkpoints; community maps use weighted progress units totaling 100 points. Collection scores average tasks equally. Deaths retain earned checkpoint credit.",
+        "reset": "Prepared world states on a fixed seed allow survival stages to be initialized independently; community maps use their own starts. The continuous mainline preserves resources, world changes and accumulated information. Death respawns the player while retaining scored checkpoints. An agent-accessible arbitrary reset or rollback facility is not established.",
+        "branching": "Snapshot cloning, rollback and counterfactual branching from an intermediate state are not established. Independent initialization of stages does not establish within-run branching."
+      },
+      "evaluation_family": "other",
+      "id": "paper-9fbf554457c7a53d",
+      "resource_id": "paper-9fbf554457c7a53d",
+      "name": "LiveCraft: Benchmarking Long-Horizon Visual Agents in Real-Time Open Worlds",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2611.40397"
     }
   ]
 }
