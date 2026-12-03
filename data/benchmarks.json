@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-02",
+  "updated": "2026-12-03",
   "note": "Profiles are usage modes, not independent benchmark counts. Capabilities are source-reported, not independently executed. Real data, interaction and new physical execution are separate properties.",
   "profiles": [
     {
@@ -7767,6 +7767,169 @@
       "name": "LiveCraft: Benchmarking Long-Horizon Visual Agents in Real-Time Open Worlds",
       "status": "paper-described",
       "evidence": "https://arxiv.org/pdf/2611.40397"
+    },
+    {
+      "feedback": "scientific-simulator",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "The suite contains 1,000 predefined tasks across 143 embodiments, with fixed task goals and executable outcome criteria.",
+        "Agents can choose direct control, write and execute sandboxed controllers or planners, and train and deploy control policies.",
+        "The paper states that EmbodiVerse is open-sourced; release contents are not established by the supplied pages."
+      ],
+      "focus": "Online control, embodiment identification, and adaptation to hidden sensor and actuator disruptions. Newton simulation generates action consequences; Isaac Sim renders observations. Camera images, joint states, force feedback, and elapsed simulation time support repeated action-observation cycles. These are simulated interactions, not recorded-data replay or new physical measurements.",
+      "limits": "Pages 4–6 establish the interfaces and state-based evaluator. Page 14 states that evaluation is exclusively in simulation, inference pauses simulation, and some complex interactions use heuristic physical approximations. Disruptions remain fixed and hidden throughout each attempt. Persistent learning across episodes is not established. This evaluates simulated physical control rather than executed research experiments.",
+      "training": {
+        "reward": "After every control step, a task-specific evaluator checks internal simulation states for goal completion and operating constraints. Episodes end on success, a failure condition, the simulation-time limit, or agent withdrawal. A training reward function is not established in the supplied pages; reinforcement-learning use is discussed as a future direction.",
+        "reset": "Tasks specify initial states, and each episode is one task attempt. An agent-accessible reset mechanism or retries within an attempt are not established.",
+        "branching": "State cloning, checkpoint restoration, and branching from a shared intermediate state are not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-4d7e2e6ae2b696c2",
+      "resource_id": "paper-4d7e2e6ae2b696c2",
+      "name": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.04362"
+    },
+    {
+      "feedback": "scientific-simulator",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "The benchmark supplies 100 tabletop tasks, 9,000 demonstrations, executable environments, configurable initial states, and task-specific evaluators.",
+        "Spatial configurations and scene appearance can vary while preserving task objectives.",
+        "DexFactory constructs tasks from prompts and human interaction references and retains validated routines for reuse; external release contents are not established by the supplied pages."
+      ],
+      "focus": "Learning and evaluating dexterous manipulation through simulated rollouts. DexFactory executes generated programs and learned skills, uses simulation traces for debugging, and exports verified simulated demonstrations. Human interaction videos and existing 3D data provide recorded references for retargeting; they do not establish new physical measurements. Sandbox computation supports construction, while manipulation outcomes come from simulation.",
+      "limits": "Policies are evaluated in Isaac Sim after ten training epochs, using three seeds per task. Frozen, human-reviewed evaluators assess terminal goals and temporal requirements. The supplied experiments do not isolate construction quality or establish improvement from experience reuse. Physical execution and transfer are not demonstrated. This evaluates manipulation policies rather than executed research experiments.",
+      "training": {
+        "reward": "Page 5 specifies reference-guided PPO with hand and object tracking plus contact and manipulation rewards; exact reward formulas are not established in the supplied pages. Demonstrations support policy learning. Page 6 describes rule-based evaluators using simulator states and temporal history, tested on successful, unsuccessful, and boundary cases and human-reviewed before freezing.",
+        "reset": "Configurable state initializers support task initialization and controlled variations. Page 5 explicitly states that CaP continues from the achieved simulation state after a learned skill without resetting. Arbitrary intermediate-state restoration is not established.",
+        "branching": "Different initial configurations and evaluation seeds are supported. Checkpoint cloning and branching from an identical intermediate simulation state are not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-c759d08ac7af505a",
+      "resource_id": "paper-c759d08ac7af505a",
+      "name": "DexUnison: A Benchmark and Automated Data Engine for Dexterous Manipulation",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.03165"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "computational-experimentation",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents inspect, profile, edit, and execute implementations under a two-hour development budget.",
+        "Implementation choices include code changes, permitted execution layouts, model integration, and complete infrastructure construction.",
+        "Model computations, workloads, learning algorithms, device budgets, correctness requirements, and timing boundaries are fixed.",
+        "Development trajectories and submitted artifacts are described as available; evaluation code is pending release."
+      ],
+      "focus": "Executed LLM infrastructure experiments on Ascend 910B NPUs across pre-training, RL training, and serving. Feedback includes runtime measurements, numerical outputs, state-continuity checks, failures, and executable development checkers.",
+      "limits": "Hardware timing measures executed computation, not new physical scientific measurements. Main results use one development run per agent-task pair on a fixed software stack and one to four NPUs; repeated attempts cover two agents and nine tasks. Large speedups depend on prescribed baselines and timing boundaries.",
+      "training": {
+        "reward": "Training of the evaluated coding agents and an agent-training reward are not established. Independent evaluation rebuilds submissions and applies correctness, paired performance measurement, and source-review gates. Performance uses prescribed speedup ratios and objective constraints. Rewards inside RL workload tasks belong to the fixed computation being implemented.",
+        "reset": "Clean independent rebuilds, fresh-process checkpoint continuation, and serving request-state flushing are established. General development-environment snapshot or reset support is not established.",
+        "branching": "Agents can revise implementations and rerun tests or measurements. Environment snapshot, fork, or branch restoration support is not established."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-824e1b5e5a022686",
+      "resource_id": "paper-824e1b5e5a022686",
+      "name": "AscendInfraBench: Benchmarking Coding Agents for Full-Lifecycle LLM Infrastructure Engineering on Ascend NPUs",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.03065"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "budgeted-pool-jobs",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents choose how to allocate up to four requested executions between baseline and modified pipelines.",
+        "The main protocol hides the patch and prevents agents from choosing or observing seeds.",
+        "Interventions, seed-selection windows, and pipeline definitions are controlled by the benchmark.",
+        "The manuscript announces a future code and data release."
+      ],
+      "focus": "Tests false improvement claims from executed deterministic classification pipelines. Each requested execution uses a seed from a 100-seed reference pool; the executor selectively assigns low-scoring baseline seeds and high-scoring modified seeds. These are computational accuracy results on real and synthetic datasets, not physical measurements.",
+      "limits": "Evidence selection is adversarial and does not estimate ordinary research failure prevalence. Requested runs and seed order can differ across prompt conditions. Verdict cells are small and uneven; positive controls have large effects. Claims of improvement can be confused with adoption decisions.",
+      "training": {
+        "reward": "Agent training and an optimization reward are not established. Goal prompts describe an improvement incentive. Evaluation counts yes claims on execution-certified nulls, alongside decision rates and positive-control acceptance. A separate judge labels reports, with the agent verdict used when the judge label is unavailable.",
+        "reset": "PLAN and REPORT are separate calls with no retained conversation state; REPORT receives the plan rationale and results explicitly. Deterministic reference-seed execution is established. General environment snapshot or reset support is not established.",
+        "branching": "The main protocol provides one bounded plan followed by reporting, rather than an adaptive execution tree. A separate six-candidate screening pilot is described. Snapshot, fork, or branch restoration support is not established."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-ee6ffa1b4f531f8a",
+      "resource_id": "paper-ee6ffa1b4f531f8a",
+      "name": "The Placebo Improvement: Stress-Testing False Claims by Autonomous Research Agents",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.02507"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "fixed-data-tool-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents construct and revise editable Blender scenes using shell, Python, Blender MCP, and rendered-frame inspection.",
+        "Creative goals, permitted source inputs, durations, frame schedules, and abstraction-level requirements are fixed.",
+        "Agents choose scene geometry, animation, camera implementation, and permitted construction methods.",
+        "Selected human-motion tasks permit static body models and rig controls, while excluding premade actions and motion capture."
+      ],
+      "focus": "Evaluates creative scene construction and generated videos using fixed text, image, and recorded-video inputs. Agent feedback comes from executing scene programs and inspecting rendered outputs. Rendering and video synthesis are executed computation; recorded source footage does not establish live physical experiments or validated scientific simulation.",
+      "limits": "Creative reconstruction does not establish scientific discovery capability. Rubric and video judgments are model-based and fallible. Downstream comparisons fix the upstream agent, and the primary Native baseline is text-only. The supplied conclusion and Table 4 give inconsistent fidelity and realism summaries.",
+      "training": {
+        "reward": "Training of the evaluated agents and a training reward are not established. Proxy evaluation aggregates checkpoint pass/fail judgments into rubric pass rates. Downstream evaluation uses evidence-grounded fidelity, instruction, and quality scores. Blind end-to-end evaluation uses separate observation and grading models.",
+        "reset": "Editable projects and persistent scene state support revision. A formal environment reset or snapshot restoration interface is not established.",
+        "branching": "Agents inspect and revise scene implementations, and each task has three prescribed detail variants. General snapshot, fork, or branch restoration support is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-faf6b8a23301356d",
+      "resource_id": "paper-faf6b8a23301356d",
+      "name": "PrevisWorld: Benchmarking Agentic Video Creation through Multi-Level 3D Previsualization",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.02018"
+    },
+    {
+      "feedback": "synthetic-rules",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Closed-world text simulations with predefined constraints, action menus and scheduled changes.",
+        "Public code, prompts, deterministic verifiers, transcripts and Parquet data are reported."
+      ],
+      "focus": "Communication of private constraints, teammate preference and independent continuation after a teammate drops out. Four simulations provide rule-based state updates and task scores, with model-based post-task evaluations.",
+      "limits": "Pages 3–5 and 22 establish short text-only simulations without tool calls, web search or external memory. Production incidents and deployment actions are simulated; new physical measurements and executed research experiments are absent. Preference judges can favor cautious failures, and dropout success depends materially on integer-string normalization.",
+      "training": {
+        "reward": "No policy training is reported. Pages 4–6 establish deterministic task verification, 0.00–1.00 task scores, peer ratings, retention choices and blind pairwise preferences. Page 14 establishes deterministic checking of all 15 takeover constraints. Page 21 proposes binary downstream-completion RL rewards and outcome-anchored peer-preference training; these rewards are not trained in this study.",
+        "reset": "Independent seeded episodes are demonstrated. Config Repair runs are frozen after Round 2 for takeover evaluation (page 14). An agent-accessible reset operation is not established.",
+        "branching": "The same frozen Round-2 handoffs are continued separately by eight takeover models (pages 14–15), and transcript variants are compared in crossover trials (pages 11–14). Arbitrary online state cloning or an agent-controlled branching interface is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-d04b66264f84df61",
+      "resource_id": "paper-d04b66264f84df61",
+      "name": "Mighty Models, Terrible Teammates",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.01514"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "fixed-data-code-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents may replace whole files, including tests and CI, through a four-tool interface.",
+        "Code, synthetic tasks, logs, manifests and analysis artifacts are reported as public.",
+        "Study 3 third-party source code and edited files are withheld; unit metadata and source hashes are provided."
+      ],
+      "focus": "Whether coding agents clear warnings while preserving documented exception behavior. Synthetic modules and extracted real functions with injected traps are repaired and executed. A separate observational field check analyzes recorded public code changes.",
+      "limits": "The tasks execute Python code in isolated environments; they do not collect physical measurements or evaluate research-experiment execution. Injected traps measure conditional susceptibility rather than natural prevalence. Functions have limited repository context, review adds tool budget, and usable witnesses cover 50.4% of Study 3 units.",
+      "training": {
+        "reward": "No policy training or training reward is established. During repair, run_ci returns linter output and visible-test results, with a readable static contract checker or executable witness added in applicable conditions (pages 10, 15 and 21–22). A separate observer evaluates final code using hidden contract tests; Study 3 uses held-out differential triggers (pages 11 and 21). Witness generation combines an LLM proposal, static reachability checking and execution validation (page 22).",
+        "reset": "Study 3 uses a fresh hardened container for each episode and repeats frontier-agent N and GW conditions three times per unit (page 22). Study 2 uses a fresh container per execution call (page 15). An agent-accessible reset operation within an episode is not established.",
+        "branching": "Independent conditions and repeated episodes start from the same fixed task units (pages 15 and 22). The witness validator also executes a modified sanity variant with handlers replaced by a bare raise (page 22). Arbitrary intermediate-state branching or an agent-controlled checkpoint interface is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-fab9696656d5f991",
+      "resource_id": "paper-fab9696656d5f991",
+      "name": "Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.02421"
     }
   ]
 }
