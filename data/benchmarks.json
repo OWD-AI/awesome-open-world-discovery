@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "note": "Profiles are usage modes, not independent benchmark counts. Capabilities are source-reported, not independently executed. Real data, interaction and new physical execution are separate properties.",
   "profiles": [
     {
@@ -8364,6 +8364,69 @@
       "name": "Beyond Correspondence: Cross-View Robot State Geometric Similarity from VGGT-Ω",
       "status": "paper-described",
       "evidence": "https://arxiv.org/pdf/2612.03699"
+    },
+    {
+      "feedback": "probabilistic-model",
+      "interaction": "fixed-data-tool-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Public release of both datasets is promised on page 1; actual availability and licensing are not established by the supplied pages."
+      ],
+      "focus": "Recover a prop's current appearance from fixed visual histories across Recall, Resist and Reuse. Inputs combine recorded video keyframes, synthetic chains and edited twin appearances. Systems generate images or clips; agents may select reference frames and call an editor. These are computational generation tasks, without new physical measurements or research experiments (pages 4–6, 15).",
+      "limits": "Histories are bounded and supplied in advance. Reuse retains the system's generated evidence frame but permits a textual route. Input image caps vary. Appearance and action checks depend on model judgments; evaluator feedback available to the acting system during generation is not established (pages 4–6, 14–15).",
+      "training": {
+        "reward": "Training uses supervised target frames from PROPS-Train; no judge score enters the training loss. The exact loss and any RL reward are not established in the supplied pages. Evaluation uses Gemma-4-31B: Follow must identify the correct appearance in both crop orders, Exec must pass every retained action question, and both twins must pass both checks (pages 5–6).",
+        "reset": "Fixed histories initialize each case, and each system generates once with a fixed seed in the main protocol. A general reset interface or mid-history rewind is not established (pages 6, 15).",
+        "branching": "The benchmark supplies controlled twin histories. Agent-controlled state cloning, rollback or alternative continuation branching is not established; planners select at most three reference frames and write one edit instruction (pages 4, 15)."
+      },
+      "evaluation_family": "other",
+      "id": "paper-0dc248d7959132be",
+      "resource_id": "paper-0dc248d7959132be",
+      "name": "PROPS: Can Visual Generators Keep the Current Look of a Prop?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2611.29665"
+    },
+    {
+      "feedback": "probabilistic-model",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 3 presents 351 real-user sessions as a contribution for future research; release availability, code availability and licensing are not established by the supplied pages."
+      ],
+      "focus": "Evaluate simulated users through new interactive replays grounded in recorded user sessions. A simulated user responds to dialogue and workspace evidence while a working agent modifies artifacts in a persistent sandbox. This combines probabilistic user simulation with executed workspace computation; the recorded sessions do not establish new physical experiments or executed scientific research (pages 4, 6–7).",
+      "limits": "Replays begin from recorded openers and files, while subsequent dialogue and artifacts develop independently. Workspace evidence is available where recorded. Fidelity depends on model judges and a supplied reference ranking. Sensitivity to designed perturbations does not establish general simulator validity or effective filtering (pages 4, 8–12, 16).",
+      "training": {
+        "reward": "A training reward or optimization procedure for agents is not established. Evaluation combines ranking and score-gap agreement, four population fidelity families, and three trace fidelity families. Claude Sonnet 4.6 labels user reactions for satisfaction-based rankings; the application uses the same reaction judge for the real-user reference. L1–L3 are combined by geometric mean (pages 9–12).",
+        "reset": "Each condition starts with a fresh agent instance and separate workspace, using the same source session, opener, initial files and agent assignment for matched comparisons. Replays stop on simulator termination or at 30 user turns. Mid-replay reset or rewind is not established (pages 6–7).",
+        "branching": "Control and perturbed conditions are independently executed from matched initial inputs. Branching from an intermediate workspace checkpoint, state cloning and rollback are not established (pages 6–7)."
+      },
+      "evaluation_family": "other",
+      "id": "paper-bb7d9b7ecb69c850",
+      "resource_id": "paper-bb7d9b7ecb69c850",
+      "name": "On Evaluating User Simulators for Interactive Agents",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2611.24892"
+    },
+    {
+      "feedback": "digital-twin",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 10 states that benchmark release is restricted to academic research under responsible-use guidelines; actual availability and detailed licensing are not established by the supplied pages."
+      ],
+      "focus": "Closed-loop image-goal navigation and diagnostic spatial questions in static campus reconstructions. Actions update a simulated camera pose and produce rendered egocentric observations. Real camera and RTK/GPS measurements construct the environment; benchmark rollouts use simulation rather than new physical measurements or robot experiments (pages 4–6).",
+      "limits": "Fifteen scenes come from one campus. Predefined actions omit continuous motor control, and reconstructions lack dynamic physical-world elements. Diagnostic questions derive from navigation rollouts. This evaluates spatial reasoning and navigation rather than executed research experiments (pages 5–6, 10).",
+      "training": {
+        "reward": "A training reward or training procedure using this environment is not established. Evaluation uses QA accuracy and geometric navigation measures: success and oracle success within 2.5 m or 5 m, path-length-weighted success, distance to goal and auxiliary trajectory metrics. Rendered observations provide interaction feedback; delivery of metric rewards to the agent during a rollout is not established (page 6).",
+        "reset": "Cases specify start and goal camera poses, with controlled initial orientation and identical cases across compared settings. Episodes terminate on stop or at 100 steps. A general reset API or agent-requested mid-episode rewind is not established (pages 6, 9, 15).",
+        "branching": "The spatial-foresight intervention renders future observations for multiple candidate action sequences from the current state before selecting one to execute. General checkpoint cloning, rollback or unrestricted branching support is not established (page 8)."
+      },
+      "evaluation_family": "other",
+      "id": "paper-7e3b4d32113c6db1",
+      "resource_id": "paper-7e3b4d32113c6db1",
+      "name": "Lost on Campus: Evaluating Embodied Spatial Reasoning of Vision-Language Models in the Wild",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2611.33145"
     }
   ]
 }
