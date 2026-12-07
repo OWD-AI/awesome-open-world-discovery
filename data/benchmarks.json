@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06",
+  "updated": "2026-12-07",
   "note": "Profiles are usage modes, not independent benchmark counts. Capabilities are source-reported, not independently executed. Real data, interaction and new physical execution are separate properties.",
   "profiles": [
     {
@@ -8427,6 +8427,233 @@
       "name": "Lost on Campus: Evaluating Embodied Spatial Reasoning of Vision-Language Models in the Wild",
       "status": "paper-described",
       "evidence": "https://arxiv.org/pdf/2611.33145"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "fixed-data-code-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents receive task descriptions, initial code, and interface documentation.",
+        "Agents can inspect and edit code and execute shell commands.",
+        "The game runtime, third-party mods, and authoritative tests are withheld during coding.",
+        "Tasks originate from publicly available open-source mods; website and code addresses are printed."
+      ],
+      "focus": "Repair and construction of game mods. Final submissions execute inside released games or dedicated servers. Feedback comes from actual software execution, rather than recorded outcomes or new physical measurements.",
+      "limits": "Agents cannot interactively query the game runtime. Each model makes one attempt per task. Most repair bugs are inserted, 57 tasks initially have no P2P tests, and dependent third-party mods are loaded in 20 tasks.",
+      "training": {
+        "reward": "Agent training and a training reward are not established. The hidden evaluator builds and loads the submission, runs handwritten F2P and P2P tests, and checks clean termination. Resolution requires every required check to pass; overall resolution averages the 12 per-game rates.",
+        "reset": "Each hidden test starts from a specified game state, and the harness tears down the session. An agent-accessible runtime reset is not established because the agent has no runtime access.",
+        "branching": "Runtime snapshotting or branching is not established. Agents may revise local code and run their own checks, but the reported protocol evaluates one final attempt per task."
+      },
+      "evaluation_family": "other",
+      "id": "paper-cabc6afd7c373a1a",
+      "resource_id": "paper-cabc6afd7c373a1a",
+      "name": "GameSWE: Evaluating Coding Agents in Live Game Runtimes",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2611.39516"
+    },
+    {
+      "feedback": "real-data",
+      "interaction": "offline-data",
+      "new_physical_experiments": false,
+      "openness": [
+        "Open-vocabulary entities and predicates",
+        "Hierarchical graphs representing identities, claims, conversations, events and evidence",
+        "Sequential graph editing over fixed recorded videos"
+      ],
+      "focus": "Extract grounded multimodal graphs from recorded video, ASR and OCR. The model receives successive chunks and its graph memory, then emits node, conversation, relation, update, merge and grounding actions. Actions modify the graph, not the recorded environment.",
+      "limits": "Feedback uses automatically generated silver annotations of recorded media, not simulation or new physical measurements. Deterministic annotation checks establish structural compliance, not semantic truth. Evaluation uses EMG-Score and mask GrF1@0.5; long-video and speaker-attribution errors remain substantial.",
+      "training": {
+        "reward": "Pages 5–7 describe SFT on silver edit trajectories followed by RL. Per-turn reward is the gain in component-balanced EMG-Score against the time-causal silver prefix, minus invalid-action and unterminated-response penalties. An IoU-weighted mask F1 reward is added for grounding. Page 23 states that identity measures are disabled in the graph reward and the mask reward is computed during the training forward pass; graph reward alone selects the carried state.",
+        "reset": "Silver edit trajectories can be replayed to reconstruct graphs, and SFT includes deliberately corrupted memories. A general environment reset or arbitrary checkpoint-restoration interface is not established in the supplied pages.",
+        "branching": "Page 6 explicitly samples eight candidate responses from one shared graph state, trains on all responses and advances the candidate with the highest graph reward. Persistent search trees or arbitrary-depth branching are not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-b1591a3c8ecfb5fd",
+      "resource_id": "paper-b1591a3c8ecfb5fd",
+      "name": "EMG: Towards Expressive and Open-World Multimodal Scene Graph Generation",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.07782"
+    },
+    {
+      "feedback": "probabilistic-model",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Natural-language discovery of opportunities without a specified opportunity target",
+        "Distributed private information",
+        "Fixed set of ten synthetic personas and 239 reviewed opportunities"
+      ],
+      "focus": "Two model agents receive separate synthetic profiles and alternate conversational turns for 20 turns. Each discovers relevant needs and resources through its partner's generated messages. Claude Sonnet 5.5 judges completed transcripts for opportunity recall and irrelevant disclosure against the reviewed answer key.",
+      "limits": "This is a simulated social interaction over synthetic personal facts, with model-generated conversational feedback and model judgments. It supplies no real-person interactions, scientific execution or new physical measurements. Answer-key completeness and 86.7% human rater agreement limit evaluator certainty.",
+      "training": {
+        "reward": "Page 5 describes GEPA prompt optimization on conversations between Claude Haiku 4.5 agents using 80 opportunities. The Open objective maximizes discovered opportunities while minimizing false opportunity claims; Guarded additionally minimizes irrelevant disclosure. Exact scalar objective weights are not established in the supplied pages. Policy-weight training and an online per-turn reward supplied to evaluated agents are not established.",
+        "reset": "Each conversation starts with the assigned profiles and instructions, opening as strangers. Reinitialization for separate conversations is described; arbitrary restoration of an intermediate conversational state is not established.",
+        "branching": "Separate conversations vary prompts and partner models over the same persona pairs. Forking multiple continuations from an identical intermediate conversation state is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-0451506cb14144d4",
+      "resource_id": "paper-0451506cb14144d4",
+      "name": "AgentMixerBench: Characterizing Privacy-Utility Tradeoffs in Open-Ended Multi-Agent Ecosystems",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.06945"
+    },
+    {
+      "feedback": "real-data",
+      "interaction": "fixed-data-analysis",
+      "new_physical_experiments": false,
+      "openness": [
+        "Free-form reasoning traces",
+        "Fixed multiple-choice and binary questions with gold answers",
+        "Observational linguistic analysis"
+      ],
+      "focus": "Seven existing models generate reasoning traces and final answers for fixed GPQA, MuSR, StrategyQA and selected BBH questions. Final-answer agreement with gold labels defines successful and unsuccessful traces; linguistic features and n-grams are then compared statistically.",
+      "limits": "Feedback consists of existing benchmark answer labels. Questions include scientific reasoning and synthetic narrative tasks, but agents conduct no research experiments or physical measurements. Final-answer correctness does not verify intermediate reasoning. Associations are observational, English-only and limited to seven models up to 32B.",
+      "training": {
+        "reward": "No model training or training reward is established for this study. Page 13 describes answer extraction and exact comparison with the gold option letter; accuracy labels traces for subsequent analysis. Linguistic significance tests are diagnostic analyses, not a demonstrated operational verifier.",
+        "reset": "Each problem is presented as a system prompt and user question. A stateful environment reset or checkpoint-restoration interface is not established.",
+        "branching": "The models generate traces under their recommended sampling parameters. Same-state alternative rollouts, search branches and checkpoint branching are not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-451cbcebbaf8c124",
+      "resource_id": "paper-451cbcebbaf8c124",
+      "name": "The Style of Thinking: Linguistic Fingerprints of Reasoning Traces",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.07718"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "fixed-data-code-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Generated Python solutions and iterative revisions",
+        "Fixed astronomy notebook context and specified target cell",
+        "Up to 30 execution-and-revision rounds"
+      ],
+      "focus": "The coding agent generates and executes a specified notebook cell for astronomy processing or visualization. Execution errors and a model critic's assessment guide revisions. Separate benchmark evaluators assess reference-variable agreement and rendered plots. These are executed scientific computations over existing notebook data, not new physical measurements.",
+      "limits": "The critic sees task text, code and terminal output but never rendered figures, and has no correctness oracle. Processing correctness is available for 57 of 70 notebooks because reference caches fail for 13. The replacement visualization judge was not revalidated. Models have single runs and frontier baselines have smaller inference budgets.",
+      "training": {
+        "reward": "No policy-weight training is established. Page 3 describes execution failures receiving grade zero without a critic call; successful executions receive a structured critic verdict and a 0–10 grade. Revisions continue until grade 10, budget exhaustion or a response without code. Best-round selection uses the highest critic grade among error-free rounds. Page 4 describes separate evaluation through reference-variable distance below 0.1 and Claude Sonnet 5 plot judgments; these evaluation verdicts are not established as feedback supplied to the revision loop.",
+        "reset": "Page 3 explicitly executes each round in an isolated subprocess with a fresh Jupyter kernel and a timeout. The surrounding notebook remains reference context. Restoration of external services or an arbitrary execution checkpoint is not established.",
+        "branching": "The implemented loop is linear and retains per-round traces for best-versus-last selection. Page 8 states that revising the current best round versus exploring an alternative draft is untested; tree search and same-state branching are not established."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-134ab087cdffc3bb",
+      "resource_id": "paper-134ab087cdffc3bb",
+      "name": "How Far Is a Local Self-Adaptive Agent from Frontier Models on Scientific Code?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.06859"
+    },
+    {
+      "feedback": "real-data",
+      "interaction": "fixed-data-analysis",
+      "new_physical_experiments": false,
+      "openness": [
+        "The VQA benchmark fixes 11,376 reviewed multiple-choice examples across ten tasks and four visual input settings.",
+        "The associated VLA analysis executes closed-loop policies in RoboTwin simulation.",
+        "Open-ended task generation and autonomous research experimentation are not established."
+      ],
+      "focus": "Assess manipulation-relevant spatial understanding, semantic understanding, planning, and progress and failure recognition from recorded observations. Compare VQA accuracy with downstream simulated robot-policy success and analyze action predictions through activation interventions.",
+      "limits": "Pages 5–6 establish fixed questions drawn from both real and simulated execution records, with accuracy scored against reviewed answers. Real datasets supply recorded evidence, not live physical feedback. Pages 7 and 12 establish separate closed-loop RoboTwin simulation evaluations over 50 tasks and 100 episodes per task. New physical measurements are not part of the reported evaluation. The benchmark does not establish an interactive research environment. Main capability–control correlations use five backbones, and input subsets need not contain identical questions.",
+      "training": {
+        "reward": "VQA evaluation uses the fraction of correctly answered questions; no VQA training reward or online reward feedback is established. Associated VLA policies learn from RoboTwin demonstrations with flow matching, jointly updating the backbone, projectors, and action model for 450,000 updates. No reinforcement-learning reward is established. Closed-loop policy evaluation reports task success rates.",
+        "reset": "A reset interface for the fixed VQA benchmark is not established. RoboTwin evaluation uses repeated randomized episodes, but explicit reset controls and restoration of an intermediate simulator state are not established.",
+        "branching": "Environment snapshotting or trajectory branching is not established. The analysis uses constructed factual–counterfactual pairs and activation patching while holding recipient inputs and inference noise fixed; this is intervention on model computation rather than branching a live physical environment."
+      },
+      "evaluation_family": "other",
+      "id": "paper-671ee004118e47c1",
+      "resource_id": "paper-671ee004118e47c1",
+      "name": "What Transfers to Action: Linking VLM Capabilities to VLA Performance",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.05699"
+    },
+    {
+      "feedback": "synthetic-rules",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 17 states that two environments are available in an online data explorer.",
+        "Page 17 describes a planned release of the full environment set, handbook, and evaluation harness."
+      ],
+      "focus": "A company assistant handles a simulated nine-hour workday through 106 tools across nine simulated enterprise systems. It reads and modifies records, discovers obligations, requests approvals, dispatches work, follows up, and relays results among scripted colleagues. Tool responses expose state and arriving events; some spreadsheet updates are unannounced. Feedback comes from simulated state transitions and fixed behavioral protocols. Pages 5–10 establish the interaction and evaluation.",
+      "limits": "Colleagues follow fixed scripts and cannot respond beyond them. The handbook and communication are in English. The main evaluation uses one run per model and environment. Successful-request latency advances the simulated clock. The environment evaluates organizational work; executed research experiments and new physical measurements are not part of the benchmark.",
+      "training": {
+        "reward": "A training reward or agent-training procedure is not established. The evaluator uses hidden requirement, violation, state, ordering, and deadline checks. A track passes only when all its requirements hold, no violation triggers, and no unrequested record change is attributed to it. A workday passes only when both tracks pass. Checks first satisfied after 18:00 fail. Pages 9–10 describe scoring.",
+        "reset": "Runs begin at 09:00 and end at 18:00; repeated runs are reported on subsets. A reset API, within-episode restart, or state-restoration mechanism is not established in the supplied pages.",
+        "branching": "Snapshot, checkpoint, and counterfactual branching support are not established in the supplied pages."
+      },
+      "evaluation_family": "other",
+      "id": "paper-52142e77b878dee9",
+      "resource_id": "paper-52142e77b878dee9",
+      "name": "ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.04464"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "fixed-data-code-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 1 supplies a code-and-data destination.",
+        "Page 6 states that the deployment-fault models and healthy controls are released with the benchmark."
+      ],
+      "focus": "Agents diagnose and repair trained domain models by editing weights, with controlled access to labeled examples, fault descriptions, code, and inference. The read-weights tier exposes chunks of at most 600 values and positional edits. The write-code tier permits Python access to all weights but nominally forbids model execution. The run-model tier permits 10, 25, or 50 inference calls on at most 4,000 samples total, returning outputs without gradients. Runs allow at most 30 turns and 180 seconds per command. These are executed model-repair experiments on fixed public datasets and trained checkpoints; pages 4–7 establish the protocol.",
+      "limits": "The main evaluation gives code access without authorized model execution; inference access is varied in the information study. Some editors nevertheless implement forward passes, weakening the tool-tier separation. Small classifier architectures, one run per condition, six information-study tasks, and modality/model-size confounding limit generalization. Deployment-fault tasks were script-checked but not evaluated with editors. Real datasets provide recorded examples, not new physical measurements.",
+      "training": {
+        "reward": "An editor-training reward or editor-training procedure is not established. An evaluator outside the sandbox executes the submitted model on hidden symptom and side test sets using a hidden clean reference. Passing requires changed weights, recovery of at least half the faulty-to-clean symptom gap, and side accuracy no more than 2 percentage points below the lower of the faulty and clean accuracies. Repair gain is also reported. Pages 4–7 define these checks.",
+        "reset": "Each task supplies a faulty checkpoint under a specified information condition. An in-run reset API, checkpoint rollback, or restoration guarantee is not established in the supplied pages.",
+        "branching": "Explicit snapshot, fork, and counterfactual branching support is not established in the supplied pages."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-345c7098bdb25a30",
+      "resource_id": "paper-345c7098bdb25a30",
+      "name": "Bench-DoReMi: Can LLMs Repair Domain Models with Missing Information?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.04093"
+    },
+    {
+      "feedback": "real-data",
+      "interaction": "fixed-data-tool-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents receive the goal, start URL, host allow-list, and step budget; evaluation rubrics are private (page 3).",
+        "The paper reports releasing LH-LIVEWEB, model weights, and training settings (page 7)."
+      ],
+      "focus": "Live browser workflows over public websites. Each task runs in a dedicated Chrome instance with 36 tools for navigation, reading, interaction, in-page scripts, and file access. Agents receive indexed page content and requested screenshots, operate within allowed hosts, and have a 150-step evaluation budget. Feedback comes from actual website observations and executed browser/tool operations, subsequently recorded for grading; this is neither a scientific simulator nor new physical measurement (pages 3, 6–7).",
+      "limits": "The interaction label is approximate: the task suite is fixed, but website data are live and mutable. The benchmark evaluates structured web artifacts and provenance rather than executed scientific research experiments. English public-page workflows exclude logins, purchases, CAPTCHAs, subagent invocation, and unconstrained exploration. Site drift and judge fallibility limit repeatability (pages 9, 12, 51).",
+      "training": {
+        "reward": "Training uses supervised fine-tuning, not an established online reward. A majority model panel selects teacher trajectories satisfying every rubric item; deterministic tool-log gates remove source reads performed by script without navigation. The resulting 733 trajectories supply 1,201 segments and 468 summary-writing samples. Evaluation uses artifact checks, a gpt-5.5 VLM process judge, and deterministic answer-key or observation-quote verification. Strict success requires artifact validity, all non-breadth requirements, and all key fields matched (pages 6–7).",
+        "reset": "Each task receives a dedicated Chrome instance, but deterministic restoration of live website state is unavailable; page 12 explicitly contrasts resettable controlled environments with the live web.",
+        "branching": "Not established. Recorded trajectories support re-grading, but checkpoint restoration and alternative action branches from an identical live-web state are not described."
+      },
+      "evaluation_family": "other",
+      "id": "paper-956218a7d5976caf",
+      "resource_id": "paper-956218a7d5976caf",
+      "name": "WebRelay: Plan-First Synthesis of Verifiable Long-Horizon Tasks for Browser Agents",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.02298"
+    },
+    {
+      "feedback": "real-data",
+      "interaction": "offline-data",
+      "new_physical_experiments": false,
+      "openness": [
+        "The paper reports public benchmark construction scripts, evaluation protocols, and baseline implementation (page 28).",
+        "It reports a released synthetic training dataset containing 13,620 images, labels, metadata, and few-shot manifests; existing datasets use preparation instructions and split definitions (page 28)."
+      ],
+      "focus": "Static visual recognition evaluation using existing recorded images and annotations from VOC, COCO, NUS-WIDE, and VG500. Synthetic single-object images supply category-labeled training examples; ImageNet-1K supplies an optional unlabeled representation-learning base. Models process fixed multi-object validation and test images to produce classification labels, boxes, semantic masks, or instance masks. There is no interactive simulator, experiment-selection loop, or new physical measurement (pages 4–7, 15–18).",
+      "limits": "Training and evaluation share target categories. Prompt constraints do not verify that synthetic images contain exactly one correct target object, and generation provenance is incomplete. Validation annotations select hyperparameters. The evaluated model performs fixed-data prediction rather than executed research experiments (pages 4, 16).",
+      "training": {
+        "reward": "No online reward is established. The baseline uses frozen public DINO or MAE encoders without additional pretraining and constructs category prototypes from 1, 5, or 10 labeled examples. Validation label-set IoU selects the classification top-p threshold. Evaluators compare predictions with recorded annotations using label-set IoU, Box AP50 or AP50:95, semantic mIoU, and Mask AP50:95 (pages 5–7, 9, 17–19).",
+        "reset": "No stateful environment reset is applicable. Fixed data splits and nested few-shot subsets are used; prototypes are recomputed for each subset while the encoder and localization component remain unchanged (pages 4, 27).",
+        "branching": "Not established as an environment capability. Different encoder, background, and sample-count configurations are compared offline; no checkpointed action branching is described."
+      },
+      "evaluation_family": "other",
+      "id": "paper-710ae15ca6567af7",
+      "resource_id": "paper-710ae15ca6567af7",
+      "name": "One2multi Learning",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2611.35696"
     }
   ]
 }
