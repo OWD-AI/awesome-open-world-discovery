@@ -11,8 +11,8 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
-  <a href="#contents"><img src="https://img.shields.io/badge/works-1697-2563eb?style=flat-square" alt="1697 curated works"></a>
-  <a href="docs/benchmarks.md"><img src="https://img.shields.io/badge/environment_profiles-382-0f766e?style=flat-square" alt="382 environment profiles"></a>
+  <a href="#contents"><img src="https://img.shields.io/badge/works-1731-2563eb?style=flat-square" alt="1731 curated works"></a>
+  <a href="docs/benchmarks.md"><img src="https://img.shields.io/badge/environment_profiles-390-0f766e?style=flat-square" alt="390 environment profiles"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/contributions-welcome-7c3aed?style=flat-square" alt="Contributions welcome"></a>
 </p>
 
@@ -20,7 +20,7 @@
   <a href="https://owd-ai.github.io/awesome-open-world-discovery/">Research observatory ↗</a> · <a href="#what-is-owd">What is OWD?</a> · <a href="#why-owd">Why this focus?</a> · <a href="#updates">Latest papers</a> · <a href="#contents">Browse the list</a> · <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
-<p align="center"><sub>Literature checked through 2026-12-07 · Papers, author blogs, code, and benchmarks</sub></p>
+<p align="center"><sub>Literature checked through 2026-12-08 · Papers, author blogs, code, and benchmarks</sub></p>
 
 <a id="what-is-owd"></a>
 
@@ -54,22 +54,22 @@ Discovery involves deciding what to investigate, gathering evidence, testing exp
 
 **[Explore the research observatory →](https://owd-ai.github.io/awesome-open-world-discovery/#updates)**
 
-The latest 10 source-checked papers from our daily monitor · Updated 2026-12-07.
+The latest 10 source-checked papers from our daily monitor · Updated 2026-12-08.
 
 Visit the website for summaries, figures, today's updates, and the full research library.
 
 | Date | Paper |
 | --- | --- |
-| 2026-12-04 | [Verified Experience and Shared Skills for Safe, Speedy, Self-Evolving Coding Agents](https://arxiv.org/abs/2612.07455) |
-| 2026-12-04 | [The Style of Thinking: Linguistic Fingerprints of Reasoning Traces](https://arxiv.org/abs/2612.07718) |
-| 2026-12-04 | [PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game](https://arxiv.org/abs/2612.07628) |
-| 2026-12-04 | [NovaHarness: Recursive Self-Improvement of Financial Agent Harnesses](https://arxiv.org/abs/2612.07186) |
-| 2026-12-04 | [Minimalist Recursive Self-Improvement: Autonomous Strategy Evolution and Its Stability Limits](https://arxiv.org/abs/2612.07676) |
-| 2026-12-04 | [Learned Behavior as Ambient Authority: Confining Cross-Context Disclosure Drift in Self-Evolving LLM Agents](https://arxiv.org/abs/2612.07857) |
-| 2026-12-04 | [EMG: Towards Expressive and Open-World Multimodal Scene Graph Generation](https://arxiv.org/abs/2612.07782) |
-| 2026-12-04 | [Denoising Predictive Coding: End-to-End Generative World Models](https://arxiv.org/abs/2612.07941) |
-| 2026-12-04 | [Beyond Generative Modeling: Harnessing Visual Latent Dynamics for Action Learning](https://arxiv.org/abs/2612.07087) |
-| 2026-12-04 | [BennuFork: Scaling Agent Forks at Development Time for LLM-Free Robot Policies](https://arxiv.org/abs/2612.07080) |
+| 2026-12-07 | [WorldGround3D: Any-Prompt Monocular 3D Grounding in the Wild](https://arxiv.org/abs/2612.11709) |
+| 2026-12-07 | [Robust Experimental Design Should Target Actions, Not Uncertainty](https://arxiv.org/abs/2612.11038) |
+| 2026-12-07 | [ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer](https://arxiv.org/abs/2612.11007) |
+| 2026-12-07 | [RSI4S-Bench: Benchmarking Recursive Self-Improvement for Science](https://arxiv.org/abs/2612.10785) |
+| 2026-12-07 | [Local Causal Discovery from Multiple Interventional Datasets with Latent Variables](https://arxiv.org/abs/2612.10686) |
+| 2026-12-07 | [DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?](https://arxiv.org/abs/2612.10884) |
+| 2026-12-07 | [Beyond Terminal Objectives: Bayesian Experimental Design with Multistep Actions & Losses](https://arxiv.org/abs/2612.11654) |
+| 2026-12-07 | [AutoResearch Arena: An Evidence-Linked Benchmark for Auto-research Agents](https://arxiv.org/abs/2612.10395) |
+| 2026-12-07 | [Armil: Verifiable Recursive Self-Improvement of AI Infrastructure](https://arxiv.org/abs/2612.11567) |
+| 2026-12-07 | [Anydev-Auto: A Self-Improving System, from Human-in-the-Loop to Fully Automatic. Recursive Self-Improvement for AI Inference Infrastructure](https://arxiv.org/abs/2612.10445) |
 
 <a id="contents"></a>
 
@@ -77,14 +77,14 @@ Visit the website for summaries, figures, today's updates, and the full research
 
 | Topic | Research question | Works |
 | --- | --- | ---: |
-| 📚 [Discovery Foundations](#foundations) | What constitutes a discovery? | 73 |
-| 🧩 [Discovery Representations](#causality) | What representations enable discovery? | 198 |
-| 🔬 [Discovery Reasoning](#sci_methods) | How should agents formulate and test hypotheses? | 122 |
-| 🧠 [Discovery Training](#learning) | How can we train agents to discover? | 304 |
-| 🔄 [Continual Discovery](#adaptation) | How can agents learn from ongoing investigations? | 203 |
-| 🛠️ [Discovery Systems](#systems) | How can we build reliable discovery systems? | 293 |
-| 🌱 [Open-Ended Discovery](#open_ended) | How can agents expand the scope of discovery? | 131 |
-| 📊 [Discovery Evaluation](#benchmarks) | How can we measure progress in discovery? | 373 |
+| 📚 [Discovery Foundations](#foundations) | What constitutes a discovery? | 74 |
+| 🧩 [Discovery Representations](#causality) | What representations enable discovery? | 203 |
+| 🔬 [Discovery Reasoning](#sci_methods) | How should agents formulate and test hypotheses? | 124 |
+| 🧠 [Discovery Training](#learning) | How can we train agents to discover? | 310 |
+| 🔄 [Continual Discovery](#adaptation) | How can agents learn from ongoing investigations? | 206 |
+| 🛠️ [Discovery Systems](#systems) | How can we build reliable discovery systems? | 301 |
+| 🌱 [Open-Ended Discovery](#open_ended) | How can agents expand the scope of discovery? | 132 |
+| 📊 [Discovery Evaluation](#benchmarks) | How can we measure progress in discovery? | 381 |
 
 [🔗 Related lists](#related) · [🤝 Contributing](#contributing)
 
@@ -126,6 +126,8 @@ Each work appears once under its primary contribution; see the [classification g
   Zheng Wu et al. · Shanghai Jiao Tong University; National University of Singapore; Shanghai University
 - <a id="paper-f7d99db0c10b4603"></a>**Beyond Federated Learning: Decentralized Agentic Systems for Self-Evolving Clinical Intelligence** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.35453)* · [Paper](https://arxiv.org/abs/2610.35453)<br>
   Haoyuan Li, Mathias Funk, Aaqib Saeed · Eindhoven University of Technology
+- <a id="paper-783253468be6f78b"></a>**Beyond Generations: Toward Self-Evolving Agentic Wireless Networks** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.09751)* · [Paper](https://arxiv.org/abs/2612.09751)<br>
+  Jun Zhang et al. · Hong Kong University of Science and Technology
 - <a id="paper-e7d4b4cbecd5681d"></a>**Building Trustworthy Household Robots through Open-World Safety** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.14034)* · [Paper](https://arxiv.org/abs/2610.14034)<br>
   Yu-Lin Tsai et al. · University of California, Berkeley
 - <a id="paper-2ebaaa0f2ac10f66"></a>**Can Latent Reasoning Drive LLM Outputs Without a Trace?** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.31015)* · [Paper](https://arxiv.org/abs/2611.31015)<br>
@@ -331,6 +333,8 @@ versity of Finance and Economics; Mohamed bin Zayed University of Artificial Int
   Xuan Wen, Baichao Wang · Geek+
 - <a id="paper-0a2a037d592727e6"></a>**DAG-PnP: Plug-and-Play Causal Discovery with Diffusion Priors** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.00302)* · [Paper](https://arxiv.org/abs/2612.00302)<br>
   Nicolas Zilberstein, Ali Azizpour, Gonzalo Mateos, Santiago Segarra · Rice University; University of Rochester
+- <a id="paper-0633613088e0edba"></a>**Decide Motion Before Pixels: Planning Object Motion for Image-to-Video Generation** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.10531)* · [Paper](https://arxiv.org/abs/2612.10531) · [Project](https://motion-plan.github.io/) · [Code](https://github.com/yangruoliu/MoPlan)<br>
+  Ruoliu Yang et al. · Nanjing University; Princeton University; UC San Diego; +1 institutions
 - <a id="paper-6b6e5337c5fddd67"></a>**Decoupled Causal Discovery** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2609.23535)* · [Paper](https://arxiv.org/abs/2609.23535)<br>
   Zhengkang Guan, Fei Wu, Kun Kuang · Zhejiang University
 - <a id="paper-9f94bbfaed11244a"></a>**Demistifying Data and Simulator Assumptions in Supervised Causal Discovery** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2609.37446)* · [Paper](https://arxiv.org/abs/2609.37446)<br>
@@ -399,6 +403,8 @@ versity of Finance and Economics; Mohamed bin Zayed University of Artificial Int
   Nuo Chen et al. · Texas A&M University; Abaka AI; University of Texas at Austin; +2 institutions
 - <a id="paper-d4efb0c6a2ce0b19"></a>**ITSY: Causal Discovery From Irregular Time-Series Data** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2609.23516)* · [Paper](https://arxiv.org/abs/2609.23516)<br>
   Wenbo Xu et al. · Renmin University of China; Zhejiang University
+- <a id="paper-149206504fcaa9cd"></a>**JAM: A Joint-Embedding Predictive Action Model for Visual Robot Control** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.10944)* · [Paper](https://arxiv.org/abs/2612.10944) · [Project](https://mengmouxu.github.io/Jam/) · [Code](https://github.com/Mengmouxu/JAM) · [HF Model](https://huggingface.co/Mengmouxu/JAM-LIBERO-Small) · [HF Model](https://huggingface.co/Mengmouxu/JAM-RoboTwin-Base)<br>
+  Yanxu Meng, Yibin Yan, Ya Zhang, Weidi Xie · School of Artificial Intelligence, Shanghai Jiao Tong University
 - <a id="paper-9fe908410ea02221"></a>**JEPA4R: Embodied JEPA World Models with 4D Point Planning** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.19771)* · [Paper](https://arxiv.org/abs/2611.19771) · [Code](https://github.com/AIGeeksGroup/JEPA4R) · [Project](https://aigeeksgroup.github.io/JEPA4R)<br>
   Jiarui Dong et al. · Peking University; UC Berkeley BAIR; Brown University; +1 institutions
 - <a id="paper-b5526b116c6f04a4"></a>**JVT: Just Video Transformer makes pixel-space video diffusion simple** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.18549)* · [Paper](https://arxiv.org/abs/2611.18549)<br>
@@ -423,6 +429,8 @@ versity of Finance and Economics; Mohamed bin Zayed University of Artificial Int
   John Won, Yonghoon Dong, Jinwoo Shin · KAIST; RLWRLD
 - <a id="paper-b25f206861560f24"></a>**LO-World: Unified BEV Latent Modeling for Joint 4D Occupancy and LiDAR Forecasting** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.11912)* · [Paper](https://arxiv.org/abs/2611.11912) · [Code](https://github.com/lzzzzzm/LO-World)<br>
   Zhimin Liao, Ping Wei, Kai Mao, Shuaijia Chen · National Key Laboratory of Human-Machine Hybrid Augmented Intelligence Institute of Artificial Intelligence and Robotics, Xi’an Jiaotong University
+- <a id="paper-95930f7fea9bbae6"></a>**Local Causal Discovery from Multiple Interventional Datasets with Latent Variables** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.10686)* · [Paper](https://arxiv.org/abs/2612.10686) · [Code](https://github.com/lxydpgid-alt/MILCS)<br>
+  Xingyu Liu et al. · Beijing Technology and Business University; Fudan University; Shenzhen Institutes of Advanced Technology, Chinese Academy of Sciences; +4 institutions
 - <a id="paper-c49994cd61004d2c"></a>**Local Fisher Information Enables Sparse Causal Discovery** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.04291)* · [Paper](https://arxiv.org/abs/2610.04291)<br>
   Byeongguk Kang, Donghyeon Lee, Euijong Song, Gunwoong Park · Seoul National University
 - <a id="paper-9e615d81fcc7b26a"></a>**Look Back: Reinforcement Learning with Counterfactual World Models** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.29259)* · [Paper](https://arxiv.org/abs/2611.29259) · [Code](https://github.com/ToghrulAbbasov19/look-back) · [Model](https://drive.google.com/drive/folders/1iSWp6yQBZ7FBg_K1AQOWFFhyr3m_R_Zp)<br>
@@ -553,6 +561,8 @@ versity of Finance and Economics; Mohamed bin Zayed University of Artificial Int
   Woojeong Jin et al. · KAIST AI; NAVER Cloud
 - <a id="paper-e2d8ec7bb639f952"></a>**Self-Distilling Future Video Representations for World Action Models** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.30320)* · [Paper](https://arxiv.org/abs/2610.30320) · [Project](https://huiwon-jang.github.io/FRED/) · [Code](https://github.com/suhyeok-jang/FRED)<br>
   Huiwon Jang et al. · KAIST; RLWRLD
+- <a id="paper-9dccded95c260966"></a>**Seoul Drive Model: Turning Real-World Streets into Programmable Driving Worlds** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.11222)* · [Paper](https://arxiv.org/abs/2612.11222) · [Project](https://seoul-drive-model.github.io)<br>
+  Hyunwook Choi et al. · KAIST AI; NAVER AI Lab; SNU AIIS
 - <a id="paper-a760ce56b81ba625"></a>**Seoul World Model 2: Agentic Simulation of a Real City from Ground to Sky** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.05086)* · [Paper](https://arxiv.org/abs/2612.05086) · [Project](https://seoul-world-model-2.github.io)<br>
   Geon Yeong Park et al. · KAIST AI; NAVER AI Lab; NAVER LABS; +1 institutions
 - <a id="paper-809cf97dbbeca154"></a>**ShowNow: Fine-Grained Speculative Streaming for Responsive World Models** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.34693)* · [Paper](https://arxiv.org/abs/2611.34693) · [Code](https://github.com/showlab/ShowNow) · [HF Model](https://huggingface.co/songyiren/ShowNow-5B-8F) · [Dataset](https://huggingface.co/datasets/songyiren/ShowNow-MultiFuture)<br>
@@ -635,6 +645,8 @@ versity of Finance and Economics; Mohamed bin Zayed University of Artificial Int
   Yuhao Lu et al. · RoboScience; National University of Singapore
 - <a id="paper-79f36c0e487cca86"></a>**WorldLatent: A Unified 4D Latent Space for World Perception and Generation** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.31209)* · [Paper](https://arxiv.org/abs/2611.31209)<br>
   Jingxi Chen et al. · University of Maryland, College Park; Google
+- <a id="paper-25475198f8184f2e"></a>**WorldRender: A Multi-Modal and Multi-Fidelity Dataset for Proxy-Conditioned World Modeling** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.11702)* · [Paper](https://arxiv.org/abs/2612.11702) · [Project](https://luocfprime.github.io/WorldRender/)<br>
+  Chaofan Luo et al. · ARC Lab, Tencent IEG; Independent Researcher; Tsinghua University; +1 institutions
 - <a id="paper-2ce81d0e61aacc28"></a>**WorldRuler: Interactive World Modeling under Configurable Rules** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.24869)* · [Paper](https://arxiv.org/abs/2611.24869) · [Project](https://alaya-lab.github.io/WorldRuler) · [Code](https://github.com/AlayaLab/WorldRuler) · [Dataset](https://huggingface.co/datasets/AlayaLab/RuleVerse)<br>
   Mingliang Zhai et al. · Alaya Lab; Beijing Institute of Technology; Shanghai Innovation Institute; +2 institutions
 - <a id="paper-b7765a43c46af2b6"></a>**WorldStream: Streaming Interactive 3D Worlds with Hierarchical Planning and Persistent State** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.28827)* · [Paper](https://arxiv.org/abs/2610.28827) · [Project](https://krennic999.github.io/WorldStream/) · [Project](https://krennic999.github.io/WorldStream/blog/)<br>
@@ -735,6 +747,8 @@ versity of Finance and Economics; Mohamed bin Zayed University of Artificial Int
   Samuel Klein et al. · SLAC National Accelerator Laboratory; Thomas Jefferson National Accelerator Facility; Old Dominion University
 - <a id="paper-d66c8d011ed14fbb"></a>**Beyond Natural Language: An Agent-Native Language for Autonomous Science** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2609.25421)* · [Paper](https://arxiv.org/abs/2609.25421) · [Code](https://github.com/ARA-Labs/Lara)<br>
   Yifeng He, Jiachen Liu · ARA Lab
+- <a id="paper-37d9226a58897086"></a>**Beyond Terminal Objectives: Bayesian Experimental Design with Multistep Actions & Losses** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.11654)* · [Paper](https://arxiv.org/abs/2612.11654)<br>
+  Tom Rossa, Sahel Iqbal, Tom Rainforth · University of Oxford
 - <a id="paper-352122f0ee48718a"></a>**Blind Variation, Selective Retention: Improving Creative Idea Generation in AI Scientists** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.12184)* · [Paper](https://arxiv.org/abs/2611.12184) · [Project](https://zou-group.github.io/BVSR/) · [Code](https://github.com/zou-group/BVSR)<br>
   Guowei Xu et al. · Stanford University
 - <a id="paper-6ff4226eb72ddd9f"></a>**Brilliance: toward autonomous computational research in particle accelerator physics** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.15615)* · [Paper](https://arxiv.org/abs/2610.15615) · [Code](https://github.com/Jinyu95/Brilliance)<br>
@@ -865,6 +879,8 @@ versity of Finance and Economics; Mohamed bin Zayed University of Artificial Int
   Bowen Shi, Bo Li · Tsinghua University
 - <a id="paper-26a9b6ac8de2e2f0"></a>**RoboRecast: Intent-Preserving Demonstration Augmentation via Diagnosis-Driven Optimization** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.32622)* · [Paper](https://arxiv.org/abs/2611.32622) · [Project](https://zju3dv.github.io/RoboRecast/) · [Code](https://github.com/zju3dv/RoboRecast)<br>
   Yushi Long et al. · Zhejiang University; Shenzhen University; China Telecom
+- <a id="paper-ebd0e5afd93c83c4"></a>**Robust Experimental Design Should Target Actions, Not Uncertainty** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.11038)* · [Paper](https://arxiv.org/abs/2612.11038)<br>
+  Gavin Kerrigan, Zhuoyue Huang, Tom Rainforth · University of Oxford
 - <a id="paper-0b7f8ce49e86db5b"></a>**Robust Explanatory Analysis for Structured Optimization Networks (REASON) in Learning** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.19378)* · [Paper](https://arxiv.org/abs/2610.19378)<br>
   Vahid Jebraeeli, Hamid Krim, Keisuke Fujii · North Carolina State University; Nagoya University
 - <a id="paper-0deb0ab403be3bb5"></a>**Scientific Discovery under Validation Congestion via Multi-Fidelity Pairwise Rankings** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.01827)* · [Paper](https://arxiv.org/abs/2610.01827)<br>
@@ -1255,8 +1271,12 @@ nois at Urbana–Champaign; Mohamed bin Zayed University of Artificial Intellige
   Kai Zeng et al. · DP Technology; PKU; USTC; +4 institutions
 - <a id="paper-f7d2b5c018e42411"></a>**M3OPD-Reasoner: An Open Recipe for Post-Training Multimodal Reasoning with Multi-Teacher On-Policy Distillation** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.23034)* · [Paper](https://arxiv.org/abs/2611.23034) · [Project](https://ngquangtrung57.github.io/m3opd-reasoner-page/) · [Code](https://github.com/ngquangtrung57/M3OPD-Reasoner) · [Dataset](https://huggingface.co/datasets/ngqtrung/M3OPD-SFT-1.35M) · [Dataset](https://huggingface.co/datasets/ngqtrung/M3OPD-RL-193K) · [HF Model](https://huggingface.co/ngqtrung/M3OPD-Reasoner-9B)<br>
   Nguyen Quang Trung et al. · A*STAR; VinUniversity
+- <a id="paper-80a6c186c3bfe07b"></a>**Making Self-Play Generalize for LLM Recursive Self-Improvement** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.09570)* · [Paper](https://arxiv.org/abs/2612.09570)<br>
+  Xiaoxian Duan · Institute of Automation, Chinese Academy of Sciences; Zhongguancun Academy
 - <a id="paper-46dc52af581ae1f5"></a>**Manifold Pretraining Engineering: Right Geometry, Right Time, Right Place** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.38504)* · [Paper](https://arxiv.org/abs/2611.38504) · [Code](https://github.com/yihuaihong/manifolds) · [HF Model](https://huggingface.co/YihuaiHong/manifold-pretraining-engineering) · [Project](https://yihuaihong.github.io/manifolds/)<br>
   Yihuai Hong, Hanxi Ma, Chen Zhao · New York University; NYU Shanghai; Peking University
+- <a id="paper-3076f0f03bafcc20"></a>**ManyUp: Multi-View Any Feature Upsampling** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.10935)* · [Paper](https://arxiv.org/abs/2612.10935) · [Project](https://cvlab-kaist.github.io/ManyUp)<br>
+  Hyeonseo Yu et al. · KAIST AI
 - <a id="paper-6493f0b04ba0c171"></a>**MatVerse: A Foundation Model for Materials Science** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.25651)* · [Paper](https://arxiv.org/abs/2611.25651)<br>
   Xuanyu Zhu et al. · Suzhou Laboratory; Shanghai Artificial Intelligence Laboratory; Shanghai Jiao Tong University; +3 institutions
 - <a id="paper-07ae5adf14031356"></a>**MELD: Recursive Self-Improvement via Hierarchical Coordination for Multi-Agent Scientific Discovery** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.24454)* · [Paper](https://arxiv.org/abs/2610.24454)<br>
@@ -1343,6 +1363,8 @@ nois at Urbana–Champaign; Mohamed bin Zayed University of Artificial Intellige
   Yuanpu Cao et al. · The Pennsylvania State University; Microsoft CoreAI
 - <a id="paper-35b7e30b759b58e0"></a>**Progress-Aware On-Policy Distillation for Multimodal Agents** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.40952)* · [Paper](https://arxiv.org/abs/2611.40952)<br>
   Meng Yang et al. · Alibaba Group
+- <a id="paper-e0fde95b29c67622"></a>**Proximal Actor-Critic** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.10857)* · [Paper](https://arxiv.org/abs/2612.10857)<br>
+  Zikang Shan et al. · Peking University; Microsoft Research Asia; Shanghai Jiao Tong University
 - <a id="paper-218ec7c7220cef74"></a>**Reading, Not Adapting: Unlocking Frozen Visual Knowledge for AI-Generated Image Detection** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.34719)* · [Paper](https://arxiv.org/abs/2611.34719) · [Code](https://github.com/yunncheng/ReMoT) · [HF Model](https://huggingface.co/Yunncheng/ReMoT)<br>
   Yuncheng Guo, Ying Dong, Xiaodong Gu · Department of Electronic Engineering, Fudan University
 - <a id="paper-9d6f1aaa601bd596"></a>**Recursive Self-Improvement in Unified Multimodal Models** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.03002)* · [Paper](https://arxiv.org/abs/2610.03002)<br>
@@ -1419,12 +1441,16 @@ nois at Urbana–Champaign; Mohamed bin Zayed University of Artificial Intellige
   Fuhao Li et al. · The Hong Kong University of Science and Technology (Guangzhou); OLA Dimensions; Beijing Academy of Artificial Intelligence; +1 institutions
 - <a id="paper-b0a747f7d53aca09"></a>**SmoothOperator: Enhancing Representations for Fine-grained Open-set Recognition via Modulated Label Smoothing** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.00851)* · [Paper](https://arxiv.org/abs/2610.00851)<br>
   Thiru Thillai Nadarasar Bahavan, Yu Xia, Sachith Seneviratne, Saman Halgamuge · The University of Melbourne
+- <a id="paper-4444098bcb01bb44"></a>**SpaDAG: Planning and Learning with Checkable Task Graphs for Spatial Reasoning** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.09018)* · [Paper](https://arxiv.org/abs/2612.09018) · [Project](https://w-ted.github.io/publications/SpaDAG/)<br>
+  Yuxin Wang, Zhenxing Mi, Tianyuan Qu, Dan Xu · The Hong Kong University of Science and Technology; The Chinese University of Hong Kong
 - <a id="r06"></a>**SPROUT: Scaling Agentic Reinforcement Learning for Long-Horizon Software Engineering** · *[arXiv 2026 (preprint)](https://arxiv.org/html/2610.14405v1)* · [Paper](https://arxiv.org/html/2610.14405v1) · [Code](https://github.com/RISE-X-Lab/SPROUT) · [Project](https://rise-x-lab.github.io/SPROUT/)<br>
   Mengyang Liu et al. · Shanghai Jiao Tong University; Amazon; Nanjing University; +2 institutions
 - <a id="paper-a18a364ab42df63e"></a>**SteerDistill: Quantizing LLM Agents via Closed-Loop Teacher Steering** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.13410)* · [Paper](https://arxiv.org/abs/2611.13410) · [Code](https://github.com/air-embodied-brain/SteerDistill) · [Project](https://air-embodied-brain.github.io/SteerDistill)<br>
   Genming Cui et al. · Institute for AI Industry Research (AIR), Tsinghua University; University of Science and Technology of China
 - <a id="paper-b40ae7e623658513"></a>**SteerSearch: Interactive Search Reasoning with Mid-Response Steering** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.24287)* · [Paper](https://arxiv.org/abs/2610.24287)<br>
   Udit Thakur et al. · Language Technology Lab, University of Amsterdam; eBay
+- <a id="paper-9df7a52bf3e8f3da"></a>**StepJEPA: Step-Level Joint-Embedding Prediction as a Paradigm for Adaptive Latent Reasoning in Language Models** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.40377)* · [Paper](https://arxiv.org/abs/2611.40377) · [Code](https://github.com/afz225/stepjepa)<br>
+  Ahmed Elshabrawy, Masao Utiyama, Alham Fikri Aji · MBZUAI; NICT
 - <a id="paper-f39338f0b8771563"></a>**StreamDuo: A Live Commentator and a Research Agent for Unseen Games** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.01120)* · [Paper](https://arxiv.org/abs/2611.01120) · [Project](https://zixiangao.github.io/StreamDuo/)<br>
   Zixian Gao et al. · Alaya Lab; The University of Tokyo; Georgia Institute of Technology; +2 institutions
 - <a id="paper-f20e8c6618821de8"></a>**SuffiCE: Densifying Supervision for Context Compaction in Agentic Reinforcement Learning with Suffix-Compatibility Estimation** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.41420)* · [Paper](https://arxiv.org/abs/2611.41420)<br>
@@ -1537,6 +1563,8 @@ nois at Urbana–Champaign; Mohamed bin Zayed University of Artificial Intellige
   Ziyang Zeng et al. · IQuest Research; Zhejiang University; Gaoling School of Artificial Intelligence, Renmin University of China; +3 institutions
 - <a id="paper-01406572f72cbacf"></a>**WorldBridge: Bridging Video and Action for Task Generalization in World Action Models** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.40748)* · [Paper](https://arxiv.org/abs/2610.40748) · [Project](https://worldbridge-jd.github.io/)<br>
   WorldBridge Team et al. · Joy Future Academy
+- <a id="paper-749d86b447334aca"></a>**WorldGround3D: Any-Prompt Monocular 3D Grounding in the Wild** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.11709)* · [Paper](https://arxiv.org/abs/2612.11709) · [Project](https://polyu-vclab.github.io/WorldGround3D-page/) · [Project](https://huggingface.co/spaces/VCLab-PolyU/WorldGround3D) · [Code](https://github.com/PolyU-VCLab/WorldGround3D) · [Dataset](https://huggingface.co/datasets/VCLab-PolyU/WorldGround3D-Data) · [Dataset](https://huggingface.co/datasets/VCLab-PolyU/WorldGround3D-Bench) · [HF Model](https://huggingface.co/VCLab-PolyU/WorldGround3D-2B)<br>
+  Shihao Wang et al. · The Hong Kong Polytechnic University; NVIDIA
 - <a id="paper-421cc907510c173a"></a>**Xiaomi-Lens-0 Technical Report** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.23279)* · [Paper](https://arxiv.org/abs/2610.23279) · [Project](https://seerray-lab.github.io/Xiaomi-Lens-0/) · [Code](https://github.com/SeerRay-Lab/Xiaomi-Lens-0) · [HF Model](https://huggingface.co/SeerRay-Lab/Xiaomi-Lens-0) · [Dataset](https://huggingface.co/datasets/SeerRay-Lab/LensBench)<br>
   Pei Fu et al. · Xiaoai Plus; SeerRay Team
 - <a id="paper-7c8eed9919bc8ff0"></a>**ZeroSphere: Multi-Evidence Open-Set Recognition for Wi-Fi Intrusion Detection** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.03530)* · [Paper](https://arxiv.org/abs/2612.03530)<br>
@@ -1743,6 +1771,8 @@ nois at Urbana–Champaign; Mohamed bin Zayed University of Artificial Intellige
   Jue Hou et al. · Xiamen University; Key Lab of Digital Protection and Intelligent Processing of Intangible Cultural Heritage of Fujian-Taiwan (XMU), Ministry of Culture and Tourism; Unisound; +1 institutions
 - <a id="paper-a5ff9a218203c4e6"></a>**GenMem: Generative Symbolic Memory for Self-Evolving Harness** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2609.34633)* · [Paper](https://arxiv.org/abs/2609.34633)<br>
   Xinke Jiang et al. · National Engineering Research Center of Software Engineering, Peking University; School of Computer Science, Peking University; Key Laboratory of High Confidence Software Technologies, Ministry of Education; +2 institutions
+- <a id="paper-06e5f39490db60fb"></a>**GigaEvo-Robotics: From Failed Rollouts to Reusable Skills for Long-Horizon Tasks in Simulation and on Real Robots** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.02290)* · [Paper](https://arxiv.org/abs/2612.02290)<br>
+  Egor Cherepanov et al. · AXXX; MIRAI; NUST MISIS; +1 institutions
 - <a id="paper-e9d0bb428b5a9fc5"></a>**GUARD: Stabilizing Recursive Self-Improvement with Regret Guidance** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.23476)* · [Paper](https://arxiv.org/abs/2611.23476)<br>
   Minghe Zhang et al. · Google Cloud
 - <a id="paper-e09d1f0886d47146"></a>**Harness-Model Collaboration for Long-Horizon Continual Learning** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.34724)* · [Paper](https://arxiv.org/abs/2610.34724)<br>
@@ -1763,6 +1793,8 @@ nois at Urbana–Champaign; Mohamed bin Zayed University of Artificial Intellige
   Xiaofeng Shi, Qian Kou, Hua Zhou · Beijing Academy of Artificial Intelligence (BAAI)
 - <a id="paper-47d9c27401b76abb"></a>**InterMimicGen: Scaling Humanoid Loco-Manipulation through Self-Evolving Motion Imitation** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.06850)* · [Paper](https://arxiv.org/abs/2610.06850) · [Project](https://sirui-xu.github.io/InterMimicGen/)<br>
   Yucheng Zhang et al. · University of Illinois Urbana-Champaign; NVIDIA
+- <a id="paper-2b34f441f5443a8b"></a>**Knowledge Circuits for Knowledge Manipulation in Large Language Models** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.09775)* · [Paper](https://arxiv.org/abs/2612.09775)<br>
+  Yunzhi Yao et al. · Zhejiang University; HongKong Univesity; University of Science and Technology of China
 - <a id="paper-92f77b29d79f4074"></a>**LabApprentice: Towards Harness-Level Recursive Self-Improvement for Wetlab Robotics** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.40568)* · [Paper](https://arxiv.org/abs/2611.40568) · [Project](https://jill0001.github.io/LabApprentice/)<br>
   Guoyue Xu et al. · University of Notre Dame
 - <a id="paper-55dc9acfb2330fb5"></a>**Learning from Expert-Corrected Misdiagnoses: A Self-Evolving Consultation Agent for Traditional Chinese Medicine after Failed Treatment** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.40663)* · [Paper](https://arxiv.org/abs/2610.40663)<br>
@@ -1833,6 +1865,8 @@ nois at Urbana–Champaign; Mohamed bin Zayed University of Artificial Intellige
   Qijia Zhuang et al. · Nanjing University; Jiutian Research
 - <a id="paper-b2d39182f36164f6"></a>**PrivMeSA: Privacy-Aware Self-Evolving Multi-Agent System for Medicine via Local-Remote LLM Collaboration** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2609.38458)* · [Paper](https://arxiv.org/abs/2609.38458)<br>
   Dannong Wang et al. · University of Central Florida; Universit´e de Montr´eal
+- <a id="paper-8e1a195b2913692e"></a>**Progressive Feature and Knowledge Evolution for Continuous Understanding of Complex Open Worlds by Autonomous Robots** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.08528)* · [Paper](https://arxiv.org/abs/2612.08528)<br>
+  Hong Su · Chengdu University of Information Technology
 - <a id="paper-9752f967ba715846"></a>**PsyEvo: A Personalized Counseling Agent That Self-Evolves at Test Time** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.02885)* · [Paper](https://arxiv.org/abs/2610.02885) · [Code](https://github.com/Lingxi-mental-health/PsyEvo)<br>
   Yuting Yan et al. · Lyncia Lab; Tianqiao and Chrissy Chen Institute
 - <a id="paper-2509537decd965f0"></a>**PyRUA-REAL: Robot Exploration and Adaptive Learning through RSI in the Real World** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.06768)* · [Paper](https://arxiv.org/abs/2611.06768) · [Project](https://dagroup-pku.github.io/PyRUA-Lean/real/)<br>
@@ -2086,10 +2120,14 @@ nois at Urbana–Champaign; Mohamed bin Zayed University of Artificial Intellige
   Siddarth Srinivasan, Morgan Jane Matthews, Jascha Sohl-Dickstein, Erik Jones · Harvard University; Constellation Institute; Anthropic
 - <a id="paper-c73a5f70abfd5467"></a>**Alloy: A Multi-Material Physics Engine for Robot Learning** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.16312)* · [Paper](https://arxiv.org/abs/2611.16312) · [Code](https://github.com/argonrobotics-ai/alloy) · [Project](https://alloy.argonrobotics.ai/docs/) · [Project](https://alloy.argonrobotics.ai/docs/keep-in-mind/)<br>
   Pranay Gupta, Deepanshu Rohilla · Argon Robotics
+- <a id="paper-716eec32ba957f21"></a>**Anydev-Auto: A Self-Improving System, from Human-in-the-Loop to Fully Automatic. Recursive Self-Improvement for AI Inference Infrastructure** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.10445)* · [Paper](https://arxiv.org/abs/2612.10445) · [Code](https://github.com/flashrt-project/FlashRT) · [Project](https://anydevice.ai/blogs/anydev-auto/)<br>
+  Liang Su et al. · Anydevice AI
 - <a id="paper-7cf4e8d8f4a72195"></a>**ARC3D: Agentic Reconstruction of Complete and Decomposable 3D Environments** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.02599)* · [Paper](https://arxiv.org/abs/2612.02599) · [Project](https://nicolasugrinovic.github.io/ARC3D/)<br>
   Nicol´as Ugrinovic, Xiaoxuan Ma, Takaaki Shiratori, Kris Kitani · Carnegie Mellon University
 - <a id="paper-c5f5637b6166e690"></a>**AReaL-RSI: Adaptive Scaling and Coordination of Recursive Self-Improvement** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.18083)* · [Paper](https://arxiv.org/abs/2610.18083) · [Code](https://github.com/areal-project/AReaL-RSI)<br>
   Wenhao Zhou et al. · Ant Group; Zhejiang University; HKUST
+- <a id="paper-5c15ea59480a3270"></a>**Armil: Verifiable Recursive Self-Improvement of AI Infrastructure** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.11567)* · [Paper](https://arxiv.org/abs/2612.11567) · [Code](https://github.com/INTOSYN/aritheia)<br>
+  Xingyu Yi, Chen Zhao, Yunshen Zhou, Xin Guo · INTOSYN AI Labs; University of British Columbia; Microsoft; +1 institutions
 - <a id="paper-02c2d4bf0d53a944"></a>**ASENA: Self-evolving Agents for Embodied Navigation** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2609.39207)* · [Paper](https://arxiv.org/abs/2609.39207) · [Project](https://research.nvidia.com/labs/gear/asena/)<br>
   An-Chieh Cheng et al. · NVIDIA; University of California, San Diego; The University of Texas at Austin
 - <a id="paper-1746b40a9100d582"></a>**AutoMark: Enabling Autoresearch to Discover Better LLM Watermarks** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2609.37310)* · [Paper](https://arxiv.org/abs/2609.37310) · [Code](https://github.com/eth-sri/automark) · [Project](https://www.sri.inf.ethz.ch/blog/automark)<br>
@@ -2398,6 +2436,8 @@ nois at Urbana–Champaign; Mohamed bin Zayed University of Artificial Intellige
   Hongchen Wei et al. · Wuhan University; University of California, San Diego; South China University of Technology; +3 institutions
 - <a id="paper-42c33aa80d5fcaf8"></a>**OMAR: Open-World Multi-Attribute Reasoning for Scene-Conditioned Shelf Organization** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.29761)* · [Paper](https://arxiv.org/abs/2610.29761)<br>
   Benedikt Kreis et al. · University of Bonn; Lamarr Institute for ML and AI; Technical University of Darmstadt
+- <a id="paper-5c9c05441db10b15"></a>**Once Generated, Many Times Served: Characterizing and Exploiting Content Recycling in Deep Research Agent Inference** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.09298)* · [Paper](https://arxiv.org/abs/2612.09298)<br>
+  Yilin Yang, Weidong Shi, Chengming Zhang · University of Houston
 - <a id="paper-b82b29ce97177d4d"></a>**OnQue: Spatial Memory with Query-adaptive Agentic Graphs for Streaming 3D Visual Grounding** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.01380)* · [Paper](https://arxiv.org/abs/2612.01380) · [Project](https://cau-vilab.github.io/OnQue/)<br>
   Jaeyoon Lee et al. · Chung-Ang University
 - <a id="paper-ae989ddb519ce3e3"></a>**OpenSaC: A Python Library for Search as Code in Deep Research Agents** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.25779)* · [Paper](https://arxiv.org/abs/2610.25779) · [Code](https://github.com/liuqi6777/OpenSaC)<br>
@@ -2410,6 +2450,8 @@ nois at Urbana–Champaign; Mohamed bin Zayed University of Artificial Intellige
   Zhizhang Yuan et al. · Zhejiang University
 - <a id="paper-d762df67a1c93fa4"></a>**PaperFormalizer: Author-in-the-Loop Autoformalization of Research Papers in Lean** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.31810)* · [Paper](https://arxiv.org/abs/2610.31810) · [Code](https://github.com/Jiyuan-Tan/PaperFormalizer) · [Project](https://paperformalizer.org)<br>
   Jiyuan Tan, Vasilis Syrgkanis, Jose Blanchet · Stanford University
+- <a id="paper-7e44965ec26a7e36"></a>**ParaOmniAgent: Towards Native Omnimodal Agent with Active Tool Use and Parallel Collaboration** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.10424)* · [Paper](https://arxiv.org/abs/2612.10424) · [Project](https://kd-tao.github.io/ParaOmniAgent/) · [Code](https://github.com/KD-TAO/ParaOmniAgent)<br>
+  Keda Tao et al. · Zhejiang University; Westlake University; Alibaba Token Hub, Alibaba Group; +2 institutions
 - <a id="paper-7b8d4e7e0eaf2f48"></a>**ParetoSaddler: Pareto-Guided Optimization of Agent Harnesses for Quality and Cost** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.02079)* · [Paper](https://arxiv.org/abs/2611.02079)<br>
   Xingzhi Qian et al. · University College London; Pohang University of Science and Technology; Southern University of Science and Technology; +3 institutions
 - <a id="paper-869ab27f77c154aa"></a>**PartAgent: Agentic 3D Part Segmentation via Expert Integration and Closed-Loop Refinement** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.32554)* · [Paper](https://arxiv.org/abs/2611.32554) · [Project](https://yangcaoai.github.io/PartAgent_ProjectPage/) · [Code](https://github.com/yangcaoai/PartAgent_Agent_for_3D_Part_Seg)<br>
@@ -2440,6 +2482,8 @@ nois at Urbana–Champaign; Mohamed bin Zayed University of Artificial Intellige
   Zedong Liu et al. · University of Chinese Academy of Sciences, Beijing, China; Institute of Computing Technology, Chinese Academy of Sciences, Beijing, China; Songshan Lake Materials Laboratory, Dongguan, China
 - <a id="paper-30a590425c6ba802"></a>**Reducing Batch Makespan for LLM Agent Workloads through Inference-Environment Coordination** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.16661)* · [Paper](https://arxiv.org/abs/2611.16661)<br>
   Wei Feng et al. · Ling Team, Ant Group
+- <a id="paper-f44dc0e8cb3009f1"></a>**ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.11007)* · [Paper](https://arxiv.org/abs/2612.11007) · [Project](https://dagroup-pku.github.io/ReEmbody.github.io/)<br>
+  Yichen Liu et al. · Peking University
 - <a id="paper-d4244eed905302a2"></a>**RegenHarness: A Robot Agent Harness with Evidence-Gated Recursive Self-Improvement** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2609.27612)* · [Paper](https://arxiv.org/abs/2609.27612)<br>
   Kailin Wang et al. · AI Lab, Country Garden Services Group; School of Mechanical Science and Engineering, Huazhong University of Science and Technology; Omni AI
 - <a id="paper2agent"></a>**Reimagining research papers as interactive and reliable AI agents** · *[Nature 2026](https://www.nature.com/articles/s41586-026-11044-y)* · [Paper](https://www.nature.com/articles/s41586-026-11044-y) · [Preprint](https://arxiv.org/abs/2509.06917) · [Code](https://github.com/jmiao24/Paper2Agent)<br>
@@ -2450,6 +2494,8 @@ nois at Urbana–Champaign; Mohamed bin Zayed University of Artificial Intellige
   Binjie Zhang et al. · Show Lab, National University of Singapore; Central South University; Nanjing University of Science and Technology
 - <a id="paper-01f260f7c6552066"></a>**ReproBridge: Building Reproducibility into ML Research Artifacts** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.08452)* · [Paper](https://arxiv.org/abs/2611.08452) · [Project](https://wyyyb.github.io/reprobridge_website/)<br>
   Yubo Wang et al. · University of Waterloo; Google
+- <a id="paper-8afe95731741531f"></a>**ResearchWorld: Evaluating and Improving AI Research Agents** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.09905)* · [Paper](https://arxiv.org/abs/2612.09905)<br>
+  Jieke Wu, Balsam Alkouz, Basem Shihada · King Abdullah University of Science and Technology (KAUST)
 - <a id="paper-612d122323ff66e0"></a>**Rethinking Verification in Agent Harnesses** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.34577)* · [Paper](https://arxiv.org/abs/2610.34577)<br>
   Zhengxin Zhang et al. · Cornell University; Alibaba Group
 - <a id="paper-bafd1a3e2e5e22a9"></a>**RevGuard: Transactional, Version-Bound Contracts for LLM Document Editing** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.40161)* · [Paper](https://arxiv.org/abs/2611.40161)<br>
@@ -2548,6 +2594,8 @@ nois at Urbana–Champaign; Mohamed bin Zayed University of Artificial Intellige
   Robert Tjarko Lange et al. · Sakana AI
 - <a id="ai-scientist"></a>**The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery** · *[Nature 2026](https://www.nature.com/articles/s41586-026-10265-5)* · [Paper](https://arxiv.org/abs/2408.06292) · [Code](https://github.com/SakanaAI/AI-Scientist)<br>
   Chris Lu et al. · Sakana AI; University of Oxford; University of British Columbia; +2 institutions
+- <a id="paper-6fcccc2e325af9de"></a>**The Autonomous Research Compiler for Physics-Verified Device Design** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.08604)* · [Paper](https://arxiv.org/abs/2612.08604)<br>
+  Rui Ding, Junhong Chen, Yuxin Chen · University of Chicago; Argonne National Laboratory
 - <a id="paper-bfd452665da89e9e"></a>**The Last Mile to the Real World: Agent-Native Primitives as Reusable Building Blocks for Solving Real-World Tasks** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.07461)* · [Paper](https://arxiv.org/abs/2611.07461) · [Project](https://www.heelo.dev/)<br>
   Haibo Jin et al. · University of Illinois Urbana-Champaign; Georgia Institute of Technology; heelo.dev
 - <a id="paper-3e1d6c58b4640b70"></a>**The Last Remote Sensing Model Built by Humans? Casting Any Earth Observation Task as Recursive Self-Improvement** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.18845)* · [Paper](https://arxiv.org/abs/2610.18845) · [Code](https://github.com/Yokoya-Lab-UTokyo/RSI4EO)<br>
@@ -2607,6 +2655,8 @@ versity of Science and Technology; Unicom Data Intelligence, China Unicom; Xiame
   Koutian Wu, Zesen Huang, Hejia Geng · The University of Texas at Austin; University of California, Los Angeles; University of Oxford
 - <a id="paper-81e562d86820e0f8"></a>**What It Is, Not What It Says: Securing Agentic Browsing Interactions with Web Semantics** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.22697)* · [Paper](https://arxiv.org/abs/2610.22697) · [Code](https://github.com/llm-platform-security/intact) · [Dataset](https://huggingface.co/datasets/umariqbal/web-agent-attack-benchmark)<br>
   Umar Iqbal · Washington University in St. Louis
+- <a id="paper-eae088541333ec83"></a>**What Matters in sEMG-to-Pose Decoding? An empirical Study via a Human-governed Recursive Self-Improvement Harness** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.08903)* · [Paper](https://arxiv.org/abs/2612.08903)<br>
+  Zhaorong Wang, Yifeng Zhang, Xiaoyu Liu, Yiyuan Han · Current Robotics
 - <a id="paper-dbaaab4e0bd6cbe6"></a>**What Survives Preregistered Testing in Multi-Agent Handoffs?** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.04274)* · [Paper](https://arxiv.org/abs/2612.04274)<br>
   Xiaobo Chen, Genliang Zhu, Ziyuan Wang, Chu Wang · University of Massachusetts Amherst; Georgia Institute of Technology; Duke University; +2 institutions
 - <a id="paper-0334fef1173355ab"></a>**Who Remembers What? Multi-Granularity Memory Extraction for Multi-User, Multi-Agent Interaction** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.10439)* · [Paper](https://arxiv.org/abs/2611.10439) · [Project](https://wangyz1999.github.io/who-remembers-what/)<br>
@@ -2731,6 +2781,8 @@ versity of Science and Technology; Unicom Data Intelligence, China Unicom; Xiame
   Yanning Dai et al. · Center of Excellence for Generative AI, King Abdullah University of Science and Technology (KAUST), Thuwal, Saudi Arabia; Sakana AI, Tokyo, Japan
 - <a id="paper-636608d9746bd1e3"></a>**EvoAudio: Recursive Self-Improvement for Audio Understanding** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2609.27389)* · [Paper](https://arxiv.org/abs/2609.27389) · [Project](https://jensenyx.github.io/EvoAudio.github.io/)<br>
   Yuxiang Wang et al. · The Chinese University of Hong Kong, Shenzhen; Tsinghua University; Tencent Hunyuan; +1 institutions
+- <a id="paper-0aba36bac90f7773"></a>**Evolutionary Neuro-Fluid Morphogenesis: A Differentiable Agent-Based Framework for Open-Ended Behavioral Adaptation in Mass-Conserving Cellular Automata** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.09488)* · [Paper](https://arxiv.org/abs/2612.09488) · [Code](https://github.com/Karthik0042/Neuro-Fluid-Morphogenesis)<br>
+  Karthik R · Indian Institute of Technology Madras
 - <a id="paper-d6749ecc14796b6e"></a>**Evolving Agent Interfaces** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.28601)* · [Paper](https://arxiv.org/abs/2610.28601) · [Code](https://github.com/simular-ai/Agent-S)<br>
   Saaket Agashe et al. · University of California, Santa Barbara; Cornell University; Carnegie Mellon University; +1 institutions
 - <a id="paper-cc8cdd0ee81ef8b9"></a>**Evolving with Open Worlds: Towards Recursive Self-Improvement for Future Forecasting** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.29784)* · [Paper](https://arxiv.org/abs/2610.29784) · [Project](https://github.com/RUCAIBox/DeepEvolve)<br>
@@ -2984,6 +3036,8 @@ For environment types, physical experiment access, and training interfaces, see 
   Yixuan Tang, Yi Yang · The Hong Kong University of Science and Technology
 - <a id="paper-4df1a4fca4ab1c5e"></a>**AI Reviews Are Biased Towards the Appendix** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.17811)* · [Paper](https://arxiv.org/abs/2611.17811) · [Code](https://github.com/cincynlp/review_appendix)<br>
   Saptarshi Ghosh, Mohammad Saim, Tianyu Jiang · University of Cincinnati
+- <a id="paper-630e9ed9496d845b"></a>**AI Scientists' Last Exam: Nature as the Last Verifier Towards Closed-Loop Discovery** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.09490)* · [Paper](https://arxiv.org/abs/2612.09490) · [Project](https://aisle.science/)<br>
+  Gan Zhang et al. · GreenDynamics; University of California, Berkeley (UCB); University of New South Wales(UNSW); +19 institutions
 - <a id="paper-49c7ed7a9e9897fa"></a>**AIRIS: Benchmarking Social Embodied Intelligence in Egocentric Streaming Videos** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.34347)* · [Paper](https://arxiv.org/abs/2611.34347) · [Project](https://airis-bench.github.io) · [Code](https://github.com/AIRIS-bench/AIRIS)<br>
   Yuchen Zhou et al. · Tencent Robotics X Lab
 - <a id="paper-6222ee6748807922"></a>**All Quiet on the Neural Front: Language Models Do Not Report Injected Pain States** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.10123)* · [Paper](https://arxiv.org/abs/2611.10123) · [Project](https://huggingface.co/emilioferrara/owmi-pain)<br>
@@ -3032,6 +3086,8 @@ For environment types, physical experiment access, and training interfaces, see 
   Minye Shao, Chenghao Xiao, Xingyue Zhao, Yang Long · Durham University; Shanghai University of Finance and Economics; Peking Union Medical College Hospital, Peking Union Medical College; +1 institutions
 - <a id="paper-8564d528b4a46811"></a>**AutoPDEBench: Benchmarking LLM Auto-Research for Neural PDE Solver Design** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2609.32245)* · [Paper](https://arxiv.org/abs/2609.32245) · [Code](https://github.com/RuoyanLi2002/AutoPDEBench-Benchmarking-LLM-Auto-Research-for-Neural-PDE-Solver-Design)<br>
   Ruoyan Li, Wei Wang, Yizhou Sun · University of California, Los Angeles
+- <a id="paper-f78c5d7f330646e2"></a>**AutoResearch Arena: An Evidence-Linked Benchmark for Auto-research Agents** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.10395)* · [Paper](https://arxiv.org/abs/2612.10395) · [Code](https://github.com/agentos-openlab/researchclaweval-arena) · [Project](https://betterrrrr.github.io/researchclaweval-arena/leaderboard/)<br>
+  Jianbiao He et al. · Southern University of Science and Technology; Shanghai Jiao Tong University; Zhejiang University; +1 institutions
 - <a id="paper-30b045ab4b6612bf"></a>**AutoRSE: Evaluating LLM Agents as Recommendation Engineers for Self-Evolving Recommender Systems** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.37228)* · [Paper](https://arxiv.org/abs/2610.37228) · [Project](https://github.com/Ray-Tiann/AutoRSE)<br>
   Rui Tian et al. · University of Science and Technology of China; National University of Singapore
 - <a id="paper-fbdcf45317f2ddb1"></a>**AutoVend: Benchmarking LLM Agents on Long-Horizon Autonomous Vending Operations** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.36980)* · [Paper](https://arxiv.org/abs/2610.36980)<br>
@@ -3126,6 +3182,8 @@ versity of Science and Technology (GuangZhou); +1 institutions
   Shudong Liu et al. · University of Macau; Monash University; Nanjing University
 - <a id="paper-5bc234506dfa3e3a"></a>**DeepStress: Stress-Testing Deep Search Agents** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2607.13920)* · [Paper](https://arxiv.org/abs/2607.13920)<br>
   Ismaël Rousseau, Géraldine Damnati, Frédéric Béchet · Orange Research; Aix Marseille Univ, CNRS, LIS
+- <a id="paper-c4c7a40dcf11b338"></a>**DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.10884)* · [Paper](https://arxiv.org/abs/2612.10884)<br>
+  Dongyang Fan, Alex Gronskiy, JP Vasseur, Besmira Nushi · NVIDIA; EPFL
 - <a id="paper-3f7ef0bf50817e3a"></a>**DeltaScience: Benchmarking AI Agents on Real Scientific Problems** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.35868)* · [Paper](https://arxiv.org/abs/2611.35868) · [Code](https://github.com/deepmodeling/DeltaScience) · [Project](https://deltascience.bohrium.com/)<br>
   DeltaScience Team et al. · AI for Science Institute, Beijing; DP Technology; Zhejiang University; +4 institutions
 - <a id="paper-2268655037c928ac"></a>**DetourBench: Trajectory-Level Evaluation of Interactive Agents with Exact Minimum-Action Bounds** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.20844)* · [Paper](https://arxiv.org/abs/2611.20844) · [Code](https://github.com/DatagridsAI/DetourBench)<br>
@@ -3230,6 +3288,8 @@ versity of Science and Technology (GuangZhou); +1 institutions
   Dhananjay Ashok et al. · Information Sciences Institute, University of Southern California; Columbia University; University of Chicago; +2 institutions
 - <a id="paper-659a95e36da3d95d"></a>**GameDojo: Benchmarking Real-Time Interactive Agents in Video Games** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.30771)* · [Paper](https://arxiv.org/abs/2611.30771) · [Project](https://gamedojo-benchmark.github.io/) · [Code](https://github.com/THUSI-Lab/GameDojo) · [Dataset](https://huggingface.co/datasets/THUSI-Lab/GameDojo) · [HF Model](https://huggingface.co/THUSI-Lab/GameDojo-4B)<br>
   Kuan Zhang et al. · Tsinghua University; University of the Chinese Academy of Sciences; University of Macau; +2 institutions
+- <a id="paper-267472eb8114180d"></a>**GameRecon: Benchmarking and Advancing Interactive World Reconstruction through Recursive Self-Improvement** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.08539)* · [Paper](https://arxiv.org/abs/2612.08539) · [Project](https://github.com/learnmorezhan/GameRecon)<br>
+  Hongmin Zhan et al. · University of Science and Technology of China; Institute of Automation, Chinese Academy of Sciences; Shanghai Jiao Tong University; +1 institutions
 - <a id="paper-c537d035c9653f1e"></a>**GameStation: Benchmarking Multimodal Agents on Long-Horizon Modern Games** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.05164)* · [Paper](https://arxiv.org/abs/2612.05164)<br>
   Xiaoran Shang et al. · University of Science and Technology of China; Shanghai Jiao Tong University; Ant Group; +2 institutions
 - <a id="paper-cabc6afd7c373a1a"></a>**GameSWE: Evaluating Coding Agents in Live Game Runtimes** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.39516)* · [Paper](https://arxiv.org/abs/2611.39516) · [Project](https://touchstone-ai-lab.github.io/bench/game-swe) · [Code](https://github.com/Touchstone-AI-Lab/Game-SWE)<br>
@@ -3252,6 +3312,8 @@ versity of Science and Technology (GuangZhou); +1 institutions
   Wenxuan Ding et al. · Amazon; New York University
 - <a id="paper-50b951e98c679f9d"></a>**HEP-Ex-Bench: Evaluating Agentic Performance in High Energy Physics Experiment Data Analyses with Sealed Worlds** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.28194)* · [Paper](https://arxiv.org/abs/2611.28194) · [Project](https://hep-ex-bench.github.io) · [Code](https://github.com/hep-ex-bench/hep-ex-bench)<br>
   Andrzej Novák et al. · Department of Physics, Massachusetts Institute of Technology, Cambridge, MA, USA; NSF AI Institute for Artificial Intelligence and Fundamental Interactions (IAIFI); SLAC National Accelerator Laboratory, Menlo Park, CA, USA; +2 institutions
+- <a id="paper-df56407fda964bf0"></a>**HER-Bench: Can Agents Build and Evolve a Research Agent Harness?** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.09903)* · [Paper](https://arxiv.org/abs/2612.09903)<br>
+  Haolun Li, Peixuan Han, Jiaxuan You · University of Illinois Urbana-Champaign
 - <a id="paper-7a9367ad16e43eeb"></a>**How Do Coding-Agent Harnesses Self-Evolve? An Empirical Study of Retrospective Adaptation** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.34938)* · [Paper](https://arxiv.org/abs/2610.34938) · [Dataset](https://zenodo.org/records/23653700)<br>
   Christoph Treude, Sebastian Baltes · Singapore Management University; Heidelberg University
 - <a id="paper-134ab087cdffc3bb"></a>**How Far Is a Local Self-Adaptive Agent from Frontier Models on Scientific Code?** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.06859)* · [Paper](https://arxiv.org/abs/2612.06859)<br>
@@ -3416,6 +3478,8 @@ versity of Science and Technology (GuangZhou); +1 institutions
   Conghan Yue et al. · Institute of Trustworthy Embodied AI, Fudan University
 - <a id="paper-b09a9883e4f7eccb"></a>**PhyRubric: Rubric-Grounded Diagnostic Evaluation of Physical Commonsense in Text-to-Video Generation** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.13576)* · [Paper](https://arxiv.org/abs/2611.13576) · [Code](https://github.com/chenyil6/phyRubric) · [Dataset](https://huggingface.co/datasets/kittyhy/PhyRubric-Bench) · [Dataset](https://huggingface.co/datasets/kittyhy/PhyRubric-Train) · [HF Model](https://huggingface.co/kittyhy/PhyRubric-Judge)<br>
   Huiyi Chen et al. · Department of Computer Science, University of Illinois Chicago
+- <a id="paper-fe848bb060a74522"></a>**Playground Platform: Exploring Verification Stacks for Agentic Science in the Wild** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.10165)* · [Paper](https://arxiv.org/abs/2612.10165)<br>
+  Shigang Ou, Mingjun Xu, Linfeng Zhang, Tianhan Zhang · Beijing National Laboratory for Condensed Matter Physics, Institute of Physics, Chinese Academy of Sciences; School of Physical Sciences, University of Chinese Academy of Sciences; DP Technology; +3 institutions
 - <a id="paper-0d36244bb44988af"></a>**Pre-Registered Genesis Accounting for Recursive Self-Improvement: First Audited Operator-Genesis Events in a Physics-Discovery Runtime** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.14843)* · [Paper](https://arxiv.org/abs/2610.14843)<br>
   Wenbin Mao, Pei Zou · HoomanBio AI Lab, Huaman Biotechnology (Beijing) Co., Ltd.
 - <a id="paper-476e87c36ff94c5c"></a>**Predictive Credit: Measuring What Scientific Explanations Add to Experimental Forecasts** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.00314)* · [Paper](https://arxiv.org/abs/2610.00314)<br>
@@ -3480,6 +3544,8 @@ versity of Science and Technology (GuangZhou); +1 institutions
   Yue Huang et al. · Bake AI; University of Notre Dame; University of California, Los Angeles; +8 institutions
 - <a id="paper-b92b08173531b188"></a>**RSI-Forge: From Research Papers to Environments for Recursive Self-Improvement** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.09426)* · [Paper](https://arxiv.org/abs/2610.09426)<br>
   Renxiong Wang et al. · Scale AI; University of California, Santa Cruz; University of North Carolina at Chapel Hill
+- <a id="paper-fd206d0c43cdb020"></a>**RSI4S-Bench: Benchmarking Recursive Self-Improvement for Science** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.10785)* · [Paper](https://arxiv.org/abs/2612.10785) · [Code](https://github.com/PKU-YuanGroup/RSI4S)<br>
+  Munan Ning et al. · Peking University Shenzhen Graduate School; Yuankong Intelligent Technology Co., Ltd.; Peng Cheng Laboratory
 - <a id="paper-b31efc0825d69775"></a>**rTaste: Do Research Agents Have Taste? Evaluating Early Stage Research Judgment** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.40488)* · [Paper](https://arxiv.org/abs/2610.40488) · [Code](https://github.com/ArtKanke/rTaste)<br>
   Art Kanke · University of Minnesota
 - <a id="paper-e37e7605cf26a455"></a>**RubricAtlas: Mining Type-Level Rubrics from Expert Reports to Evaluate Deep Research Agents** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.36878)* · [Paper](https://arxiv.org/abs/2610.36878)<br>
@@ -3630,6 +3696,8 @@ versity of Science and Technology (GuangZhou); +1 institutions
   Chenting Xu et al. · SenseTime Research; Peking University; Beijing Jiaotong University; +3 institutions
 - <a id="paper-a837fe6a2ea82fd9"></a>**WeightBench: Evaluating Language Models as Weight-Space Programmers** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.18553)* · [Paper](https://arxiv.org/abs/2611.18553) · [Code](https://github.com/Aayush-Marasini/WeightBench)<br>
   Aayush Marasini, Barsat Khadka, Nick Rahimi · The University of Southern Mississippi
+- <a id="paper-1ac0fd8bdbce694e"></a>**What Carries Forward After Failure? Budgeted Recursive Self-Improvement in Embodied Agents** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.08379)* · [Paper](https://arxiv.org/abs/2612.08379)<br>
+  Hanbo Ma et al. · The University of Manchester; University College London; Southeast University
 - <a id="paper-fea13ed16e4d86a0"></a>**What Effort Level Should I Choose? On the Economics of Reasoning Effort in LLM Agents** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.34491)* · [Paper](https://arxiv.org/abs/2610.34491) · [Code](https://github.com/KaiserWhoLearns/ReasoningEffortLLM)<br>
   Kaiser Sun et al. · Johns Hopkins University; Together AI; Cornell University
 - <a id="paper-8a0eeb5ba9e784b8"></a>**What Outcome RL Buys: Finishing, Reliability, Rarely Reach** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.34894)* · [Paper](https://arxiv.org/abs/2610.34894) · [Code](https://github.com/shanyang-me/outcome-rl-buys) · [Project](https://shanyang.me/what-outcome-rl-buys/)<br>
