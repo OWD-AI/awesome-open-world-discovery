@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-08",
+  "updated": "2026-12-09",
   "note": "Profiles are usage modes, not independent benchmark counts. Capabilities are source-reported, not independently executed. Real data, interaction and new physical execution are separate properties.",
   "profiles": [
     {
@@ -8842,6 +8842,96 @@
       "name": "GameRecon: Benchmarking and Advancing Interactive World Reconstruction through Recursive Self-Improvement",
       "status": "paper-described",
       "evidence": "https://arxiv.org/pdf/2612.08539"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "computational-experimentation",
+      "new_physical_experiments": null,
+      "openness": [
+        "Agents choose changes to executable research methods and may replace the starter while respecting the required interface and task constraints (pages 6–7).",
+        "Each rollout has a 12-hour budget and fixed task-specific compute resources; network access is restricted (pages 7 and 11).",
+        "The benchmark reports releasing infrastructure and 35 public tasks while keeping 45 tasks private (page 4)."
+      ],
+      "focus": "Improve a working research method through repeated code editing, execution and visible self-checks. A separate verifier executes the submitted method on unseen instances, data or seeds. Feedback comes from executed computation; task data and possible simulations do not establish new physical measurements (pages 6–8).",
+      "limits": "One fixed model–harness system and one agent per container; 12 hours per rollout. Hidden evaluation occurs once and its score is withheld. New physical execution and task-wide simulator details are not established in the supplied body (pages 7, 11 and 20).",
+      "training": {
+        "reward": "An agent-training objective is not established; evaluated model–harness systems remain fixed. Visible self-check measurements guide artifact improvement. The final verifier checks validity and executes the method on hidden inputs, assigning zero for invalid artifacts and normalizing native metrics with starter 0, reference 60 and ceiling 100; the hidden score is never returned to the agent (pages 5–8 and 11).",
+        "reset": "Final verification uses a fresh separate container. The agent can revert its artifact to a previously kept version. A general environment reset API, deterministic replay and restoration of complete experiment state are not established (pages 6–7).",
+        "branching": "The protocol saves every attempted artifact version and permits keeping or reverting changes, supporting alternative code candidates. Environment-state cloning, counterfactual branches and parallel agents within a rollout are not established; the stated setting uses one agent in a fixed container (pages 7 and 20)."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-41dec3d4d9ce78b6",
+      "resource_id": "paper-41dec3d4d9ce78b6",
+      "name": "RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.12838"
+    },
+    {
+      "feedback": "real-data",
+      "interaction": "fixed-data-analysis",
+      "new_physical_experiments": false,
+      "openness": [
+        "Natural-language change queries specify transitions, additions or reductions; methods rank locations and candidate temporal intervals in fixed image archives (page 3).",
+        "ChangeScan accepts frozen VLMs and requires no task training; the reported protocol uses fixed queries and the same setting on both datasets (pages 5–6).",
+        "Page 5 states an intention to release both datasets with their annotated tracks."
+      ],
+      "focus": "Locate language-described past changes in recorded satellite and aerial image sequences. FCEarth uses imagery from existing datasets, and FCPrague collects imagery from an archive of flights made during 2004–2023. This is analysis of recorded physical observations, without new physical measurements during evaluation (page 4).",
+      "limits": "Outputs rank locations and temporal intervals, with image-level or grid-cell localization. Sparse acquisitions can hide transient events and limit timing precision. Annotation specificity and frozen-VLM vocabulary constrain detection. Scores are uncalibrated rankings, and adaptive environment interaction is not established (page 42).",
+      "training": {
+        "reward": "No benchmark training reward is established. ChangeScan is training-free and uses frozen VLM similarities. The evaluator computes average precision for spatial, temporal and spatio-temporal rankings; intervals are matched one-to-one to annotations, AP is averaged over exact and one-image tolerances, and results are averaged over queries (pages 3–4 and 6).",
+        "reset": "Not established. Evaluation analyzes a fixed archive; no episodic environment reset mechanism is described.",
+        "branching": "Not established. Scoring alternative image pairs, temporal intervals and grid cells is fixed-data analysis; no environment-state branching or intervention mechanism is described."
+      },
+      "evaluation_family": "other",
+      "id": "paper-27e9ddac93f3287a",
+      "resource_id": "paper-27e9ddac93f3287a",
+      "name": "Finding Changes on Earth: Open-Vocabulary Change Localization in Earth Observation",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.13564"
+    },
+    {
+      "feedback": "probabilistic-model",
+      "interaction": "fixed-data-analysis",
+      "new_physical_experiments": false,
+      "openness": [
+        "Code and dataset URLs are listed on page 1; availability is not verified here.",
+        "Judge prompt templates and scoring rules are supplied in the PDF."
+      ],
+      "focus": "Generate videos from 500 fixed, human-validated reference-image and instruction tasks across five industrial domains, then assess visible industrial logic, geometry, physics, temporal consistency, reference and camera fidelity, and application usefulness. This is generated-video evaluation, not an interactive scientific simulator.",
+      "limits": "Reference images include existing industrial imagery, news reports, and operational footage (page 15); these are recorded sources, not new physical measurements. Generators produce synthetic videos that undergo computational judging and computer-vision checks. No closed-loop environment actions or physical experiments are reported. Judge calibration uses 40 preference pairs (page 18), and approximately 2 fps judging can limit temporal evidence (page 5).",
+      "training": {
+        "reward": "A training reward or benchmark training protocol is not established. The evaluator uses six separate multimodal judge calls scored from 0 to 100, with GPT-5.6 Sol selected through human-preference calibration (pages 15 and 18). Three eligible computer-vision operators can cap selected axes when applicability, validity, enabling, and confidence requirements are met. Required-event coverage multiplies the capped six-axis mean once; weakness targets remain separate diagnostics (pages 6–8).",
+        "reset": "Environment reset support is not established. Reusing a fixed reference image and instruction is demonstrated, but no stateful environment reset interface is described.",
+        "branching": "Environment state branching or checkpoint support is not established. Comparing different generators from the same reference image and instruction does not establish branching of an executable environment."
+      },
+      "evaluation_family": "other",
+      "id": "paper-3b683cbafc53ae72",
+      "resource_id": "paper-3b683cbafc53ae72",
+      "name": "FORGE-Bench: Factory-Oriented Reasoning and Generation Evaluation for Industrial Video Generation",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.13637"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "fixed-data-tool-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 27 describes public release of the methodological framework, structural design, and desensitized task profiles.",
+        "Page 27 states that full executable task packages, raw data rooms, and exhaustive item-level rubrics are maintained as a controlled private evaluation suite."
+      ],
+      "focus": "Produce financial workbooks, reports, presentations, and other deliverables from fixed offline data rooms. Inputs include recorded financial materials, desensitized records, and schema-based synthetic records. Agents may manipulate files and execute shell commands and analysis tools inside isolated containers. Network access, user clarification, and subagent spawning are disabled. Some tasks introduce sequential follow-ups within a persistent session. This evaluates financial analysis and executed artifact verification, not research experiments or new physical measurements.",
+      "limits": "The environment uses static staged files and exported communications, rather than live institutional systems. Tasks have 6–12 hour caps, 4 vCPUs, and 8 GiB RAM. Production harnesses differ across model families. Timed human baselines, broad item-level human judge audits, and controlled clean-workspace comparisons are not established. Public availability beyond the supplied report's release description is not established.",
+      "training": {
+        "reward": "A benchmark training reward is not established. Evaluation uses 1,346 binary rubric checks with positive weights of 1, 3, or 5 and 89 hard red-line gates. Each of three external-family judges independently applies gate rejection before scores are averaged. Headless LibreOffice or Python perturbations test live formula propagation; other checks use artifact inspection and expert-calibrated judgment intervals. Final benchmark rubrics, scripts, and rollouts are excluded from internal training datasets.",
+        "reset": "Three independent container trials are run per scoring unit and prompt variant. Multi-round tasks preserve state in a single persistent container. An agent-accessible reset API or restoration of intermediate states is not established.",
+        "branching": "Checkpoint cloning, rollback, and counterfactual trajectory branching are not established. Subagent spawning is explicitly disabled."
+      },
+      "evaluation_family": "other",
+      "id": "paper-85f9a2111ba76090",
+      "resource_id": "paper-85f9a2111ba76090",
+      "name": "Finance Last Exam: Can Frontier Agents Survive Senior Review on Practitioner-Built Financial Work?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.10511"
     }
   ]
 }
