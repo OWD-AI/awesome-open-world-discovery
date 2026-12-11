@@ -2,7 +2,7 @@
 
 [← Main list](../README.md) · [Structured profiles](../data/benchmarks.json)
 
-**406 usage profiles** · Updated **2026-12-10**
+**409 usage profiles** · Updated **2026-12-11**
 
 Compare environments by feedback source and interaction. Each row describes a usage mode; a single project can appear in several groups. Expand the notes below each table for sources, limitations, and training interfaces.
 
@@ -3081,6 +3081,8 @@ Agents analyze fixed real or synthetic datasets. Code and tool execution do not 
 | [Metamorphic and Reference-Free Evaluation of a Hybrid LLM Causal Discovery Pipeline on Alzheimer's Cohorts](#paper-94e2ace4121fdad4) | Real data | Data analysis | Paper-described |
 | [TWMI-Bench: Benchmarking Active Visual Agents across Multiple Images](#paper-9253bf6bde2f25f4) | Executed programs + evaluators | Analysis + tools | Paper-described |
 | [MedSWE-Bench: A Benchmark for Biomedical Software Engineering Agents](#paper-2fed6cff313b936b) | Executed programs + evaluators | Analysis + code | Paper-described |
+| [MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search](#paper-3105adcb91ca0f5a) | Real data | Analysis + tools | Paper-described |
+| [GitHubAD: A Full-History Test Collection for Tracing Vulnerabilities to Their Fixing Commits](#paper-91d968ec4261e7a8) | Real data | Finite-pool queries | Paper-described |
 
 <a id="discoverybench-real"></a>
 
@@ -7337,6 +7339,52 @@ Agents analyze fixed real or synthetic datasets. Code and tool execution do not 
 
 </details>
 
+<a id="paper-3105adcb91ca0f5a"></a>
+
+<details>
+<summary>MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search — details</summary>
+
+[Work](../README.md#paper-3105adcb91ca0f5a) · [Source](https://arxiv.org/pdf/2612.17347)
+
+**Focus:** Multimodal factual research through visual entity identification, web retrieval, and evidence aggregation. Feedback consists of retrieved real-world information and tool results. Construction uses Wikidata and Wikipedia snapshots; evaluation uses live web retrieval with cached results. Auxiliary Python executes computation, but the benchmark does not evaluate executed research experiments or new physical measurements.
+
+**Openness:** `Fixed collection of 339 questions with one to three supplied images and reference answers.`, `Agents choose web queries, image searches, crops, page visits, and sandboxed Python computations.`, `The default policy permits unrestricted tool ordering within a 50-turn budget.`
+
+**New physical measurements:** No
+
+**Limits:** The question set is fixed, while uncached web evidence can change. Retrieval summaries and answer judgments depend on LLMs. Some questions permit shortcuts, and removing an image does not eliminate all successful answers. No scientific simulator or physical measurement backend is described.
+
+| Training Interface | Source-Reported Support |
+| --- | --- |
+| Reward / evaluator | A benchmark training reward or training procedure is not established. Evaluation uses gpt-4o-1120 to judge semantic equivalence to the reference answer at temperature 0 with a 1024-token limit and up to five retries. A verdict containing [CORRECT] scores 1; other outputs, empty answers, and failed generations score 0. |
+| Reset | Separate question evaluations are described. An explicit environment reset or state-restoration interface is not established. Retrieval results persist in a SQLite cache and can be reused across evaluations. |
+| Branching | Multiple tool calls within a turn execute concurrently. Explicit trajectory forking, checkpoint restoration, or counterfactual environment branching is not established. |
+
+</details>
+
+<a id="paper-91d968ec4261e7a8"></a>
+
+<details>
+<summary>GitHubAD: A Full-History Test Collection for Tracing Vulnerabilities to Their Fixing Commits — details</summary>
+
+[Work](../README.md#paper-91d968ec4261e7a8) · [Source](https://arxiv.org/pdf/2612.16034)
+
+**Focus:** Evidence retrieval and selection linking recorded vulnerabilities to their fixing commits. Feedback comes from archived commit messages and diffs, CVE descriptions, NVD reports, and retrieval results. This is analysis of recorded software data; execution of vulnerability tests or new research experiments is not established.
+
+**Openness:** `Fixed corpus of default-branch histories from 2,816 repositories, paired with 8,401 CVEs.`, `Methods may retrieve and rank frozen commits; PatchHolmes agents inspect a shared shortlist of up to 100 commits through tool calls and submit one.`, `Released archives, vectors, keyword scores, shortlists, labels, runs, loader, and scorer support alternative methods on identical inputs.`
+
+**New physical measurements:** No
+
+**Limits:** Recorded fix labels are incomplete and imperfect. Every included CVE has a recorded fix, and only default-branch history is included. Public advisory memorization is unmeasured. Results concern frozen historical records rather than newly measured physical phenomena or newly executed vulnerability experiments.
+
+| Training Interface | Source-Reported Support |
+| --- | --- |
+| Reward / evaluator | An interactive agent training reward is not established. Evaluation counts any recorded fix as correct, treats errors or missing answers as misses, and reports Recall@k and MRR@100. The new tree reranker uses binary recorded-fix labels in five-fold cross-validation grouped by repository. |
+| Reset | Frozen inputs allow repeated comparisons and rescoring. An explicit environment reset or state-restoration API is not established. |
+| Branching | Alternative methods can inspect the same frozen histories and shared shortlists. Explicit trajectory forking, checkpoint restoration, or executable environment branching is not established. |
+
+</details>
+
 [↑ Contents](#contents)
 
 <a id="computational"></a>
@@ -7425,6 +7473,7 @@ Agents run, train, modify or replicate computational experiments. Feedback comes
 | [Playground Platform: Exploring Verification Stacks for Agentic Science in the Wild](#paper-fe848bb060a74522) | Scientific data + verifiers | Computational experiments | Paper-described |
 | [HER-Bench: Can Agents Build and Evolve a Research Agent Harness?](#paper-df56407fda964bf0) | Executed programs + evaluators | Computational experiments | Paper-described |
 | [RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research](#paper-41dec3d4d9ce78b6) | Executed programs + evaluators | Computational experiments | Paper-described |
+| [Can Coding Agents Build Search Engines?](#paper-9d67717fbaabbb56) | Executed programs + evaluators | Computational experiments | Paper-described |
 
 <a id="profile-mle-bench"></a>
 
@@ -9217,6 +9266,29 @@ Agents run, train, modify or replicate computational experiments. Feedback comes
 | Reward / evaluator | An agent-training objective is not established; evaluated model–harness systems remain fixed. Visible self-check measurements guide artifact improvement. The final verifier checks validity and executes the method on hidden inputs, assigning zero for invalid artifacts and normalizing native metrics with starter 0, reference 60 and ceiling 100; the hidden score is never returned to the agent (pages 5–8 and 11). |
 | Reset | Final verification uses a fresh separate container. The agent can revert its artifact to a previously kept version. A general environment reset API, deterministic replay and restoration of complete experiment state are not established (pages 6–7). |
 | Branching | The protocol saves every attempted artifact version and permits keeping or reverting changes, supporting alternative code candidates. Environment-state cloning, counterfactual branches and parallel agents within a rollout are not established; the stated setting uses one agent in a fixed container (pages 7 and 20). |
+
+</details>
+
+<a id="paper-9d67717fbaabbb56"></a>
+
+<details>
+<summary>Can Coding Agents Build Search Engines? — details</summary>
+
+[Work](../README.md#paper-9d67717fbaabbb56) · [Source](https://arxiv.org/pdf/2612.16984)
+
+**Focus:** 47 tasks evaluate autonomous search-system development and optimization through executed programs, model training, and iterative public validation, followed by private held-out verification. Feedback comes from computational results on supplied datasets and permitted APIs, rather than a physical apparatus or simulator.
+
+**Openness:** `Agents choose implementations, system designs, training methods, and validation experiments within fixed task requirements.`, `Corpora, dependencies, supplied weights, resource limits, and private held-out evaluation are fixed.`, `General internet access is blocked; designated APIs are available on permitted tasks.`, `The paper states that benchmark data and the evaluation toolkit are publicly released.`
+
+**New physical measurements:** No
+
+**Limits:** Each configuration receives one attempt per task within a 1–6 hour development budget. Runtime, memory, storage, API, and integrity constraints apply. Scores measure normalized utility rather than completion rate. Task bootstrap intervals do not establish repeated-run variability. Supplied datasets do not imply new physical measurements.
+
+| Training Interface | Source-Reported Support |
+| --- | --- |
+| Reward / evaluator | No benchmark-specific agent policy-training procedure is established. During development, agents may execute and validate candidate systems on public data. Final evaluation multiplies validity and compliance gates by a held-out utility metric in [0, 1]. Metrics include retrieval quality, answer quality, baseline improvement, and quality-gated efficiency. Deterministic scripts and task-specific LLM judges evaluate outputs; compliance uses deterministic checks and LLM-assisted artifact and trajectory audits. LLM-judged items average three judgments, and latency-sensitive tasks use the median of five timing runs. |
+| Reset | Each task uses an isolated development container and a fresh verification container that rebuilds or loads the exported deliverable. Verifier infrastructure or judge failures trigger fresh re-execution. Agent-controlled development resets and restoration of intermediate states are not established. |
+| Branching | Agents may build, train, revise, and validate candidate solutions during development. Explicit environment snapshotting, cloning, or branching from an identical intermediate state is not established. |
 
 </details>
 

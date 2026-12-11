@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "scope": "Targeted review of downloaded full texts: author/affiliation front matter and specified body, results, discussion or technical sections. Page references identify consulted PDF pages, including selected passages; this is not a claim of exhaustive line-by-line reading or independent reproduction. Downloads alone never establish review completion.",
   "reviews": {
     "f04": {
@@ -58869,6 +58869,686 @@
           5,
           6,
           23
+        ]
+      }
+    },
+    "paper-0cdad1a84973d516": {
+      "institutions": [
+        "Google"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        5,
+        9,
+        14
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "A Hypothesis Manager maintains a bounded portfolio under deterministic lifecycle safeguards. An Intervention Researcher allocates synchronized batches using EXPLORE, REFINE, COMPOSE, and TUNE. Sandboxed coding agents implement candidates, while persistent ledgers retain outcomes and provenance. Evaluation compares four baselines across three recommendation tasks, with 250 trials per method and five-fold champion re-evaluation.",
+      "evidence": "On KuaiRand-1K, RECTHRY scores 2.949 versus 2.633 for the strongest baseline. On KuaiRand-27K, it leads LLM agents but narrowly trails random hyperparameter search, 1.918 versus 1.924. On KuaiRec, evolutionary search wins, 2.534 versus 2.226. Champion cross-validation favors RECTHRY on both retrieval tasks. Audits uncover incorrect mechanism explanations despite verified performance gains.",
+      "discovery_use": "The primary contribution is autonomous experimental research: explicit hypotheses guide interventions, trial evidence updates research directions, and persistent lineage supports cross-branch reasoning and audit. Its concrete inference failures also inform discovery verification.",
+      "limits": "One search campaign per method and task limits conclusions about search reliability. Champion cross-validation does not substitute for repeated independent campaigns or untouched prospective evaluation after adaptive test feedback. Evolving execution bases complicate hypothesis attribution, and explanations require code-grounded ablations. The framework can miss orthogonal research directions. Component ablations and quantitative production results are absent. All 25 supplied text pages were reviewed; only pages 1 and 4 were visually inspected. No first-party release was verified.",
+      "classification_review": {
+        "date": "2026-12-11",
+        "category": "sci_methods",
+        "rationale": "The primary contribution is autonomous experimental research: explicit hypotheses guide interventions, trial evidence updates research directions, and persistent lineage supports cross-branch reasoning and audit. Its concrete inference failures also inform discovery verification.",
+        "pdf_sha256": "01a89ebfed318c324e3bb8255193e1bf6f635f3ebecce2319afff50f4ee2a8f3",
+        "evidence_pages": [
+          1,
+          5,
+          9,
+          14
+        ]
+      }
+    },
+    "paper-3105adcb91ca0f5a": {
+      "institutions": [
+        "Johns Hopkins University",
+        "Apple"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        5,
+        9,
+        16
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "The authors construct graphs from Wikidata relations, Wikipedia hyperlinks, and validated LLM-inferred edges. Topology-conditioned question generation and visual-first rewriting are followed by leakage, uniqueness, retrieval-necessity, and human checks. Models receive a shared ReAct harness with six tools and a 50-turn budget; a GPT-4o judge scores answer equivalence. Analyses include difficulty-adjusted logistic regression, blocked versus unrestricted tool ordering, and image-removal ablations.",
+      "evidence": "Gemini-3-Flash-Preview improves from 29.49% without tools to 72.27% with tools; human accuracy is 83.19%. Three-image questions have adjusted correctness odds of 0.53 relative to one-image questions, with a 95% interval of 0.38–0.78. Blocking interleaving reduces Qwen-30B accuracy from 14.45% to 9.97%. Removing one image reduces Claude Sonnet 4.6 accuracy by approximately 29–39 percentage points. Failure analyses distinguish incomplete visual search from failures to obtain or use answer-bearing evidence.",
+      "discovery_use": "Evaluates a concrete discovery capability: agents must identify unfamiliar visual entities, acquire external evidence, and combine complementary constraints through iterative research. Its primary contribution is an evaluation of multimodal knowledge acquisition and verification.",
+      "limits": "The benchmark is small and emphasizes Wikipedia-linked factual entities, especially geography and cultural or civic topics. Approximately 5–10% of questions admit human shortcuts; substantial accuracy remains after removing an image, qualifying universal image-necessity claims. Image-count groups contain different questions, so regression with a direct-inference difficulty proxy does not establish a causal image-count effect. Interleaving and image-removal experiments each use one model. LLM generation, summarization, judging, and live retrieval introduce dependencies and possible errors. No currently accessible first-party release was verified: arXiv announces a forthcoming dataset, while indexed Hugging Face listings conflict with the live author profile showing no public datasets. All supplied page texts were reviewed; visual inspection covers only pages 2 and 8, without independent reproduction.",
+      "classification_review": {
+        "date": "2026-12-11",
+        "category": "benchmarks",
+        "rationale": "Evaluates a concrete discovery capability: agents must identify unfamiliar visual entities, acquire external evidence, and combine complementary constraints through iterative research. Its primary contribution is an evaluation of multimodal knowledge acquisition and verification.",
+        "pdf_sha256": "a7e833c40227c865fe519e978dcc7ba560679c112d6b877017ff103071cfef41",
+        "evidence_pages": [
+          1,
+          5,
+          9,
+          16
+        ]
+      }
+    },
+    "paper-1388328d4bcfaf00": {
+      "institutions": [
+        "National University of Singapore, NExT++ Research Centre"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        4,
+        11
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "Studies are compared by knowledge content, internal carrier, research operation, and validation evidence. The framework separates behavioral access tests, representation probes, causal interventions, elicitation, and transfer, with controls for supervision, inference budget, donor dependence, and retained capabilities.",
+      "evidence": "The synthesis shows that readable information need not guide the model's own decisions, improved answers can arise from several information sources, and transfer accuracy alone does not establish independent recipient capability. Representative studies illustrate probe confounding, intervention-based validation, and compositional gains that still require a donor at inference.",
+      "discovery_use": "The survey supplies an explicit evidential framework for discovering, validating, and reusing model knowledge. Its distinctions between recoverability, causal use, new evidence, and generalizable capability directly inform agents that propose and verify knowledge.",
+      "limits": "This is a thematic synthesis rather than a new experimental demonstration of discovery capability. Numerical results belong to heterogeneous cited studies and should not be pooled. The supplied excerpts substantiate the framework and representative comparisons, but omit much of the detailed evaluation and future-directions sections; this assessment is a targeted body review.",
+      "classification_review": {
+        "date": "2026-12-11",
+        "category": "foundations",
+        "rationale": "The survey supplies an explicit evidential framework for discovering, validating, and reusing model knowledge. Its distinctions between recoverability, causal use, new evidence, and generalizable capability directly inform agents that propose and verify knowledge.",
+        "pdf_sha256": "de43159d128362a370b815d3a01dbcf4f3437efb8413011d766ba9d55bb3668a",
+        "evidence_pages": [
+          1,
+          4,
+          11
+        ]
+      }
+    },
+    "paper-0ce4928ba2e43105": {
+      "institutions": [
+        "Tsinghua University",
+        "Peking University",
+        "Velabot AI"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        3,
+        6
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "Trains a horizon-conditioned skip-dynamics model using source observations and committed action prefixes. Distillation, a lightweight tokenizer, compilation, and selective encoding and decoding reduce forecasting overhead. Experiments compare frozen and adapted policies, include fixed-schedule stale/forecast/oracle controls, and test Kinetix, Meta-World MT50, and physical conveyor picking.",
+      "evidence": "Forecasting latency decreases from 4,178.7 to 31.3 ms on an RTX 4090. With policy and schedule fixed, Meta-World macro success rises from 47.56% with stale images to 55.91% with forecasts, against 60.53% with oracle images. Forecast-aware policy adaptation reaches 63.17%. Physical picking succeeds in 31/50 trials versus RTC’s 26/50. Kinetix also shows substantially stronger performance under large policy delays.",
+      "discovery_use": "Develops learned action-conditioned world prediction and tests whether predicted future observations improve agent decisions. Its connection is predictive world representation for embodied agents; the demonstrated capability is delay-robust control rather than scientific hypothesis discovery.",
+      "limits": "Kinetix predicts low-dimensional state, so its results do not independently validate RGB prediction. Physical evaluation covers one demonstrated task, and completion times include successful trials only. Forecasting adds memory and serial computation costs. A single source frame limits velocity inference for independently moving objects, and longer horizons increase error. The 31.3 ms forecast measurement is not the full physical deployment latency, which averages 144.71 ms.",
+      "classification_review": {
+        "date": "2026-12-11",
+        "category": "causality",
+        "rationale": "Develops learned action-conditioned world prediction and tests whether predicted future observations improve agent decisions. Its connection is predictive world representation for embodied agents; the demonstrated capability is delay-robust control rather than scientific hypothesis discovery.",
+        "pdf_sha256": "0e6516880b6fb31d5ad3372fd268c65982cd831273fadea59a699e1aeb91ef63",
+        "evidence_pages": [
+          1,
+          3,
+          6
+        ]
+      }
+    },
+    "paper-0e5d51fc8f87a430": {
+      "institutions": [
+        "DAGroup, Peking University",
+        "NVIDIA",
+        "Magenta Labs, Impossible Inc."
+      ],
+      "consulted_pdf_pages": [
+        1,
+        7,
+        9
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "Distills 2,048 successful teacher trajectories, then applies multi-simulator GRPO with binary success rewards and a frozen vision encoder. A persistent Python session supplies memory, perception calls, motion commands, and outcome checks. Controlled SFT ablations remove annotations while retaining identical executable statements.",
+      "evidence": "Reports 88.5% LIBERO success, 61.2% on unseen RoboLab-120, and 57.1% on unseen RoboTwin 2.0. RCR adds 6.6 and 12.1 percentage points on the unseen benchmarks in the controlled SFT comparison and sharply reduces repetition loops. Generated tokens fall 18–45 times relative to PEAR. Repeated physical trials succeed in 7/10 stacking and 8/10 clutter-search attempts.",
+      "discovery_use": "Contributes post-training and a programmatic agent interface that improve transfer to unfamiliar tasks and embodiments. Feedback checks and retained contextual annotations support verification and recovery when actions fail.",
+      "limits": "Physical reliability is quantified on only two tasks with ten trials each. Failures include mistaken object identification, protective stops, and a server connection error. The compact model depends on segmentation, depth, calibration, and clear instructions. Latency comparisons use different hardware; some frontier-model comparisons use different episode sets or reasoning settings. A checkpoint for this specific 27B release was not verified.",
+      "classification_review": {
+        "date": "2026-12-11",
+        "category": "learning",
+        "rationale": "Contributes post-training and a programmatic agent interface that improve transfer to unfamiliar tasks and embodiments. Feedback checks and retained contextual annotations support verification and recovery when actions fail.",
+        "pdf_sha256": "a1767f857b2081e5e91578a78b73201564f8a79d5971d2982e199081ee45fc50",
+        "evidence_pages": [
+          1,
+          7,
+          9
+        ]
+      }
+    },
+    "paper-105fd766962fd0d7": {
+      "institutions": [
+        "Harbin Institute of Technology",
+        "S-Lab, Nanyang Technological University",
+        "Shandong University",
+        "Raytron Technology Co., Ltd.",
+        "Tsinghua University"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        7,
+        14
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "A residual vector-quantized inverse dynamics encoder produces coarse-to-fine transition tokens. Corrupting the coarsest scale is trained to recover the initial frame, while additive composition of adjacent coarse tokens predicts a two-step transition. Nine coarse tokens supervise VLA pretraining, followed by robot-action fine-tuning. Evaluation covers LARY probes, SimplerEnv, four Franka tasks, and controlled ablations.",
+      "evidence": "LARY average classification reaches 51.08% and regression MSE 0.58, although stronger visual-backbone baselines win some splits. EgoDex pretraining yields 64.6% simulated success versus 52.1% for LAPA and 61.7% real-world success versus 38.7%. Both auxiliary branches reach 60.4% simulated success; composition alone falls below the unconstrained baseline.",
+      "discovery_use": "Learns reusable transition representations from unlabeled observations, with explicit tests of where action information resides and whether it transfers across visual contexts. This provides a concrete training contribution toward agents acquiring predictive world representations, although autonomous discovery is not evaluated.",
+      "limits": "Sensitivity under latent corruption does not establish exclusive action localization or causal identification. The authors explicitly acknowledge that diagonal responses follow the training objective. Additive composition is a design prior. Evidence covers a fixed hierarchy and limited embodiments; stacking and semantic target selection remain difficult. Only supplied representative figures were visually inspected.",
+      "classification_review": {
+        "date": "2026-12-11",
+        "category": "learning",
+        "rationale": "Learns reusable transition representations from unlabeled observations, with explicit tests of where action information resides and whether it transfers across visual contexts. This provides a concrete training contribution toward agents acquiring predictive world representations, although autonomous discovery is not evaluated.",
+        "pdf_sha256": "e8484b790331266dc087cba2f13357924137a2416efaa628f2cfea4a38c262c7",
+        "evidence_pages": [
+          1,
+          7,
+          14
+        ]
+      }
+    },
+    "paper-91d968ec4261e7a8": {
+      "institutions": [
+        "Stevens Institute of Technology"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        8,
+        10
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "The collection freezes default-branch histories for 2,816 repositories and 8,401 CVEs, with 15.39 million commit vectors, keyword scores, shared shortlists, and six baseline runs. Two independent annotators audit 218 label pairs. A new tree reranker uses repository-grouped cross-validation.",
+      "evidence": "The strongest PatchHolmes agent achieves 64.27% Recall@1 despite shortlist coverage of 93.86%. The non-LLM reranker reaches 63.11%, while IRCoT reaches about 32%. Five runs perform worse on longer histories. Audited strict label precision is estimated at 92.28%.",
+      "discovery_use": "GitHubAD directly evaluates agents investigating repository histories to identify evidence linking vulnerabilities to fixes. Frozen inputs, shared candidate lists, audited labels, and archived agent runs make search and selection failures measurable.",
+      "limits": "Labels are incomplete, the audit measures precision rather than recall, and default-branch archives omit other branches. Every included CVE already has a recorded fix. Public advisory memorization is unmeasured. Agent differences require caution: only the reported label-source comparisons survive the stated multiple-testing correction. The dataset release is verified by the supplied primary API check; the Zenodo destination could not be independently fetched.",
+      "classification_review": {
+        "date": "2026-12-11",
+        "category": "benchmarks",
+        "rationale": "GitHubAD directly evaluates agents investigating repository histories to identify evidence linking vulnerabilities to fixes. Frozen inputs, shared candidate lists, audited labels, and archived agent runs make search and selection failures measurable.",
+        "pdf_sha256": "ba315d3963f9749ad0d42980b5c86ef427a2ce3771eaea54e9fe6de2edacf46e",
+        "evidence_pages": [
+          1,
+          8,
+          10
+        ]
+      }
+    },
+    "paper-7ceb2c220a1fd0c5": {
+      "institutions": [
+        "EPFL",
+        "NVIDIA",
+        "KE:SAI",
+        "Stanford University"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        3,
+        9
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "Samples sharing a prompt or visited state form groups. Centered rewards define a first-order reward-weighted target; kernel distribution matching produces directions in fixed features. These directions are pulled back to samples and fitted through shifted velocity targets along cached trajectories. Control groups use directly simulated plans or one executed action's advantage with zero baselines for unexecuted samples.",
+      "evidence": "SD3.5 total reward increases 59.7%; Wan video reward reaches 0.52 versus 0.22 for DiffusionART at comparable compute. Cosmos3-Nano single-sample Physics-IQ rises from 55.79 to 60.84; Super rises from 58.89 to 63.64. The 67.85 Super headline additionally uses weight averaging and best-of-eight consensus. Driving improves from 1.89 to 2.75 km per at-fault event. Humanoid policies exceed baseline 295M-step returns after 197M steps on seven motions.",
+      "discovery_use": "Provides a general feedback-driven training method with concrete improvements to physical world prediction and embodied learning. Simulation-supervised world-model transfer and supplementary ground-truth-free test-time adaptation make the discovery-training connection substantive, although scientific hypothesis generation is not tested.",
+      "limits": "Representations, kernels, and training details vary by task; closed-loop grouping requires a critic or revisitable simulator states. Several visual-generation comparisons have one training seed. Driving uses a proprietary base policy and reports the better of two seeds. Super's single-sample advantage over DiffusionART is small. Supplementary test-time adaptation uses test inputs and model-consensus rewards, so it is distinct from held-out simulation-to-real transfer.",
+      "classification_review": {
+        "date": "2026-12-11",
+        "category": "learning",
+        "rationale": "Provides a general feedback-driven training method with concrete improvements to physical world prediction and embodied learning. Simulation-supervised world-model transfer and supplementary ground-truth-free test-time adaptation make the discovery-training connection substantive, although scientific hypothesis generation is not tested.",
+        "pdf_sha256": "85f97c6fba5565f4ece44e8a98a9997d25cfa942052d44fcb97faf53c17004d5",
+        "evidence_pages": [
+          1,
+          3,
+          9
+        ]
+      }
+    },
+    "paper-fd348f5608980253": {
+      "institutions": [
+        "Mohamed bin Zayed University of Artificial Intelligence, UAE"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        4,
+        5
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "A sliding cache retains recent context while evicted attention keys and values are quantized to disk. A compact image index retrieves relevant chunks without frame re-encoding. Captions and summaries provide complementary memory. Timing training adds post-answer silence and iteratively corrects mistimed model rollouts while using KL regularization on other decisions.",
+      "evidence": "The 4B model reports 70.4 average perception/memory performance and 54.2 proactive performance, with 1.64-second GPU answer latency versus OneStreamer's 9.02 seconds. Timing correction raises OVO-Timing F1 from 39.8 to 47.6. The 0.8B phone implementation reports 0.33-second answers and 7.9% battery consumption over an hour. A first-party code repository is verified; model checkpoints were not independently verified.",
+      "discovery_use": "The concrete connection is persistent evidence access for continuously observing agents: old visual evidence remains retrievable, and corrected rollouts teach the assistant to wait for confirming observations. This is a supporting systems contribution, with discovery itself untested.",
+      "limits": "Benchmarks assess video questions and event alerts rather than autonomous discovery. Storage grows with stream duration, retrieval runs even when unnecessary, and answering is not full duplex. Several baselines use polling, while proprietary latency includes cloud-service effects. Phone results use one device with uncontrolled room temperature. The one-hour needle test has only ten needles per length.",
+      "classification_review": {
+        "date": "2026-12-11",
+        "category": "systems",
+        "rationale": "The concrete connection is persistent evidence access for continuously observing agents: old visual evidence remains retrievable, and corrected rollouts teach the assistant to wait for confirming observations. This is a supporting systems contribution, with discovery itself untested.",
+        "pdf_sha256": "11a6cdb6754e80a3b9d23c96d1257ab0e331f55e394bb6480f52ba85aa0e115c",
+        "evidence_pages": [
+          1,
+          4,
+          5
+        ]
+      }
+    },
+    "paper-04293fffd82df8a2": {
+      "institutions": [
+        "National University of Singapore",
+        "The Chinese University of Hong Kong"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        4,
+        8
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "Appends entity-state tokens to a multiplayer video transformer and jointly denoises state and video at the same noise level. Two-stage distillation combines flow-map learning with on-policy distribution matching, teacher-state alignment, and probe-based view alignment. Evaluation uses disjoint game matches, matched-budget baselines, state-design ablations, and controlled velocity interventions.",
+      "evidence": "Under matched Rocket League training budgets, gFID improves from MIRA’s 12.87 to 11.81 and cross-view error from 1.312 to 1.118. The final one-step model achieves 26.7 FPS per view with compiled pipelined decoding and strong one-minute rollout scores. The strongest ball intervention moves it in the commanded direction in 97% of 64 clips. Transfer is demonstrated on Counter-Strike 2.",
+      "discovery_use": "Introduces an explicit, inspectable world representation whose interventions affect subsequent observations across agents. This directly supports predictive simulation and controlled investigation of action consequences, although autonomous discovery is not evaluated.",
+      "limits": "Evidence covers two games, with Counter-Strike 2 restricted to Dust II. Several competing communication mechanisms are reproduced on the authors’ backbone rather than evaluated as complete original systems. The state probe used for view alignment also supplies evaluation metrics, creating dependence between optimization and measurement. MIRA retains lower car-contact error, and some distillation ablations outperform the final model on individual metrics. Intervention following does not establish causal identification or physical correctness outside these domains.",
+      "classification_review": {
+        "date": "2026-12-11",
+        "category": "causality",
+        "rationale": "Introduces an explicit, inspectable world representation whose interventions affect subsequent observations across agents. This directly supports predictive simulation and controlled investigation of action consequences, although autonomous discovery is not evaluated.",
+        "pdf_sha256": "2d4dab75781ee244c5f34dfa7cb9131d486c5cec476fda9dccab8225e355b7fb",
+        "evidence_pages": [
+          1,
+          4,
+          8
+        ]
+      }
+    },
+    "paper-9d67717fbaabbb56": {
+      "institutions": [
+        "University of Science and Technology of China",
+        "Beijing Academy of Artificial Intelligence",
+        "Stanford University",
+        "Independent",
+        "Institute of Automation, Chinese Academy of Sciences",
+        "Renmin University of China",
+        "Hong Kong University of Science and Technology",
+        "State Key Laboratory of Cognitive Intelligence",
+        "Hong Kong Polytechnic University"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        4,
+        5
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "Uses containerized development followed by fresh-container verification on private queries. Scores combine validity, compliance, and continuous task utility. Tasks span pipelines, model training, and retrieval-augmented generation. Fourteen model–harness configurations receive one attempt per task, supplemented by task-level uncertainty estimates, trajectory analysis, and comparisons with reference systems.",
+      "evidence": "The leading configuration reaches 52.7 Score@1; all open-weight configurations remain below 30. Across 658 trials, 82.2% obtain positive scores, but only 21.4% reach 50 points and 2.3% receive full credit. Failures reveal mismatched objectives, quality–latency trade-offs, unreliable validation, and poor held-out generalization. One agent-trained retriever exceeds its human-designed reference on the specified metric.",
+      "discovery_use": "Evaluates autonomous system and algorithm development through experimentation, validation feedback, and independent held-out verification. This is a concrete evaluation of agent research and optimization capabilities, extending beyond ordinary code correctness.",
+      "limits": "Score@1 measures normalized utility rather than task completion. Each configuration has only one attempt per task; task bootstrap intervals do not measure repeated-run variability. Model and harness choices are confounded, and some runs use fallback models or encounter modality errors. Automated judges contribute to compliance and trajectory analysis. Reported agent costs exclude gateway APIs and verifier judges. Review covers supplied pages 1–16 and 41, not all 43 pages or remaining appendices.",
+      "classification_review": {
+        "date": "2026-12-11",
+        "category": "benchmarks",
+        "rationale": "Evaluates autonomous system and algorithm development through experimentation, validation feedback, and independent held-out verification. This is a concrete evaluation of agent research and optimization capabilities, extending beyond ordinary code correctness.",
+        "pdf_sha256": "401562eb7230ec7cb3a257288c16de2b8c74f4c9c78f406db555ba1fd366a401",
+        "evidence_pages": [
+          1,
+          4,
+          5
+        ]
+      }
+    },
+    "paper-65223dd5a16509d1": {
+      "institutions": [
+        "UC San Diego",
+        "Zhejiang University",
+        "University of Michigan",
+        "University of Toronto",
+        "Rutgers University"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        4,
+        15
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "Tracks bounded signed support scores and detects a small span in their cumulative means over three iterations. A held-out feature set selects the stopping tolerance. Terminal verification uses cached TokenChange evidence from positive and negative feature clamps. Experiments cover 100 features per target model, two target models, two agent backbones, eight runs, fixed-budget ablations, and input- and output-side evaluation.",
+      "evidence": "Non-cached tokens decrease 74.9–88.7% relative to SAGE across four configurations, while mean output scores improve by 0.3–2.7 percentage points. Quality preservation is uneven: Llama generative accuracy falls from 55.1% to 46.7% with the smaller agent. Adding the modules to SAGE produces smaller and variable savings, showing that the full pipeline contributes beyond the stopping rule.",
+      "discovery_use": "Directly studies hypothesis-driven discovery of unknown feature semantics through designed activation tests and intervention evidence. Its contribution controls when an investigative agent should stop refining and perform terminal verification.",
+      "limits": "Only two target LLMs and limited SAE settings are tested, with automated quality evaluation by one evaluator model. Stability of a cumulative mean does not imply correctness; bounded scores guarantee eventual handoff even without semantic convergence. Token accounting excludes abandoned attempts, evaluation calls, and shared TokenChange computation. Default verification discards intervention signs. The author-listed GitHub repository is verified but currently empty, so an implementation release could not be inspected.",
+      "classification_review": {
+        "date": "2026-12-11",
+        "category": "sci_methods",
+        "rationale": "Directly studies hypothesis-driven discovery of unknown feature semantics through designed activation tests and intervention evidence. Its contribution controls when an investigative agent should stop refining and perform terminal verification.",
+        "pdf_sha256": "3d1d61ed493b2b7f0a672e74b5432c45838fda68cc6ecd4024c71c98c44677a4",
+        "evidence_pages": [
+          1,
+          4,
+          15
+        ]
+      }
+    },
+    "paper-3e79fc3c6de21e59": {
+      "institutions": [
+        "Seoul National University",
+        "MPI-SWS",
+        "KAIST",
+        "Adobe Research",
+        "SK hynix Inc."
+      ],
+      "consulted_pdf_pages": [
+        1,
+        4,
+        7
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "One language model updates a natural-language belief, optionally queries a fixed skill bank, assesses retrieved procedures for applicability and utility, and selects actions. A separate call adapts skill content. Training combines successful demonstrations with GRPO, optionally penalizing retrieval counts outside a target range.",
+      "evidence": "Before task-specific RL, average success reaches 82.1% on ALFWorld and 33.6% on WebShop, exceeding the compared frameworks. RL reaches 98.8% ALFWorld success and a WebShop score of 90.3; WebShop success is 82.0%, below Skill1’s 82.9%. SkillsBench reward improves over retrieved skills alone by 0.6 and 3.1 points for the two tested models. Warmed-up RL controls still trail B-MEM on ALFWorld.",
+      "discovery_use": "B-MEM directly supports agents operating with unknown facts: it maintains explicit beliefs, separates unverified conditions from observations, and adapts retained procedural knowledge into conditional guidance and verification actions.",
+      "limits": "Evaluation covers language-based environments. Beliefs are model-generated estimates without formal posterior guarantees. Fixed skill banks do not demonstrate continual memory acquisition, and declining retrieval only suggests internalization. Adaptation does not improve every individual ablation: GPT-6-luna’s ALFWorld result is higher without adaptation. Reported compute overhead excludes retrieval. No autonomous scientific investigation is tested.",
+      "classification_review": {
+        "date": "2026-12-11",
+        "category": "systems",
+        "rationale": "B-MEM directly supports agents operating with unknown facts: it maintains explicit beliefs, separates unverified conditions from observations, and adapts retained procedural knowledge into conditional guidance and verification actions.",
+        "pdf_sha256": "cbc2d1e7c5f07fea5fe31dfc8fb9af86a75f06ad21bb09a6191db4805697a176",
+        "evidence_pages": [
+          1,
+          4,
+          7
+        ]
+      }
+    },
+    "paper-7f97e50e596587a9": {
+      "institutions": [
+        "Halley-Lab",
+        "THU",
+        "UIUC",
+        "PolyU",
+        "PKU",
+        "CUHK-SZ",
+        "USTC",
+        "NUS",
+        "INSAIT",
+        "HKUST",
+        "ZJU",
+        "FZU",
+        "OpenEnvision",
+        "NJU",
+        "UM",
+        "ICT, CAS",
+        "EITECH",
+        "RUC",
+        "HKU",
+        "UCLA",
+        "ETH Zurich"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        12,
+        70
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "A common formulation separates program structure, continuous parameters, host execution, and observable world state. The survey organizes eight representation families and catalogs 50 training corpora and 71 benchmarks. It analyzes execution filtering, target access, shared data lineage, and normalization, and proposes verification through held-out design-intent interventions.",
+      "evidence": "The authors report that execution and static appearance dominate existing evaluation, while only one surveyed benchmark partially tests newly inferred code counterfactually. The synthesis explains how identical resting outputs can conceal different dependencies and how execution feedback supports program repair and library induction. These are survey findings and protocol proposals, not demonstrated gains from a new discovery agent.",
+      "discovery_use": "The survey connects executable world representations, feedback-driven coding agents, reusable libraries, and counterfactual verification. These provide concrete foundations for agents inferring and testing structured world knowledge beyond matching static observations.",
+      "limits": "Coverage is purposive rather than an exhaustive bibliometric census. Verification-channel assignments lack multi-annotator agreement measurement, and confounder analyses depend on available logs and ablations. Supplied pages summarize the audit and proposed protocol but omit the detailed evaluation section, so individual benchmark classifications and protocol effectiveness cannot be independently assessed here.",
+      "classification_review": {
+        "date": "2026-12-11",
+        "category": "foundations",
+        "rationale": "The survey connects executable world representations, feedback-driven coding agents, reusable libraries, and counterfactual verification. These provide concrete foundations for agents inferring and testing structured world knowledge beyond matching static observations.",
+        "pdf_sha256": "12cd4a278083a384b329275cc8f4a31a9920c7f4705470e913b5f5fced1795bb",
+        "evidence_pages": [
+          1,
+          12,
+          70
+        ]
+      }
+    },
+    "paper-2021981bc2b37f2d": {
+      "institutions": [
+        "The Hong Kong University of Science and Technology",
+        "Tencent Robotics X",
+        "Jilin University"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        7,
+        9
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "A video backbone and action expert are jointly trained with flow matching on approximately 6,500 hours of demonstrations. Guidance Progress Modeling predicts tracked targets and remaining trajectory segments. Guidance masking supports independent operation, while post-training perturbations address imperfect prompts. A VLM observes outcomes and updates subtasks and spatial guidance.",
+      "evidence": "VLM guidance raises randomized RoboTwin success from 55.6% to 69.4%. RoboDojo category-averaged success reaches 34.24%. Real-robot rule-transfer tasks achieve 20/20 successes for shuffled pairings and 18/20 for category matching. Holding other training settings fixed, guidance-annotated future targets improve eight-task success from 71% to 80%.",
+      "discovery_use": "Steerability pretraining connects predictive world-action modeling to feedback-guided behavior in unfamiliar settings. Its concrete discovery connection is inferring previously unspecified placement rules from demonstrations and applying them after scene rearrangement, supported by observation-based guidance revision.",
+      "limits": "The scaling comparison evaluates guided Steer-S1 against an unguided WAM, so it does not isolate pretraining alone. Real-world reasoning comparisons also give only Steer-S1 a VLM planner. Rule-transfer tasks have 20 trials each and use an adapted placement skill. Rare motions remain difficult; VLM calls add roughly four seconds. No autonomous scientific investigation is demonstrated.",
+      "classification_review": {
+        "date": "2026-12-11",
+        "category": "learning",
+        "rationale": "Steerability pretraining connects predictive world-action modeling to feedback-guided behavior in unfamiliar settings. Its concrete discovery connection is inferring previously unspecified placement rules from demonstrations and applying them after scene rearrangement, supported by observation-based guidance revision.",
+        "pdf_sha256": "51f0b5a77329630c02eb0d610761271ad5bdb4522c63b8e993740f09c0ec8388",
+        "evidence_pages": [
+          1,
+          7,
+          9
+        ]
+      }
+    },
+    "paper-7150a525eced2bd1": {
+      "institutions": [
+        "Shanghai Artificial Intelligence Laboratory",
+        "Northwestern Polytechnical University"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        7,
+        12
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "Static geometry and illumination are baked into shared RGB-depth probes and distance fields. Four CUDA kernels combine probe-based views with dynamic articulated and rigid actors using depth compositing. Experiments measure rendering throughput, physics and visual agreement, coupled training speed, and transfer into native Unreal Engine across manipulation, navigation, locomotion, and flight.",
+      "evidence": "The reported peak is 1,007,072 FPS for 65,535 static 80-by-80 environments on an RTX 4090. Articulated 128-by-128 rendering reaches 405,913 FPS. Full R2R-CE training falls from 48 hours to 69.7 minutes with similar validation success. OpenFlyV2 post-training raises held-out native-engine success from 68% to 80%, with 3.22-fold total training acceleration.",
+      "discovery_use": "SpatialRT provides infrastructure explicitly evaluated for feedback-driven agent learning, interactive imitation, and world-action model post-training. Its editable environments and held-out evaluation protocols concretely support learning through interaction and testing behavior under unfamiliar conditions.",
+      "limits": "The headline 208–2,466-fold comparison uses the static 80-by-80 peak against 128-by-128 baselines; articulated 128-by-128 speedup over Isaac Sim is 83.7-fold. Some training comparisons differ in GPU type or count. Static lighting and backgrounds are baked; fluid, cloth, and fine specular effects exceed the design scope. Native-engine transfer is not physical-robot transfer. Flight test sets can be small. Only pages 1 and 7 were visually inspected.",
+      "classification_review": {
+        "date": "2026-12-11",
+        "category": "systems",
+        "rationale": "SpatialRT provides infrastructure explicitly evaluated for feedback-driven agent learning, interactive imitation, and world-action model post-training. Its editable environments and held-out evaluation protocols concretely support learning through interaction and testing behavior under unfamiliar conditions.",
+        "pdf_sha256": "41bbb4b16e4c914a09d4737d9ffe657bd17015f3a23f18b4586bada2a074a9a4",
+        "evidence_pages": [
+          1,
+          7,
+          12
+        ]
+      }
+    },
+    "paper-59606472f88d5718": {
+      "institutions": [
+        "SSE, CUHKSZ",
+        "GenuX",
+        "FNii-Shenzhen"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        10,
+        11,
+        15
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "InstRoPE encodes instance identity and camera-to-anchor geometry in separate attention channels. A residual attention branch with LoRA and zero-initialized modulation augments pretrained video transformers. HyperScene supplies 22,126 artist-modeled scenes and 87,000 videos. Evaluation uses PROWBench, held-out scenes, and controlled encoding, conditioning, temporal-alignment, and data ablations.",
+      "evidence": "The MiniMax-H3 version reports long-horizon memory of 66.1 versus AgentGarten's 61.3 and H3-Base's 18.8. On HyperScene, memory reaches 67.8 versus 60.1 for RayRoPE in the encoding ablation. Results support improved correspondence, camera following, and appearance retention rather than uniformly superior visual quality or text adherence.",
+      "discovery_use": "Persistent object identity and geometric correspondence are concrete world-representation contributions relevant to maintaining consistent observations during exploration and revisits. Inclusion concerns discovery-supporting world representations; autonomous discovery itself is not evaluated.",
+      "limits": "The renderer receives known scene geometry, instance assignments, and camera metadata; it does not discover objects or infer causal dynamics. Training uses five-second clips, and the 30-second long-horizon evaluation is subsampled to 15 seconds. Indoor coverage, richer object states, rendering cost, latency, and longer rollouts remain limitations. Only pages 1 and 3 were visually inspected. The author-listed project could not be fetched, and no first-party code, dataset, or model release was verified.",
+      "classification_review": {
+        "date": "2026-12-11",
+        "category": "causality",
+        "rationale": "Persistent object identity and geometric correspondence are concrete world-representation contributions relevant to maintaining consistent observations during exploration and revisits. Inclusion concerns discovery-supporting world representations; autonomous discovery itself is not evaluated.",
+        "pdf_sha256": "b25d7f90e38523c0bf7a6cff969db299ef8e0a11af34d9f0da0504b9ec37c7b7",
+        "evidence_pages": [
+          1,
+          10,
+          11,
+          15
+        ]
+      }
+    },
+    "paper-9bd1259e5c64a125": {
+      "institutions": [
+        "Peking University",
+        "Tsinghua University",
+        "The University of Hong Kong",
+        "HKUST (GZ)",
+        "Chinese Academy of Sciences",
+        "Sun Yat-sen University"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        5,
+        6,
+        11
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "On BEHAVIOR-1K, visual SLAM builds an online TSDF map, posture-conditioned reachability masks guide arm and stance selection, and grasp previews support verification. Goal-level and motion-level primitives return measured execution receipts for replanning. Static language priors are extracted from training demonstrations. Evaluation covers 100 BEHAVIOR tasks, 37 RobotAgentBench tasks, paired backbone comparisons, component ablations, and runtime profiling.",
+      "evidence": "The system reports 42% BEHAVIOR success and 0.5485 mean task progress versus RoboHarness V2's 26% and 0.4572. RobotAgentBench's five-dimension average reaches 70.5, including 90.7 on Discovery. On the 20-task ablation subset, combining both primitive tiers reduces decision turns by 34.5% versus motion-only execution while improving progress.",
+      "discovery_use": "MobileRUA contributes an agent harness combining spatial memory, action verification, and feedback-based replanning for cross-room search and manipulation. Explicit task-discovery and recovery evaluations establish a concrete connection to embodied discovery beyond generic robot execution.",
+      "limits": "Training-free execution still receives task-specific demonstration-derived language priors. RobotAgentBench uses a public occupancy map rather than the BEHAVIOR online mapping setup. BEHAVIOR uses one episode per task; baseline model, simulator version, seeds, and leaderboard splits are not fully matched. Average episodes take 170.7 minutes, including 128.2 minutes of model waiting, and 29 reach the cutoff. Contact control lacks tactile sensing. Only pages 1 and 6 were visually inspected.",
+      "classification_review": {
+        "date": "2026-12-11",
+        "category": "systems",
+        "rationale": "MobileRUA contributes an agent harness combining spatial memory, action verification, and feedback-based replanning for cross-room search and manipulation. Explicit task-discovery and recovery evaluations establish a concrete connection to embodied discovery beyond generic robot execution.",
+        "pdf_sha256": "da1210193a2388369e3e27a0335f180b1c0c25f6dcd0222b94742ef1b5466de6",
+        "evidence_pages": [
+          1,
+          5,
+          6,
+          11
+        ]
+      }
+    },
+    "paper-340544e65d6204be": {
+      "institutions": [
+        "LLM-Core Xiaomi",
+        "LUMIA Lab, Shanghai Jiao Tong University"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        3,
+        14
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "Three looping designs, an unlooped model, and depth upcycling are compared using the same trajectory order and training settings over 87B tokens. Evaluation includes validation and external-source trajectory losses, two public agent benchmarks, and an internal engineering benchmark. Additional 24B-parameter experiments examine continued pretraining and training from scratch under repeated data.",
+      "evidence": "The expert-tied loop adds 0.74% parameters versus 38% for upcycling and achieves similar benchmark pass rates. DeepSWE success is 44.0% versus 23.0% for the unlooped model; AutomationBench improves from 35.8% to 44.3%. Validation loss falls from 0.643 to 0.571 despite higher final training loss. Generated tokens decline by 11–36%. Smaller-model experiments support a regularization benefit from sharing.",
+      "discovery_use": "This is relevant enabling research on training iterative latent computation for long-horizon agents. Controlled comparisons connect weight sharing to generalization from scarce repeated trajectories and to solving unfamiliar engineering problems verified by hidden tests. Transfer to scientific discovery remains untested.",
+      "limits": "Equal training tokens do not mean equal compute relative to the unlooped baseline; compute matching primarily concerns the added-depth alternatives. Fewer generated tokens do not establish lower serving latency or energy. A fully shared loop training step takes about 1.7 times the vanilla step time. Results use one model family, private trajectory data, a custom harness, and an internal benchmark without reported uncertainty intervals. The preferred sharing design changes when trained from scratch. No first-party code or checkpoint release was verified.",
+      "classification_review": {
+        "date": "2026-12-11",
+        "category": "learning",
+        "rationale": "This is relevant enabling research on training iterative latent computation for long-horizon agents. Controlled comparisons connect weight sharing to generalization from scarce repeated trajectories and to solving unfamiliar engineering problems verified by hidden tests. Transfer to scientific discovery remains untested.",
+        "pdf_sha256": "1f9c3b2581bc68cc7c6384e53380c8af0690e3ca800c8c246e9ec3e603bdba6c",
+        "evidence_pages": [
+          1,
+          3,
+          14
+        ]
+      }
+    },
+    "paper-35f14eaff60dab5f": {
+      "institutions": [
+        "Independent Researcher"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        8,
+        16
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "Stores direct and propagated signal accumulators with lazy exponential decay and bounded readout. Propagation respects temporal validity and tenant boundaries and can protect shared entities during source retraction. Concept induction combines embedding clustering with LLM proposals; risk-tiered ontology promotion enables structural audits. Seven evaluation suites compare mechanisms on frozen indexed graphs.",
+      "evidence": "Relation-only signals scored 76/78 on LongMemEval versus 75/78 for baseline, a statistically inconclusive improvement. Unconditional historical chunk suppression reduced historical/comparative accuracy from 100% to 28.6%. On 20 Boeing questions, tombstoning achieved 100% accuracy; concepts improved accuracy from 75% to 87.5% on 16 synthesis questions. Auditing surfaced 12 signature violations. Passive salience slightly reduced frontier LoCoMo accuracy.",
+      "discovery_use": "Provides agent memory mechanisms for retaining conflicting historical knowledge, tracing evidence, retracting unreliable sources, and detecting ontology defects. These directly support knowledge verification and sustained research agents, although autonomous scientific discovery is not evaluated.",
+      "limits": "Several evaluations use small, authored question sets and single indexed runs with LLM judges. Historical filtering still exposed post-cutoff entity descriptions in 32.5% of retrieved entity slots. The concurrency test is brief and small. Value learning and probabilistic truth inference are future extensions, not demonstrated results. Visual inspection covers only pages 4 and 10; results were not independently reproduced.",
+      "classification_review": {
+        "date": "2026-12-11",
+        "category": "systems",
+        "rationale": "Provides agent memory mechanisms for retaining conflicting historical knowledge, tracing evidence, retracting unreliable sources, and detecting ontology defects. These directly support knowledge verification and sustained research agents, although autonomous scientific discovery is not evaluated.",
+        "pdf_sha256": "e03b26b196d0c298c9fdda2430d075b3aaa06375dd9cbdc604e9677113d33ec8",
+        "evidence_pages": [
+          1,
+          8,
+          16
+        ]
+      }
+    },
+    "paper-07a412525b1ed019": {
+      "institutions": [
+        "Khoury College of Computer Sciences, Northeastern University",
+        "Network Science Institute, Northeastern University",
+        "Department of Philosophy & Religion, Northeastern University",
+        "Santa Fe Institute"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        7,
+        8
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "The study constructs 3,420 balanced factual and subject-swapped arguments from PopQA. Across 27 instruction-tuned models, length-normalized forward and reverse scores estimate a normalized Bayes factor using up to 50 same-relation alternatives. Held-out average precision, joint logistic models, clustered bootstraps, commonality analysis, and family-aware meta-regressions assess performance and scaling.",
+      "evidence": "Relevance exceeds probability in 26 of 27 models, significantly in 22 after multiple-testing adjustment. Mean average precision is 0.82 versus 0.76. Combining both scores improves every model and closes about 38% of probability's remaining average-precision headroom. Probability's absorption of relevance rises from roughly 23% in small models to 50% in large models, while relevance retains unique predictive information. Reverse scoring alone does not explain the advantage.",
+      "discovery_use": "The paper directly addresses knowledge verification by distinguishing evidential support from completion likelihood. Its contrastive relevance score and controlled truth-label evaluation provide a concrete method for assessing claims, although autonomous hypothesis testing and open-ended discovery are not evaluated.",
+      "limits": "Evidence covers one factual-recall dataset with templated prompts, rather than open-ended generation or novel scientific hypotheses. Length-normalized scores are proxies rather than coherent probabilities over conclusions. Uniformly sampled alternatives can include other correct answers, and swapped negatives may be true facts missing from PopQA. Scoring requires multiple alternative evaluations. Family-level architectural tests have low power, and trend models omit cross-model sampling covariance.",
+      "classification_review": {
+        "date": "2026-12-11",
+        "category": "sci_methods",
+        "rationale": "The paper directly addresses knowledge verification by distinguishing evidential support from completion likelihood. Its contrastive relevance score and controlled truth-label evaluation provide a concrete method for assessing claims, although autonomous hypothesis testing and open-ended discovery are not evaluated.",
+        "pdf_sha256": "8fcbdfd8caa2b7f752e5737c966a0c8733b4a9f623f1917dd789787ce608fc31",
+        "evidence_pages": [
+          1,
+          7,
+          8
         ]
       }
     }
