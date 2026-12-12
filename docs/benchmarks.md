@@ -2,7 +2,7 @@
 
 [← Main list](../README.md) · [Structured profiles](../data/benchmarks.json)
 
-**409 usage profiles** · Updated **2026-12-11**
+**414 usage profiles** · Updated **2026-12-12**
 
 Compare environments by feedback source and interaction. Each row describes a usage mode; a single project can appear in several groups. Expand the notes below each table for sources, limitations, and training interfaces.
 
@@ -3083,6 +3083,11 @@ Agents analyze fixed real or synthetic datasets. Code and tool execution do not 
 | [MedSWE-Bench: A Benchmark for Biomedical Software Engineering Agents](#paper-2fed6cff313b936b) | Executed programs + evaluators | Analysis + code | Paper-described |
 | [MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search](#paper-3105adcb91ca0f5a) | Real data | Analysis + tools | Paper-described |
 | [GitHubAD: A Full-History Test Collection for Tracing Vulnerabilities to Their Fixing Commits](#paper-91d968ec4261e7a8) | Real data | Finite-pool queries | Paper-described |
+| [Seeing Is Not Using: Revisiting Visually Grounded Reasoning in Multimodal Reasoning Models](#paper-0195dccbc5c7320d) | Real data | Data analysis | Paper-described |
+| [The Erasure Index: Your Model Still Remembers What It Unlearned](#paper-74d9024cf490d3da) | Executed programs + evaluators | Analysis + code | Paper-described |
+| [GoodCodeBench: Evaluating Repository-Level Maintainability Agents from Real Code Reviews](#paper-da39e077a2e1536b) | Executed programs + evaluators | Analysis + code | Paper-described |
+| [JARVIS-Bench: Benchmarking Personal Intelligence Agents on Long-Horizon Real-User Daily Traces](#paper-250cd7331f912899) | Real data | Data analysis | Paper-described |
+| [Video and World Models Should Understand the Arrow of Time, but Can Secretly Cheat with Compression Artifacts Instead](#paper-3d837a93510cc3fa) | Real data | Data analysis | Paper-described |
 
 <a id="discoverybench-real"></a>
 
@@ -7382,6 +7387,121 @@ Agents analyze fixed real or synthetic datasets. Code and tool execution do not 
 | Reward / evaluator | An interactive agent training reward is not established. Evaluation counts any recorded fix as correct, treats errors or missing answers as misses, and reports Recall@k and MRR@100. The new tree reranker uses binary recorded-fix labels in five-fold cross-validation grouped by repository. |
 | Reset | Frozen inputs allow repeated comparisons and rescoring. An explicit environment reset or state-restoration API is not established. |
 | Branching | Alternative methods can inspect the same frozen histories and shared shortlists. Explicit trajectory forking, checkpoint restoration, or executable environment branching is not established. |
+
+</details>
+
+<a id="paper-0195dccbc5c7320d"></a>
+
+<details>
+<summary>Seeing Is Not Using: Revisiting Visually Grounded Reasoning in Multimodal Reasoning Models — details</summary>
+
+[Work](../README.md#paper-0195dccbc5c7320d) · [Source](https://arxiv.org/pdf/2612.11792)
+
+**Focus:** Controlled evaluation of whether coordinate grounding improves visual reasoning and whether subsequent reasoning depends on those coordinates. Feedback comes from fixed reference answers and annotations, with rule-based scoring or a model judge, rather than simulation or new physical measurements.
+
+**Openness:** `Fixed public image-question datasets, including synthetic content; 17 evaluation benchmarks contain 25,825 questions.`, `Models generate reasoning and final answers from supplied images and questions without additional visual observations or external tools.`, `Code and constructed training data are stated to be released; accessibility and licensing were not checked.`
+
+**New physical measurements:** No
+
+**Limits:** One 8B base model and coordinate boxes embedded in reasoning. Evaluation tasks are fixed visual question answering, not executed research experiments. Intervention comparisons sometimes use different response subsets.
+
+| Training Interface | Source-Reported Support |
+| --- | --- |
+| Reward / evaluator | Page 6 specifies SFT loss on reasoning and answer tokens, followed by GRPO reward 0.8 ranswer + 0.2 rformat. Vero task-specific verifiers compute answer reward; format reward checks the thinking template. Neither rewards boxes. Pages 6–7 specify final-answer evaluation using standard rules for counting, TextVQA and OCRBench, and Qwen3-30B-A3B-Instruct-2507 for other benchmarks. |
+| Reset | Fixed questions are evaluated independently. A general environment-reset API is not established; no simulator or physical state is involved. |
+| Branching | Pages 11–12 and 22 establish continuation from saved reasoning prefixes after coordinate or object-phrase edits, with an unedited-prefix control. This supports alternative computational continuations; general environment snapshot and restore support is not established. |
+
+</details>
+
+<a id="paper-74d9024cf490d3da"></a>
+
+<details>
+<summary>The Erasure Index: Your Model Still Remembers What It Unlearned — details</summary>
+
+[Work](../README.md#paper-74d9024cf490d3da) · [Source](https://arxiv.org/pdf/2612.05870)
+
+**Focus:** A factual unlearning audit whose feedback consists of measured model outputs, probabilities and learning-step counts from executed training computations. Real-knowledge datasets do not imply live physical experiments. An autonomous research-experiment task interface is not established.
+
+**Openness:** `Fixed factual question-answering sets: synthetic TOFU biographies, recorded public knowledge in RWKU and DUET, and invented calibration facts.`, `The audit executes prescribed unlearning, adapter training, checkpoint evaluation and held-out transfer procedures.`, `Code, data and compute details are stated to be released; accessibility and licensing were not checked.`
+
+**New physical measurements:** No
+
+**Limits:** Factual QA on 4B–8B models after benchmark fine-tuning. Injected-fact oracles cannot certify erasure of pretrained real knowledge. High revival cost can reflect instability or model damage, and real-knowledge transfer establishes recoverability without identifying its mechanism.
+
+| Training Interface | Source-Reported Support |
+| --- | --- |
+| Reward / evaluator | No RL reward is established. Page 7 gives method-specific unlearning loss γ Lforget + α Lretain. Pages 3–4 qualify checkpoints using greedy-answer ROUGE-L recall, then evaluate revival and novel learning using teacher-forced gold-answer probabilities. EI compares the adapter steps needed to recall half the facts, with rank 4 and a 256-step limit. Oracle controls, retention checks, damage inspection and held-out transfer supplement that evaluator. |
+| Reset | Page 20 reports configuration-seed pipelines run from scratch; page 3 distinguishes repeated probe seeds on a fixed unlearned checkpoint. Computational restart from model checkpoints is established, but a general environment-reset API is not established. |
+| Branching | Repeated adapter probes, seed variations and rank sweeps from model checkpoints are established. A general interactive branching or arbitrary snapshot-and-restore interface is not established. |
+
+</details>
+
+<a id="paper-da39e077a2e1536b"></a>
+
+<details>
+<summary>GoodCodeBench: Evaluating Repository-Level Maintainability Agents from Real Code Reviews — details</summary>
+
+[Work](../README.md#paper-da39e077a2e1536b) · [Source](https://arxiv.org/pdf/2612.07307)
+
+**Focus:** Repository maintainability tasks derived from recorded human code reviews. Feedback includes actual compilation and test execution, followed by model-based review against hidden reference evidence and static telemetry. These are software-editing tasks rather than executed research experiments.
+
+**Openness:** `Agents explore fixed repository snapshots, edit allowed files, and execute local builds and existing tests for up to 200 steps.`, `Containers have no network access; later Git history and grader-only reference fixes are hidden.`, `Alternative implementations are accepted when they satisfy the review request and preserve behavior.`, `The manuscript states that benchmark tasks, Docker images, evaluation tools and run logs are released; accessibility was not checked.`
+
+**New physical measurements:** No
+
+**Limits:** Fixed localized reviews and incomplete repository tests. Model judges lack comprehensive human gold-label calibration, and upstream reference patches can contain unrelated changes. Passing execution checks cannot establish complete behavioral preservation.
+
+| Training Interface | Source-Reported Support |
+| --- | --- |
+| Reward / evaluator | A training reward or benchmark training procedure is not established. Pages 4–5 define the evaluator: an executable scope/build/test gate followed by unanimous approval from three model families. Each judge requires four boolean criteria and quality score at least 4/5. Static complexity and duplication measurements provide supporting telemetry. |
+| Reset | Pages 3–4 establish pinned containers at the pre-review commit and verification on a clean checkout. Page 13 establishes restoration of protected tests before grading. Reset to the task's starting repository state is supported. |
+| Branching | Agents can iteratively edit, build and test within a rollout. General branching from intermediate container snapshots or a dedicated snapshot-and-restore API is not established. |
+
+</details>
+
+<a id="paper-250cd7331f912899"></a>
+
+<details>
+<summary>JARVIS-Bench: Benchmarking Personal Intelligence Agents on Long-Horizon Real-User Daily Traces — details</summary>
+
+[Work](../README.md#paper-250cd7331f912899) · [Source](https://arxiv.org/pdf/2611.40844)
+
+**Focus:** Fixed-context inference of preferences, proactive-help needs, emotions, and cross-domain preference transfer. Evidence combines recorded participant logs and photographs with synthetic trajectory expansions; ground truth comes from participant surveys and annotations.
+
+**Openness:** `Pages 3–4 describe released participant trajectory artifacts.`, `Page 40 describes a released evaluation harness, configuration files, and response-cache reproducibility.`
+
+**New physical measurements:** No
+
+**Limits:** No live user intervention or model-controlled physical experiment is established. About half the events are synthetic. The cohort contains 42 retained participants, proactive and emotion tasks cover 15 users, oracle context includes survey-derived insights, and most results use one run.
+
+| Training Interface | Source-Reported Support |
+| --- | --- |
+| Reward / evaluator | No model is tuned and no training reward is established (page 40). Evaluation uses survey-answer accuracy, proactive-trigger F1, LLM-judged rationale match, polarity accuracy, and mood-F1 against participant labels (pages 5–6). |
+| Reset | An interactive environment reset is not established. Fixed memory conditions and cached responses support repeated evaluation; the response cache is invalidated when generation caps or parameters change. |
+| Branching | Interactive trajectory branching is not established. Memory ladders and domain-removal or domain-retention ablations select alternative subsets of a fixed recorded and synthesized trajectory. |
+
+</details>
+
+<a id="paper-3d837a93510cc3fa"></a>
+
+<details>
+<summary>Video and World Models Should Understand the Arrow of Time, but Can Secretly Cheat with Compression Artifacts Instead — details</summary>
+
+[Work](../README.md#paper-3d837a93510cc3fa) · [Source](https://arxiv.org/pdf/2612.17284)
+
+**Focus:** Separates compression shortcuts from semantic arrow-of-time recognition through fixed video inputs. COCOCHAOS uses synthesized moving cutouts; AoT Codec-Free uses newly captured burst-image recordings of irreversible physical events. Evaluation compares playback and encoding directions using probes and predictive surprise.
+
+**Openness:** `Page 1 states that code is available.`
+
+**New physical measurements:** No
+
+**Limits:** The benchmark supplies recorded images and synthesized videos, without agent-controlled physical measurements or an interactive scientific simulator. New physical-event recording occurs during dataset construction. Each proposed dataset has 100 videos; compressed-data probe training introduces distribution shift, and codec-free excludes inter-frame codecs rather than all image compression.
+
+| Training Interface | Source-Reported Support |
+| --- | --- |
+| Reward / evaluator | No interactive agent-training reward is established. Ridge probes predict compression-quality measures, logistic-regression probes classify playback direction, and attention probes use cross-entropy. Evaluation uses ranking or classification accuracy; violation of expectation uses L1 prediction error between predicted and target features (pages 5, 7–8). |
+| Reset | An interactive environment reset is not established. Fixed clips are replayed and evaluated under alternate encodings; human participants may replay paired videos. |
+| Branching | Interactive state branching is not established. Controlled alternatives reverse playback or change encoding direction while retaining the same semantic video content. |
 
 </details>
 
