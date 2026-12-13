@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12",
+  "updated": "2026-12-13",
   "scope": "Targeted review of downloaded full texts: author/affiliation front matter and specified body, results, discussion or technical sections. Page references identify consulted PDF pages, including selected passages; this is not a claim of exhaustive line-by-line reading or independent reproduction. Downloads alone never establish review completion.",
   "reviews": {
     "f04": {
@@ -60200,6 +60200,100 @@
         "evidence_pages": [
           1,
           2,
+          8
+        ]
+      }
+    },
+    "paper-8c0724120c0fea98": {
+      "institutions": [
+        "Tianjin University",
+        "LoopMaster",
+        "Northeastern University",
+        "National University of Singapore"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        4,
+        13
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "An agent derives action preconditions, object roles, contact dependencies, and completion conditions from demonstrations and observations. Numerical tools adjust trajectory segments; the adapter checks inverse kinematics, joint limits, displacement, and execution budgets. Observations and execution receipts guide recovery. Successful episodes consolidate logical rules, motion parameters, and executable tools with applicability conditions.",
+      "evidence": "Reports 80.33% success and 83.88 score across 42 RoboDojo tasks using equal weighting of five capability categories. Episode-indexed success increases from 61.90% to 78.57%. On a separate ten-task ablation, the complete system achieves 83% success versus 56%, 37%, and 11% for reduced configurations. Three physical tasks produce 30/30 reported successes; target-switching success recovers from 50% to 90% after five adaptation rounds.",
+      "discovery_use": "Directly addresses feedback-driven embodied adaptation and retention of discovered corrections across episodes. Its concrete contribution is reusable operational knowledge linking failure diagnosis, verified execution, and subsequent behavior.",
+      "limits": "Historical simulation batches differ in observations, seeds, and resource settings and include replacement attempts after interruptions. The headline success rate is a category mean, not pooled episode success. Resource maintenance includes human corrections; no frozen-resource control isolates retained-memory benefits. Checks do not establish complete collision, dynamics, or contact safety. Physical evidence covers one custom robot and limited tasks without detailed force or slicing measurements. The author-listed project destination could not be fetched; no first-party code release was verified.",
+      "classification_review": {
+        "date": "2026-12-13",
+        "category": "adaptation",
+        "rationale": "Directly addresses feedback-driven embodied adaptation and retention of discovered corrections across episodes. Its concrete contribution is reusable operational knowledge linking failure diagnosis, verified execution, and subsequent behavior.",
+        "pdf_sha256": "981dd751c99f369bbad7c2bdd678c3fac50e10c6cb845ddcc0f29dc8ea422ad4",
+        "evidence_pages": [
+          1,
+          4,
+          13
+        ]
+      }
+    },
+    "paper-a69166fe33fb7b99": {
+      "institutions": [
+        "Xiaohongshu Inc.",
+        "Shanghai Jiao Tong University",
+        "Peking University"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        6,
+        8
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "Workers explore private worktrees pinned to trunk snapshots. Periodic planning assigns weighted directions with lightweight overlap avoidance. An integrator tests cumulative candidate prefixes concurrently and publishes only improvements over their immediate predecessors, using paired verification near measurement noise. A state-aware scheduler reuses resident engines and resets measurement state between exclusive leases.",
+      "evidence": "On the principal Qwen3.8-27B workload, 128 agents and 64 GPUs reach 287.5 tokens/s/GPU within one hour, 35.9% above stock SGLang. A common throughput target is reached 1.58 times faster than the best static worker. Fixed eight-GPU scaling improves evaluation throughput 11 times; joint scaling reaches 55 times the single-agent/eight-GPU baseline. Speculative integration resolves 76 versus 24 candidates hourly, with 1.06% extra leased GPU time. Resident reuse yields 106 versus 103 operator evaluations in its 30-minute comparison.",
+      "discovery_use": "Provides an explicit harness for parallel agent exploration, hardware experiments, and verified integration of discovered systems improvements. Its relevance comes from coordinating autonomous optimization and verification, beyond ordinary serving infrastructure.",
+      "limits": "The main controlled evaluation concentrates on one model, deterministic workload, and H20 cluster. More agents also consume additional reasoning resources. The 55-fold result changes both agent and GPU counts. Peak lease occupancy near 86% is distinct from hardware busy utilization, which reaches 25.2% in the fixed-pool experiment; one-hour mean lease occupancy is 49%. Monotonicity applies to measured acceptance gates. Isolation assumes nonmalicious agents in a single-user cluster. No first-party release was found; the supplied OpenEvolve repository is a cited baseline.",
+      "classification_review": {
+        "date": "2026-12-13",
+        "category": "systems",
+        "rationale": "Provides an explicit harness for parallel agent exploration, hardware experiments, and verified integration of discovered systems improvements. Its relevance comes from coordinating autonomous optimization and verification, beyond ordinary serving infrastructure.",
+        "pdf_sha256": "3787825267be59803c2960d87bd7ba29d5bdfb4ae2c0180a534dfec9eed15509",
+        "evidence_pages": [
+          1,
+          6,
+          8
+        ]
+      }
+    },
+    "paper-7e91c533880cf961": {
+      "institutions": [
+        "Harbin Institute of Technology",
+        "Harbin Institute of Technology Beijing Research Institute",
+        "Tencent"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        3,
+        8
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "Repeated parent evaluations estimate self-noise and decompose candidate changes into Gain and Loss. Same-start controls remove a formatting confound in HyperAgents. Error Books combine class diagnostics with regression and improvement examples for one repair call. Task-level gates protect gains and seed performance; meta-level evolution searches domain-agnostic improver programs under fixed call and evaluation budgets.",
+      "evidence": "The evolved HyperAgents improver raises replay Gain from 10.5% to 16.3%, while the Loss difference, 20.1% versus 17.8%, is not significant. Task-level Error Books beat greedy selection by 3.6 percentage points on blind IMO trajectories and reduce Peer Review Loss by 4.0 points. In 40 paired repairs, full Error Books improve accuracy by 2.3 points, but statistics-only repair performs better. The meta pilot reaches 56.7% zero-shot IMO accuracy with negative excess Loss, while unseen Peer Review raw net change remains negative.",
+      "discovery_use": "Directly studies whether self-modifying agents improve their improvement procedure, and introduces a mechanism for preserving discoveries while repairing collateral regressions. Both the controlled audit and recursive improver evolution are central to reliable self-improvement.",
+      "limits": "Objective labels or correctness checks are required. Evidence spans two judgment domains and one backbone pairing. Meta evolution comprises one three-generation run per arm and seven blind parents, supporting a pilot rather than sustained recursive improvement. Reduced Peer Review excess Loss does not imply positive net accuracy change. Statistics-only repair outperforming examples limits claims about exemplar benefits. The appendix discloses controller refinement and regeneration of seven formatting-invalid repair steps. Stochastic parent variation complicates small changes.",
+      "classification_review": {
+        "date": "2026-12-13",
+        "category": "open_ended",
+        "rationale": "Directly studies whether self-modifying agents improve their improvement procedure, and introduces a mechanism for preserving discoveries while repairing collateral regressions. Both the controlled audit and recursive improver evolution are central to reliable self-improvement.",
+        "pdf_sha256": "9aca47885e966a6d69bf6f7e7ee9ebdd3d65487e847eb42aef6bfc1db5cbdc32",
+        "evidence_pages": [
+          1,
+          3,
           8
         ]
       }

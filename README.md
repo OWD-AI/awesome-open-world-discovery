@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
-  <a href="#contents"><img src="https://img.shields.io/badge/works-1864-2563eb?style=flat-square" alt="1864 curated works"></a>
+  <a href="#contents"><img src="https://img.shields.io/badge/works-1867-2563eb?style=flat-square" alt="1867 curated works"></a>
   <a href="docs/benchmarks.md"><img src="https://img.shields.io/badge/environment_profiles-414-0f766e?style=flat-square" alt="414 environment profiles"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/contributions-welcome-7c3aed?style=flat-square" alt="Contributions welcome"></a>
 </p>
@@ -20,7 +20,7 @@
   <a href="https://owd-ai.github.io/awesome-open-world-discovery/">Research observatory ↗</a> · <a href="#what-is-owd">What is OWD?</a> · <a href="#why-owd">Why this focus?</a> · <a href="#updates">Latest papers</a> · <a href="#contents">Browse the list</a> · <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
-<p align="center"><sub>Literature checked through 2026-12-12 · Papers, author blogs, code, and benchmarks</sub></p>
+<p align="center"><sub>Literature checked through 2026-12-13 · Papers, author blogs, code, and benchmarks</sub></p>
 
 <a id="what-is-owd"></a>
 
@@ -54,7 +54,7 @@ Discovery involves deciding what to investigate, gathering evidence, testing exp
 
 **[Explore the research observatory →](https://owd-ai.github.io/awesome-open-world-discovery/#updates)**
 
-The latest 10 source-checked papers from our daily monitor · Updated 2026-12-12.
+The latest 10 source-checked papers from our daily monitor · Updated 2026-12-13.
 
 Visit the website for summaries, figures, today's updates, and the full research library.
 
@@ -65,11 +65,11 @@ Visit the website for summaries, figures, today's updates, and the full research
 | 2026-12-10 | [PyRUA-Coder 1.0: Towards a Real-Time Open-World Robot-Use Agent](https://arxiv.org/abs/2612.17172) |
 | 2026-12-10 | [Open-Ended Autonomous Model Research for Recommendation Systems](https://arxiv.org/abs/2612.16576) |
 | 2026-12-10 | [MI-MMSearch: Multi-Image Vision Centric Benchmark for Multimodal Agentic Search](https://arxiv.org/abs/2612.17347) |
+| 2026-12-10 | [LoopROS: A Deployable Embodied Recursive Self-Improvement Framework Based on Logical and Physical Constraints](https://arxiv.org/abs/2612.16642) |
+| 2026-12-10 | [FleetRSI: Scaling Recursive Self-Improvement for LLM Serving via Agent-GPU Disaggregation](https://arxiv.org/abs/2612.16214) |
 | 2026-12-10 | [DONK: Multiplayer World Models with Generative World State](https://arxiv.org/abs/2612.17162) |
 | 2026-12-10 | [Can Coding Agents Build Search Engines?](https://arxiv.org/abs/2612.16984) |
 | 2026-12-10 | [CAFE: Cost-efficient Agentic Explanation of SAE Features via Stagnation-aware Early Stopping](https://arxiv.org/abs/2612.17119) |
-| 2026-12-09 | [WorldScape 3.0: Reality-Grounded Agentic World Models for Open-Ended Interaction](https://arxiv.org/abs/2612.15307) |
-| 2026-12-09 | [Understanding and Harnessing Latent Knowledge in Large Foundation Models](https://arxiv.org/abs/2612.17246) |
 
 <a id="contents"></a>
 
@@ -81,9 +81,9 @@ Visit the website for summaries, figures, today's updates, and the full research
 | 🧩 [Discovery Representations](#causality) | What representations enable discovery? | 224 |
 | 🔬 [Discovery Reasoning](#sci_methods) | How should agents formulate and test hypotheses? | 136 |
 | 🧠 [Discovery Training](#learning) | How can we train agents to discover? | 339 |
-| 🔄 [Continual Discovery](#adaptation) | How can agents learn from ongoing investigations? | 217 |
-| 🛠️ [Discovery Systems](#systems) | How can we build reliable discovery systems? | 327 |
-| 🌱 [Open-Ended Discovery](#open_ended) | How can agents expand the scope of discovery? | 135 |
+| 🔄 [Continual Discovery](#adaptation) | How can agents learn from ongoing investigations? | 218 |
+| 🛠️ [Discovery Systems](#systems) | How can we build reliable discovery systems? | 328 |
+| 🌱 [Open-Ended Discovery](#open_ended) | How can agents expand the scope of discovery? | 136 |
 | 📊 [Discovery Evaluation](#benchmarks) | How can we measure progress in discovery? | 405 |
 
 [🔗 Related lists](#related) · [🤝 Contributing](#contributing)
@@ -1961,6 +1961,8 @@ nois at Urbana–Champaign; Mohamed bin Zayed University of Artificial Intellige
   Jingdi Lei et al. · Nanyang Technological University; Fudan University; LIGHTSPEED; +1 institutions
 - <a id="paper-17866df6502c6a38"></a>**LoopEngine: Recursive Self-Improvement of Generalist Robot Policies from Deployment Rollouts** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.06147)* · [Paper](https://arxiv.org/abs/2612.06147) · [Code](https://github.com/BofangJia/LoopEngine) · [Project](https://bofangjia.github.io/LoopEngine/) · [HF Model](https://huggingface.co/bofang1227/LoopEngine-Pi05-LIBERO-Round-10) · [HF Model](https://huggingface.co/bofang1227/LoopEngine-Pi05-RoboTwin-2.0-Round-10)<br>
   Bofang Jia et al. · Nanyang Technological University; Fudan University; Beijing University of Posts and Telecommunications; +3 institutions
+- <a id="paper-8c0724120c0fea98"></a>**LoopROS: A Deployable Embodied Recursive Self-Improvement Framework Based on Logical and Physical Constraints** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.16642)* · [Paper](https://arxiv.org/abs/2612.16642)<br>
+  Meilin Suo et al. · Tianjin University; LoopMaster; Northeastern University; +1 institutions
 - <a id="paper-faa9e8915a3739ba"></a>**Maco-RL: Scaling Agent Capabilities with Mixed-Task Reinforcement Learning** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.34703)* · [Paper](https://arxiv.org/abs/2611.34703)<br>
   Jiacheng Zhang et al. · Institute of Automation, Chinese Academy of Sciences; Huawei Technologies Co., Ltd
 - <a id="paper-73e7e7f6ce4315bc"></a>**MedForge-RSI: Medical Deepfake Detection via Recursive Self-Improvement** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2609.36549)* · [Paper](https://arxiv.org/abs/2609.36549)<br>
@@ -2452,6 +2454,8 @@ nois at Urbana–Champaign; Mohamed bin Zayed University of Artificial Intellige
   Meenakshi Rajpurohit et al. · San José State University
 - <a id="paper-c0730481a0262d79"></a>**FireAnt: Frugal Inference and Resource-Efficient Agent for On-device Phone Control** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.06285)* · [Paper](https://arxiv.org/abs/2612.06285) · [Project](https://qualcomm-ai-research.github.io/device-api-agent/)<br>
   Amir Jalalirad et al. · Qualcomm AI Research; Qualcomm Technologies, Inc.
+- <a id="paper-a69166fe33fb7b99"></a>**FleetRSI: Scaling Recursive Self-Improvement for LLM Serving via Agent-GPU Disaggregation** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.16214)* · [Paper](https://arxiv.org/abs/2612.16214)<br>
+  Yifei Liu et al. · Xiaohongshu Inc.; Shanghai Jiao Tong University; Peking University
 - <a id="paper-94dad5340d5493a7"></a>**FlowState: Execution State as Memory for Long-Horizon LLM Agents** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2609.34565)* · [Paper](https://arxiv.org/abs/2609.34565)<br>
   Minghao Li et al. · Ant International; Ant Group
 - <a id="paper-1df5cfe39e9399c8"></a>**FlyHash for LLM Agent Memory: An Empirical Validation and a New Application** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.05791)* · [Paper](https://arxiv.org/abs/2611.05791) · [Code](https://github.com/mohanji/flyhash-agent-memory) · [Dataset](https://huggingface.co/datasets/pranamhan/agent-memory-v1)<br>
@@ -2947,6 +2951,8 @@ versity of Science and Technology; Unicom Data Intelligence, China Unicom; Xiame
   Mingda Zhang et al. · The Chinese University of Hong Kong, Shenzhen, China; National University of Singapore, Singapore; Fudan University, China; +3 institutions
 - <a id="paper-c8753503fff574e5"></a>**Beneath the Surface: What We Overlook When We Talk About Agent Evolution** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.07624)* · [Paper](https://arxiv.org/abs/2611.07624) · [Code](https://github.com/simple-agent-lab/RSIHub)<br>
   Xiaobo Wang et al. · University of Science and Technology of China; University of California, Berkeley; Simple Agent Lab; +2 institutions
+- <a id="paper-7e91c533880cf961"></a>**Better at Tasks, Better at Self-Improvement? Controlling Collateral Regressions in Recursive Self-Improvement via Error Books** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.16674)* · [Paper](https://arxiv.org/abs/2612.16674) · [Code](https://github.com/zampttt/rsi-recursion-audit)<br>
+  Yizhuo Li et al. · Harbin Institute of Technology; Harbin Institute of Technology Beijing Research Institute; Tencent
 - <a id="paper-322ef4f140b31c4c"></a>**Beyond Self-Consistency: Recursive Self-Improvement at Test Time** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.30965)* · [Paper](https://arxiv.org/abs/2611.30965)<br>
   Jianyu Wu et al. · Shanghai Jiao Tong University; Shanghai Artificial Intelligence Laboratory; The Chinese University of Hong Kong; +3 institutions
 - <a id="paper-0e0b59c299f9b99b"></a>**Build, Don't Play: Self-Improving LLM Research Agents Develop a Hearthstone Battlegrounds AI That Rivals Top Players** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2610.33845)* · [Paper](https://arxiv.org/abs/2610.33845) · [Code](https://github.com/MCG-NJU/AutoTavern)<br>
