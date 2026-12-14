@@ -2,7 +2,7 @@
 
 [← Main list](../README.md) · [Structured profiles](../data/benchmarks.json)
 
-**414 usage profiles** · Updated **2026-12-13**
+**419 usage profiles** · Updated **2026-12-14**
 
 Compare environments by feedback source and interaction. Each row describes a usage mode; a single project can appear in several groups. Expand the notes below each table for sources, limitations, and training interfaces.
 
@@ -3088,6 +3088,10 @@ Agents analyze fixed real or synthetic datasets. Code and tool execution do not 
 | [GoodCodeBench: Evaluating Repository-Level Maintainability Agents from Real Code Reviews](#paper-da39e077a2e1536b) | Executed programs + evaluators | Analysis + code | Paper-described |
 | [JARVIS-Bench: Benchmarking Personal Intelligence Agents on Long-Horizon Real-User Daily Traces](#paper-250cd7331f912899) | Real data | Data analysis | Paper-described |
 | [Video and World Models Should Understand the Arrow of Time, but Can Secretly Cheat with Compression Artifacts Instead](#paper-3d837a93510cc3fa) | Real data | Data analysis | Paper-described |
+| [SwingState: Benchmarking How AI Forecasters Search, Revise and Commit to Decisions](#paper-432de4df1f77ff34) | Real data | Analysis + tools | Paper-described |
+| [DecisionScore: Exploring Decision Models for Summarization Evaluation](#paper-0eef3cb6bf652985) | Real data | Data analysis | Paper-described |
+| [ProbTraj: Benchmarking and Post-Training for Probabilistic Forecasting](#paper-ab01dca2509324f4) | Real data | Analysis + tools | Paper-described |
+| [PatchlessBench: Can Coding Agents Spot High-Severity Fixes Inside the Patchless Window?](#paper-57f21fa4cdc91e03) | Real data | Analysis + tools | Paper-described |
 
 <a id="discoverybench-real"></a>
 
@@ -7505,6 +7509,98 @@ Agents analyze fixed real or synthetic datasets. Code and tool execution do not 
 
 </details>
 
+<a id="paper-432de4df1f77ff34"></a>
+
+<details>
+<summary>SwingState: Benchmarking How AI Forecasters Search, Revise and Commit to Decisions — details</summary>
+
+[Work](../README.md#paper-432de4df1f77ff34) · [Source](https://arxiv.org/pdf/2612.17741)
+
+**Focus:** Prospective election forecasting with executed search calls, followed by controlled replays over recorded forecasting states. Agents provide probabilities and rationales, specify Exa research objectives and queries, read ten-result evidence packets, and revise after market-price exposure. A separate condition permits up to five search rounds with voluntary stopping (pages 4–5). Feedback consists of real retrieved information, market prices, and resolved election outcomes. These are forecasting and information-use evaluations; they do not constitute executed scientific research experiments.
+
+**Openness:** `Page 1 reports release of 121,236 forecasts and 23,465 search records.`, `Page 13 lists public data and a GitHub repository; completeness of reusable execution tooling is not established.`
+
+**New physical measurements:** No
+
+**Limits:** One election and selected counterfactual race subsets limit generalization. Replay conditions use archived real evidence and some synthetic poll or evidence interventions. Replays do not simulate election dynamics. Public records and search calls do not establish new physical measurements. A general-purpose interactive execution interface is not established in the supplied pages.
+
+| Training Interface | Source-Reported Support |
+| --- | --- |
+| Reward / evaluator | Training reward and a model-training procedure are not established. The evaluator uses scaled Brier loss, 100 × (p − y)^2, against resolved outcomes, plus classification accuracy and revision diagnostics; confidence intervals resample races (pages 5–6). |
+| Reset | Saved intermediate forecasting states can be restored and replayed as separate requests (pages 3–5). A general environment reset API and deterministic reruns are not established. |
+| Branching | Supported through controlled replays varying history, evidence, researcher–forecaster pairing, source attribution, market exposure, contract framing, and search continuation while holding other context fixed (page 5). General arbitrary state branching is not established. |
+
+</details>
+
+<a id="paper-0eef3cb6bf652985"></a>
+
+<details>
+<summary>DecisionScore: Exploring Decision Models for Summarization Evaluation — details</summary>
+
+[Work](../README.md#paper-0eef3cb6bf652985) · [Source](https://arxiv.org/pdf/2612.15773)
+
+**Focus:** Score fixed summaries, sentences, claims, and insights for source-supported faithfulness and information coverage. Decision models return probabilities; evaluation measures agreement with recorded human judgments. This is fixed-data scoring, without an interactive experiment environment.
+
+**Openness:** `The paper promises release of code and the trained model; availability is not established by the supplied PDF text.`, `Evaluation uses existing annotated summarization datasets and document-disjoint fine-tuning splits.`
+
+**New physical measurements:** No
+
+**Limits:** Source agreement does not establish external truth. Agent-memory uses remain proposed. REALSumm has ten test articles. Public-backbone exposure to benchmarks is unresolved. Human judgments and coverage criteria vary. Main generative-judge comparisons use one generated rating per item.
+
+| Training Interface | Source-Reported Support |
+| --- | --- |
+| Reward / evaluator | No reinforcement-learning reward is used. Fine-tuning minimizes binary cross-entropy against binary factual-support labels and human ratings rescaled to [0, 1]. Checkpoint selection uses REALSumm validation Spearman correlation. Evaluation uses AUROC, within-source pairwise accuracy, coverage Spearman correlation, and paired bootstrap comparisons against human labels. |
+| Reset | Summaries are evaluated independently. Environment reset or checkpoint restoration support is not established. |
+| Branching | Environment-state branching support is not established. Comparing candidate summaries and repeated judge sampling does not establish branching. |
+
+</details>
+
+<a id="paper-ab01dca2509324f4"></a>
+
+<details>
+<summary>ProbTraj: Benchmarking and Post-Training for Probabilistic Forecasting — details</summary>
+
+[Work](../README.md#paper-ab01dca2509324f4) · [Source](https://arxiv.org/pdf/2612.12443)
+
+**Focus:** Forecast binary outcomes for 586 units from 422 recorded parent events using fixed questions, historical cutoffs, resolution rules, and archived evidence. Benchmark scoring uses recorded settlements, match results, and historical prices. Training tool interaction retrieves deterministic frozen observations through predefined tool–argument pairs.
+
+**Openness:** `Benchmark inputs are frozen, market quotes are hidden, and live retrieval is disabled.`, `Code, dataset, and checkpoint release availability is not established by the supplied PDF text.`
+
+**New physical measurements:** No
+
+**Limits:** Results concern a development cohort without a separate held-out test result. Model-specific decoding settings and token budgets limit controlled comparisons. Forecast-quality metrics condition on valid outputs. Teacher records can include market quotes excluded from benchmark inputs. Frozen replay restricts evidence acquisition; it does not produce new measurements or execute interventions on forecast events.
+
+| Training Interface | Source-Reported Support |
+| --- | --- |
+| Reward / evaluator | Weighted SFT emphasizes probability values, directions, and tool calls. RL assigns invalid trajectories −0.1; valid trajectories receive 0.80 times one minus squared forecast error, plus 0.15 tool score and 0.05 reasoning score. Tool and reasoning assessments are label-blind; their evaluator implementation is not established. Only the Brier term uses settlement labels. Evaluation reports Brier score, accuracy, ten-bin ECE, valid-output coverage, and latency. |
+| Reset | Four fresh trajectories are generated per replay case using deterministic frozen observations. Repeated same-case rollout initialization is supported; arbitrary mid-trajectory reset or checkpoint restoration is not established. |
+| Branching | Four alternative trajectories per case are supported. Forking or restoring an intermediate environment state is not established. |
+
+</details>
+
+<a id="paper-57f21fa4cdc91e03"></a>
+
+<details>
+<summary>PatchlessBench: Can Coding Agents Spot High-Severity Fixes Inside the Patchless Window? — details</summary>
+
+[Work](../README.md#paper-57f21fa4cdc91e03) · [Source](https://arxiv.org/pdf/2612.13924)
+
+**Focus:** Inspect five repositories and 200 listed commits per task within 300 seconds, then submit one alert list identifying high-severity fixes. Feedback during interaction consists of local command outputs and a time notice. A separate verifier holds advisory-derived labels. This evaluates analysis of fixed code histories, not executed research experiments.
+
+**Openness:** `The paper describes release of 40 public tasks with the grader and task runner; release availability is not established by the supplied PDF text.`, `Sixty tasks remain private and require author-run evaluation.`, `Agents receive local repository clones, shell and git access, and no network access.`
+
+**New physical measurements:** No
+
+**Limits:** The deliberately difficult challenge set does not estimate general vulnerability miss rates. Advisory labels omit undisclosed security work. Recall alone permits alerting on every commit, so precision and review costs matter. Displayed code does not establish comprehension. The isolated-diff baseline changes context and prevalence. Only three attempts per configuration are measured.
+
+| Training Interface | Source-Reported Support |
+| --- | --- |
+| Reward / evaluator | No training procedure is demonstrated. A deterministic grader measures recall against 89 advisory-verified fixes and reports precision separately. Naming a labeled fix in a valid reply counts regardless of the submitted severity score; severity vectors and rationales are recorded but not graded. Alternative wrong-alert penalties are discussed. |
+| Reset | Three attempts per configuration are reported on the same fixed tasks. Environment reset and filesystem restoration semantics are not established. |
+| Branching | Agents may inspect different commits and histories through shell and git. Environment checkpointing or branching support is not established. |
+
+</details>
+
 [↑ Contents](#contents)
 
 <a id="computational"></a>
@@ -7594,6 +7690,7 @@ Agents run, train, modify or replicate computational experiments. Feedback comes
 | [HER-Bench: Can Agents Build and Evolve a Research Agent Harness?](#paper-df56407fda964bf0) | Executed programs + evaluators | Computational experiments | Paper-described |
 | [RSI-Exam 1.0: Benchmarking Recursive Self-Improvement through Executable Research](#paper-41dec3d4d9ce78b6) | Executed programs + evaluators | Computational experiments | Paper-described |
 | [Can Coding Agents Build Search Engines?](#paper-9d67717fbaabbb56) | Executed programs + evaluators | Computational experiments | Paper-described |
+| [RSI-Compass: An Extensible Framework for Evaluating Autonomous Research, Self-Improvement, and Recursive Self-Improvement](#paper-0422cc59f9173592) | Executed programs + evaluators | Computational experiments | Paper-described |
 
 <a id="profile-mle-bench"></a>
 
@@ -9409,6 +9506,29 @@ Agents run, train, modify or replicate computational experiments. Feedback comes
 | Reward / evaluator | No benchmark-specific agent policy-training procedure is established. During development, agents may execute and validate candidate systems on public data. Final evaluation multiplies validity and compliance gates by a held-out utility metric in [0, 1]. Metrics include retrieval quality, answer quality, baseline improvement, and quality-gated efficiency. Deterministic scripts and task-specific LLM judges evaluate outputs; compliance uses deterministic checks and LLM-assisted artifact and trajectory audits. LLM-judged items average three judgments, and latency-sensitive tasks use the median of five timing runs. |
 | Reset | Each task uses an isolated development container and a fresh verification container that rebuilds or loads the exported deliverable. Verifier infrastructure or judge failures trigger fresh re-execution. Agent-controlled development resets and restoration of intermediate states are not established. |
 | Branching | Agents may build, train, revise, and validate candidate solutions during development. Explicit environment snapshotting, cloning, or branching from an identical intermediate state is not established. |
+
+</details>
+
+<a id="paper-0422cc59f9173592"></a>
+
+<details>
+<summary>RSI-Compass: An Extensible Framework for Evaluating Autonomous Research, Self-Improvement, and Recursive Self-Improvement — details</summary>
+
+[Work](../README.md#paper-0422cc59f9173592) · [Source](https://arxiv.org/pdf/2612.18769)
+
+**Focus:** Autonomous research and transferable self-improvement through ten executed model-training, protein-prediction, and agent-harness engineering tasks. Agents formulate hypotheses, edit permitted code or targets, run iterative experiments, and inspect development feedback within fixed 2–8 hour budgets. Feedback includes execution trajectories, logs, failures, development results, and permitted outcome signals. Protein and biomedical tasks use existing scientific datasets; these are recorded data, not new physical measurements. Web tasks execute actions in containerized applications.
+
+**Openness:** `Task definitions, pinned Dockerfiles, verification and auditing tools, evolution framework, and leaderboard generator are released under Apache-2.0.`, `Public task assets have SHA-256 manifests; private evaluation data are isolated from research containers on eight of ten tasks.`
+
+**New physical measurements:** No
+
+**Limits:** Empirical evaluation covers Tier 0 and single-round Tier 1 skill or harness updates with researcher model weights frozen. Controlled Tier 2 results and remaining Skills Evolve in-task runs are not established in this release. Stronger starting systems and compute-matched no-evolution controls remain future work. Policy auditing does not establish complete absence of leakage. No physical experiment backend is described.
+
+| Training Interface | Source-Reported Support |
+| --- | --- |
+| Reward / evaluator | An independent verifier evaluates submitted artifacts in a fresh read-only container and writes a native numeric score on a 0–100 scale, bound to the artifact digest. Metrics include downstream accuracy, two_block_mean, mean Spearman correlation, cost-adjusted success, and biomedical accuracy or process scores. Read-only LLM judges separately audit designated tracks without modifying reward.json. Outer-loop updates use permitted Base experience; Hill Climb uses Base feedback and Skills Evolve distills trajectories into guidance. A common researcher-training reward or weight-training objective is not established; researcher weights remain frozen in the reported baselines. |
+| Reset | Each task starts from its defined Tinit, and the target is freshly reset for every trial, including Base and Near evaluations. Researcher versions are immutable snapshots with no hidden state carried across runs. Submitted artifacts enter a fresh verification container; evolution packages are verified before injection and stripped afterward. |
+| Branching | The locked Tier 2 protocol specifies matched treatment and control branches starting from R1 and R0, evolving on the same D2 under matched budgets, then evaluating four frozen snapshots on held-out tasks. Empirical Tier 2 branch results are not established. Arbitrary within-run environment cloning, rollback, or checkpoint branching support is not established. |
 
 </details>
 
