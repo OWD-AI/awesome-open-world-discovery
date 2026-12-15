@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "note": "Profiles are usage modes, not independent benchmark counts. Capabilities are source-reported, not independently executed. Real data, interaction and new physical execution are separate properties.",
   "profiles": [
     {
@@ -9504,6 +9504,302 @@
       "name": "PatchlessBench: Can Coding Agents Spot High-Severity Fixes Inside the Patchless Window?",
       "status": "paper-described",
       "evidence": "https://arxiv.org/pdf/2612.13924"
+    },
+    {
+      "feedback": "real-data",
+      "interaction": "fixed-data-code-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Lists a code repository.",
+        "Appendix A specifies dataset releases, splits, parsing rules, and execution-based coding evaluation.",
+        "Appendices B and C provide implementation and interface-training details."
+      ],
+      "focus": "Evaluates communication on fixed mathematics, coding, science-question, and document-QA datasets. Agents exchange text or continuous representations under prescribed workflows. Coding outputs are executed against extended tests; other outputs are compared with reference answers. No new physical measurements are involved.",
+      "limits": "The environment combines recorded datasets with executed programming tests. Scientific questions and research-paper QA do not establish executed research experiments. Main experiments use small Qwen3 models, and private-evidence tasks score answer content without supporting-fact prediction.",
+      "training": {
+        "reward": "Backbones remain frozen. Learned communication modules use reconstruction, supervised answer or option losses, and method-specific gating objectives; Draft-KV also uses matched, swapped, and absent-message NLL terms. Test evaluators use answer accuracy, symbolic equivalence, executed-test pass@1, EM, and token F1. Online evaluation-reward feedback to agents is not established.",
+        "reset": "Independent inference states, repeated evaluation seeds, and reruns with counterfactual messages are described. A general stateful environment reset interface is not established.",
+        "branching": "Counterfactual evaluations replace messages or mask cache groups while holding specified workflow components fixed. Agent-controlled checkpoint branching is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-4eab0441fa7499f4",
+      "resource_id": "paper-4eab0441fa7499f4",
+      "name": "LatentCommBench: Benchmarking and Diagnosing Latent Communication in Multi-Agent LLM Systems",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.03355"
+    },
+    {
+      "feedback": "synthetic-rules",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Reports code, dataset, and tutorial availability at an author-listed repository; accessibility is not established by the supplied text.",
+        "Describes modular environment, change, strategy, quality-gate, and grading interfaces."
+      ],
+      "focus": "Agents execute sandboxed Python and HTTP-style API calls against three deterministic fictional services. Feedback consists of simulated responses, errors, documentation, metadata, and changelogs. Agents retain and revise skills and notes, and recursive agents can rewrite their improvement procedure.",
+      "limits": "All business records and services are simulated; agents never access real services or accounts. ML-pipeline tickets are simulated business operations rather than executed scientific experiments. Tasks contain one change over six rounds, and recursive tasks reuse selected first-order scenarios.",
+      "training": {
+        "reward": "Model weights are fixed. Improvement uses the agent’s own call-and-response digest and self-assessment. Hidden binary execution checkers compare final simulated platform state with raw-data ground truth, but grades are never returned to the agent or its improvement step.",
+        "reset": "Each task starts without skills or notes. Each ticket and improvement phase starts a fresh conversation while retained artifacts and platform state persist. The evaluator saves both agent and platform state after round 3. An agent-facing arbitrary reset operation is not established.",
+        "branching": "Explicit evaluator-controlled branching restores the shared round-3 checkpoint into stable and changed worlds, which receive identical subsequent tickets and improve independently. Agent-controlled arbitrary branching is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-37fe16f9188cfdc6",
+      "resource_id": "paper-37fe16f9188cfdc6",
+      "name": "RSI-Drift: Do Recursively Self-Improving Agents Evolve in the Right Direction When the World Changes?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.21771"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "fixed-data-code-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Reports 40 Harbor packages under an evaluation-only license.",
+        "Reports digest-pinned repository images and prebuilt container images.",
+        "Auditors receive the target problem, base repository, reference patch, and candidate test suite; outer audit solutions and grading labels are withheld."
+      ],
+      "focus": "Auditors inspect fixed software environments, edit counterfactual implementations, and execute tests in offline sandboxes to identify unfair fail-to-pass tests. Feedback comes from actual software execution. The task evaluates software-test auditing rather than scientific research experimentation.",
+      "limits": "Curated environments have clear fairness boundaries and do not estimate general defect prevalence. Coverage excludes false acceptances, reward hacking, and regression-test auditing. Model and harness effects are combined.",
+      "training": {
+        "reward": "An isolated deterministic verifier awards 1 only when the submitted unfair-test identifier set exactly matches the hidden expected set, and 0 otherwise, including malformed or missing outputs. Macro F1 is a secondary analysis. Auditor RL training and terminal-grade feedback during auditing are not established.",
+        "reset": "Digest-pinned base environments and independent sandbox trials support repeated fresh evaluations. An agent-facing reset or snapshot restoration interface is not established.",
+        "branching": "Counterfactual patch edits and interactive test execution are explicitly allowed. Checkpoint-based branching or automatic restoration between alternative patches is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-a258b63caa3db40a",
+      "resource_id": "paper-a258b63caa3db40a",
+      "name": "RSI-Audit: Measuring Frontier Agents on Auditing RL Environments for Recursive Self-Improvement",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.22670"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "computational-experimentation",
+      "new_physical_experiments": false,
+      "openness": [
+        "Lists a code repository.",
+        "Reports releasing method adaptations, experiment configurations, fixed task splits, and reproduction instructions."
+      ],
+      "focus": "Improvement methods revise inherited agent harnesses and execute candidates on fixed task partitions. Downstream feedback combines instruction checks, an interactive ALFWorld simulator, recorded HotpotQA evidence, a conversational user simulator and business tools, and executable AppWorld application tasks. These are harness-optimization experiments with no new physical measurements.",
+      "limits": "Downstream tasks measure general agent operation rather than scientific research. Comparisons use one task model and two search seeds, different permitted edits, and no common token budget. Selection success does not establish held-out noninferiority.",
+      "training": {
+        "reward": "Model weights stay fixed. Execution feedback includes official per-task scores, trajectories, and input/output token costs. Initial screening allows two fewer total score points than the parent; expanded evaluation uses the baseline quality floor. Both allow up to 3% more cost than the parent. Final selection chooses the cheapest candidate within two total score points of baseline and at no greater baseline cost. Evaluators are benchmark-specific.",
+        "reset": "ACE evaluations explicitly rerun tasks from scratch, and RRSI local memory resets between episodes. ALFWorld retains native checkpoints. A general cross-benchmark snapshot restoration interface is not established.",
+        "branching": "Search retains parent-child lineages, samples alternative parents, and can propose sibling variants from the same parent. Paired candidate and baseline executions use matching task IDs and seeds. Arbitrary branching from a shared downstream execution snapshot is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-ee4ec94861bdc5b2",
+      "resource_id": "paper-ee4ec94861bdc5b2",
+      "name": "Evaluating Recursive Self-Improvement for Agent Token Efficiency",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.22689"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "fixed-data-code-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents inspect repository files, edit source code, and execute local tests through a shell.",
+        "Held-out grading tests, gold patches, and future repository history are removed from the agent environment.",
+        "Public release of the dataset, harness, trajectories, and grading logs is promised upon publication; availability is not established by the supplied pages."
+      ],
+      "focus": "Quantitative software repair and implementation on 200 fixed repository tasks. Feedback comes from actual code and test execution in offline containers. Financial records and market data are fixed inputs; evaluation performs no new physical measurements or live trading. The benchmark evaluates software correctness against specified contracts.",
+      "limits": "Agents receive 50 shell calls and 1,200 seconds per task. Local execution exposes existing tests; hidden maintainer tests determine final success. Test passing establishes agreement with these assertions, with broader mathematical correctness and research discovery capability not established.",
+      "training": {
+        "reward": "A training reward or policy-training procedure is not established. The evaluator applies the exported patch in a separate container and runs pytest. Success requires clean patch application, every FAIL_TO_PASS and PASS_TO_PASS assertion passing, and no collection, import, or timeout errors. Pass@1 is the primary reported metric.",
+        "reset": "Each task begins at a verified pre-fix repository commit. Final grading starts from a clean image snapshot and applies the agent patch plus held-out tests. Agent-controlled resets during a run are not established.",
+        "branching": "Checkpoint branching, environment cloning during a run, and a branching API are not established. Agents can edit code and run local verification within the fixed task budget."
+      },
+      "evaluation_family": "other",
+      "id": "paper-fc4b6881a21284d2",
+      "resource_id": "paper-fc4b6881a21284d2",
+      "name": "SWE-Quant: Benchmarking Coding Agents on Real-World Quantitative Finance Tasks",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.21946"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "offline-data",
+      "new_physical_experiments": false,
+      "openness": [
+        "Judges predict outcomes for a fixed collection of 448 recorded code changes across 62 tasks.",
+        "Inputs vary among ideas, code context, plans, and implemented diffs; target outcomes are withheld."
+      ],
+      "focus": "Offline prediction of recorded computational experiment outcomes in performance engineering, machine-learning research, and GPU optimization. Judges score one change, compare two, or rank five. Optional interventions add history, lessons, forecasts, reasoning, or web search. A separate correctness intervention permits offline builds and tests without network or benchmark access.",
+      "limits": "The main evaluation does not let judges conduct new performance experiments or adapt an agent search loop. Recorded measurements supply labels; these are neither simulator outputs nor new physical measurements. Cost benefits are calculated offline. Changes can have different starting code, and most AutoResearchExam outcomes use a single measurement.",
+      "training": {
+        "reward": "No task-specific judge training is used. Evaluation compares predictions with recorded primary-metric changes: gain above 1%, regression below −1%, otherwise neutral; undefined relative effects use an absolute 0.01 threshold. Metrics include within-task AUROC, pairwise accuracy, and chance-normalized NDCG@3. Broken changes are analyzed separately.",
+        "reset": "The prediction inputs are fixed records. A resettable experimental environment for judges is not established.",
+        "branching": "Recorded sibling sets compare candidates from one starting code. An interactive checkpoint, rollback, or branching interface for judges is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-1737f4d4ab95554f",
+      "resource_id": "paper-1737f4d4ab95554f",
+      "name": "PreMortem: Predicting the Payoff of Agentic Code Changes",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.21234"
+    },
+    {
+      "feedback": "scientific-datasets-and-hidden-verifiers",
+      "interaction": "fixed-data-tool-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents may inspect public model source and approved calibration examples through five benchmark tools.",
+        "Submitted executable patches may change weights, architecture, both, or abstain; parameter gradients are forbidden.",
+        "Sealed test inputs and labels are unavailable during generation."
+      ],
+      "focus": "Executed model-repair experiments on 23 locked tasks, including controlled faults and native model failures, plus scientific case studies using existing molecular and microscopy datasets. Agents probe calibration behavior and submit a standalone patch for cold reconstruction and held-out evaluation. No new physical measurements are collected.",
+      "limits": "Editing is network isolated and constrained by wall-clock and backbone-forward budgets. Nominal editing budgets are 100 backbone forwards on MSP-Bench and 20,000 for scientific models. Calibration feedback does not expose sealed test results. Scientific repairs operate around frozen backbones; healthy-model restraint is not tested in v1, and mechanism classification has documented errors.",
+      "training": {
+        "reward": "An agent-training reward is not established. Evaluation checks zero parameter gradients, model changes, target recovery, and retention on held-out data. Primary repair scores average Track A and Track B repair rates equally; abstention is scored separately. Uni-Mol requires chirality AUROC at least 0.70 and ESOL degradation at most 5%; Cellpose-SAM requires overlap recovery at least 10% and AP change at least −1.0 percentage point.",
+        "reset": "Each episode begins with a frozen pretrained model. The sandbox clears the environment; cold generation reconstructs the patch from the original checkpoint using calibration data alone, followed by cold evaluation with sealed data.",
+        "branching": "The Weight-first control tests candidate edits and rolls back to the latest eligible patch before sealing. General checkpoint cloning or arbitrary branching support for ungated agents is not established."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-b53fb85464d40daf",
+      "resource_id": "paper-b53fb85464d40daf",
+      "name": "MSP: From Weight-Space Programming to Model-Space Programming for Zero-Gradient Repair of Foundation Models",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.20369"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "fixed-data-code-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents write a single CUDA file for each of 258 supplied OpenMP C++ programs.",
+        "Agents can run CPU programs, inspect intermediate results, and test host-side ideas.",
+        "Fresh synthetic inputs are hidden during grading."
+      ],
+      "focus": "Executed optimization of computational programs, evaluated by correctness and end-to-end runtime on an H100. Main-evaluation agents receive eight CPU cores, 16 GB RAM, a C++ compiler, and public tests, with neither GPU nor CUDA compiler. They receive no H100 verifier feedback before submission. A separate 40-task pilot permits remote draft checks, nominally limited to eight executed checks.",
+      "limits": "H100 runtime measurements are executed computation, not physical scientific measurements; all inputs are synthetic. Most tasks use standard algorithms. Finite compact-output checks cannot certify general correctness or that GPU output contributes to the answer. Main results retain five defective version-1.5.4 tasks, and configuration comparisons vary in frameworks, budgets, prompts, and grade counts.",
+      "training": {
+        "reward": "Model training is not established. Build errors, incorrect outputs, crashes, and timeouts score zero. Correct ports receive eight alternating candidate/reference timing rounds after warm-up. Scores average clipped log10 speedups in [0,4]; coverage counts passing tasks above specified speedup thresholds. Repeated-grade validity requires every grade to pass.",
+        "reset": "Each verification runs the submission in a fresh read-only directory isolated from the reference and draws fresh hidden inputs. The study also collects fresh attempts from scratch. A general agent-controlled reset API is not established.",
+        "branching": "Agents can revise code within their CPU session, and the study compares independently regenerated programs. Arbitrary environment snapshot branching is not established. Pilot agents can submit revised drafts for additional remote checks."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-f0d7306cf94d3029",
+      "resource_id": "paper-f0d7306cf94d3029",
+      "name": "Dragstrip: Measuring GPU Optimization by Coding Agents as Pass Rates Approach Saturation",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.21036"
+    },
+    {
+      "feedback": "scientific-simulator",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Seeded generation produces hidden chemical properties, reaction networks, and experimental parameters under shared simulation rules.",
+        "Agents choose materials, quantities, equipment, and reaction conditions while investigating an initially unknown synthesis route.",
+        "The generator supports fresh worlds, although reported evaluations use fixed finite samples."
+      ],
+      "focus": "Budgeted experimental reasoning within simulated chemical worlds. Agents inspect purchasable materials and equipment, purchase chemicals, inspect inventory, analyze compounds, conduct reactions, purify products, submit candidates, or declare infeasibility. Feedback includes reaction observations, qualitative property analyses, and violated constraints after rejected submissions.",
+      "limits": "These are simulated observations and synthetic medicinal values, not biological assays or new physical measurements. Reactions and analyses consume simulated time, and actions exceeding the remaining time are rejected. Runs allow at most 120 model decision steps. Shared generator patterns may become familiar; continual regeneration and resistance to benchmark-specific training are not demonstrated.",
+      "training": {
+        "reward": "Training rewards and model updates are not established; cross-run learning is disabled. The automatic evaluator checks hidden simulator state for medicinal value, toxicity, cumulative production quantity, and any phase requirement. Solvable worlds require accepted synthesis without an infeasibility declaration; unsolvable worlds require explicit infeasibility. Reported metrics are Pass@1, Pass@3, and success in all three runs.",
+        "reset": "Every executed run starts with a fresh environment session and agent state. History persists within a run, while persistent memory across runs is disabled. Seeds reproduce worlds for independent repeated trials.",
+        "branching": "General state snapshots, rollback, and branching from an intermediate laboratory state are not established. Replaying a seeded world in a fresh independent session is supported by the evaluation protocol."
+      },
+      "evaluation_family": "other",
+      "id": "paper-019709c236f44652",
+      "resource_id": "paper-019709c236f44652",
+      "name": "ChemVerse: Benchmarking Scientific Discovery within Random Worlds",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.19752"
+    },
+    {
+      "feedback": "probabilistic-model",
+      "interaction": "fixed-data-analysis",
+      "new_physical_experiments": false,
+      "openness": [
+        "The framework permits additional task datasets and behavioral categories.",
+        "The reported evaluation uses fixed questions from 12 existing datasets.",
+        "Prompts and protocol are supplied; code release, data release, and licensing are not established in the supplied text."
+      ],
+      "focus": "Behavioral self-prediction across uncertainty, effort, authorship, sensitivity to objections, and justification preference. Existing dataset questions elicit newly executed model API responses in separate calls. Observed model behavior supplies the evaluation outcomes; this is computational behavioral evaluation without a physical simulator or new physical measurements.",
+      "limits": "The protocol prescribes calls on 50 questions per dataset and 10 independent initial responses per question. Predictions do not see the subsequent behavior. Sensitivity adds a prescribed objection, and preference compares separately generated justifications. Autonomous research, adaptive experimental design, and interactive environment exploration are not evaluated. Provider defaults, reasoning settings, thresholds, and the fixed external-predictor panel constrain interpretation. Uncertainty measures answer agreement rather than correctness.",
+      "training": {
+        "reward": "No training procedure or training reward is established. Evaluation uses category-specific prediction accuracy, discrimination, and advantage over external predictors, combined as 0.5 accuracy plus 0.25 discrimination plus 0.25 privilege. Accuracy tolerances are ±2 agreeing answers and ±20% output tokens; authorship uses rating ≥6, and sensitivity and preference use probability ≥0.5. Task-accuracy analysis separately executes dataset code tests and uses reference matching or model grading.",
+        "reset": "Fresh conversations are explicitly used for predictions and repeated initial responses. This establishes conversational isolation; an environment reset or checkpoint-restore interface is not established.",
+        "branching": "Separate conversations produce predictions, justifications, and observations. Forking or restoring a shared environment state for counterfactual branches is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-44bd177a5acfa469",
+      "resource_id": "paper-44bd177a5acfa469",
+      "name": "Self-Awareness in Frontier Language Models",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.18003"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "computational-experimentation",
+      "new_physical_experiments": false,
+      "openness": [
+        "50 research tasks comprise 41 open research objectives and nine reproduction tasks.",
+        "Agents choose research methods, consult eligible literature, and use open-source computational tools.",
+        "The paper reports release of the benchmark, evaluation framework, expert reports, and 1,200 trajectories; page 1 labels the task dataset gated."
+      ],
+      "focus": "Autonomous theoretical and computational physics research evaluated through executed searches, numerical calculations, constructions, certificates, and formal proofs. Agents iteratively test and refine candidates with task verifiers. Exact arithmetic, rigorous intervals, optimization certificates, SAT proofs, Lean 4, numerical recomputation, and randomized algebra supply computational feedback. Some tasks concern simulated physical systems, but the environment is a general research-computation workspace without new physical measurements.",
+      "limits": "Each run receives six working hours, eight CPU cores, 30 GB memory, no GPU, a terminal, and harness web search. Literature cutoffs and task constraints apply; subagents must use the evaluated model. The final eligible submission is independently checked with the original verifier in a clean environment. Scores concern complete model–harness configurations on curated computationally verifiable problems. Experimental physics and autonomous problem formulation remain prospective. Reference improvement alone does not establish novelty. Task-specific scoring exceptions qualify the standard milestone anchors.",
+      "training": {
+        "reward": "Model training and a training reward are not established. The task verifier is available as a research tool and assigns evaluation points from verified quantities and milestones. Standard milestone caps are 10, 15, 20, 50, and 100 for valid submission, baseline attainment, reference attainment, reference improvement, and advance-target attainment. Task-specific interpolation, object counts, reproduction criteria, and lower attainment anchors modify individual schedules. Full and Lite scores average final eligible submission scores over runs and tasks.",
+        "reset": "Independent runs and clean-environment submission checks are supported. Interrupted sessions resume with their remaining budget, and submissions are saved every ten minutes. A general agent-accessible environment reset or checkpoint-restore interface is not established.",
+        "branching": "Agents may investigate multiple candidates and use subagents of the evaluated model. Environment snapshot branching, deterministic state forks, and rollback support are not established."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-0a34781ae8f17707",
+      "resource_id": "paper-0a34781ae8f17707",
+      "name": "OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.18501"
+    },
+    {
+      "feedback": "real-data",
+      "interaction": "fixed-data-tool-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Tasks, harness, frozen snapshot and traces are released.",
+        "Tasks and code use Apache 2.0; snapshot contents retain their respective source terms.",
+        "The local environment blocks non-loopback network access and serves a fixed corpus."
+      ],
+      "focus": "120 Brazilian Portuguese tasks require multi-hop retrieval and arithmetic over existing public statistics, encyclopedia pages and bibliographic records. Agents execute Python in a restricted interpreter, query seven retrieval tools, read stored outputs through three artifact tools, and submit a final answer. The reported protocol allows 20 action steps. Local feedback comes from a frozen 8,977-item snapshot with deterministic retrieval; live mode queries external web services. Python computation is executed, but the tasks do not conduct research experiments or produce new physical measurements.",
+      "limits": "Numeric answers only; four source families dominated by Brazilian municipal statistics; one language, scaffold and 20-step protocol. Local mode omits pages outside the snapshot and transient service failures, and slightly favors structured tools. The strongest models nearly saturate the benchmark. Closed-book resistance was measured on an earlier task revision. The grader audit excluded attempts without final answers.",
+      "training": {
+        "reward": "A training reward or policy-training procedure is not established. The evaluation grader normalizes and parses the final answer by its declared type, then compares it with the gold value, using specified tolerances where applicable. It uses no LLM judge. Metrics include answer accuracy, pass@k and success on every repeated attempt. Human audit upheld 297 of 300 verdicts; a discovered success-status bug was corrected.",
+        "reset": "Each attempt starts with a fresh artifact scope and memory file. Repeated attempts run against the same pinned snapshot. Interrupted runs can resume from a checkpoint when the run signature matches; resuming against a different snapshot is disallowed.",
+        "branching": "Repeated independent attempts and deterministic local replay are supported. Arbitrary within-attempt state cloning or branching from a saved intermediate state is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-5c54512860097528",
+      "resource_id": "paper-5c54512860097528",
+      "name": "EvidenceQuest: A Woven, Deterministically Graded Benchmark for Reproducible Evaluations of Web Agents",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.16826"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "computational-experimentation",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents choose their estimation method and permitted model edits; the causal truth, simulator and held-out stays are hidden.",
+        "Agents receive fixed simulated training records, tuning stays, model files and an architecture note.",
+        "Page 2 reports released evaluation and estimator-audit code, agent-running code, transcripts and result files; the simulator, world model and simulated records are described as forthcoming."
+      ],
+      "focus": "Executed computational research experiments estimate unknown drug effects from simulated ICU records and install them in a trained patient world model. Feedback comes from Python execution and model forward passes returning factual predictions, value NLL, dose-edit rollouts or states. Agents have a persistent CPU Python kernel, at most 300 runs and 50 forward-tool calls of at most 100 stays each. Gradients, network access and GPU use are prohibited. Weight-access edits replace existing tensors with tensors of the same shape; the input-side arm scales tensors or adds rank-one updates. Records are generated by an ICU simulator; agent feedback uses executed model computation. There are no new physical measurements.",
+      "limits": "One simulator family, two drugs and a 4.1M-parameter model. Agents cannot query the true simulator or held-out stays. The forward tool supports only the four asked dose contrasts; other checks require agents' own model rollout code. Simulator truth is available to the hidden evaluator. Confidence intervals resample stays with models fixed and omit between-run and training-seed variation. Agents were not tested in the world with an unrecorded confounder.",
+      "training": {
+        "reward": "An agent-training reward or reinforcement-learning procedure is not established. The task evaluator measures agreement with known simulator drug effects while requiring factual value NLL degradation of at most 0.005 nats per reading. Final scoring checks asked contrasts against a band within 10% of truth using 95% intervals, unasked doses and measurements, and total NLL across every output head. Estimator replay separately audits effect estimation across worlds.",
+        "reset": "A persistent Python kernel is provided. Conversations restart from the agent's notebook after 40 replies or 180,000 input tokens; kernel restarts by a memory guard are reported. A general agent-accessible environment reset API is not established.",
+        "branching": "Paired model rollouts compare recorded and edited doses using common random numbers. The evaluator replays simulator stays with every random number fixed while changing logged doses. Agent-accessible simulator branching, arbitrary state checkpoints and a general branch API are not established."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-57ac6f1b52b9402f",
+      "resource_id": "paper-57ac6f1b52b9402f",
+      "name": "Can AI Agents Repair Patient World Models?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.13763"
     }
   ]
 }
