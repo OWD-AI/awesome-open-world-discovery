@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "note": "Profiles are usage modes, not independent benchmark counts. Capabilities are source-reported, not independently executed. Real data, interaction and new physical execution are separate properties.",
   "profiles": [
     {
@@ -9800,6 +9800,78 @@
       "name": "Can AI Agents Repair Patient World Models?",
       "status": "paper-described",
       "evidence": "https://arxiv.org/pdf/2612.13763"
+    },
+    {
+      "feedback": "scientific-simulator",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents choose manipulation actions, observation requests, planning, tool orchestration, and revisions to code, skills, prompts, memory, and other permitted workspace artifacts.",
+        "Practice permits repeated attempts within fixed budgets. DAG Transfer restricts practice to the target's prerequisites.",
+        "Task rules, simulator, verifiers, dependency graph, and evaluation budgets are host controlled."
+      ],
+      "focus": "Transfer of embodied manipulation skills acquired through autonomous practice across 30 tasks in continuous NVIDIA Isaac Sim environments. Feedback comes from simulated physical states, events, and timers, rather than recorded data or new physical measurements. This evaluates embodied task execution rather than executed scientific research experiments.",
+      "limits": "Only two agents and five held-out exam seeds per target are evaluated. Direct Practice is evaluated only in Supermarket, and DAG Transfer can receive more cumulative practice. Independent practice-history variance, longitudinal retention, and physical-robot transfer are not established. Simulator-state cloning, rewind, and arbitrary counterfactual branching are not established.",
+      "training": {
+        "reward": "Pages 8–12 describe an independent host-side verifier using privileged simulator measurements and event history to produce reversible progress scores from 0 to 100 and a binary completion flag. Practice reveals settled progress only when an attempt ends through submission or reset; mid-attempt verifier feedback is withheld. Model weights remain fixed while agents revise artifacts. Exam scores are withheld online; autonomous success requires an accepted done declaration and terminal physical completion after settling.",
+        "reset": "Page 12 permits same-seed resets or random-seed resets from a training pool disjoint from exam seeds, with no separate reset quota. Practice shares 6,000 executed control steps across attempts; resets and settling cost zero control steps. Attempt termination includes a 30-physics-step settling window before scene restart. Each exam seed receives one 2,000-step attempt with resets disabled; bounded same-seed retries are reserved for infrastructure interruptions.",
+        "branching": "Pages 10–12 establish immutable Git-backed workspace snapshots, fresh branches for missing prerequisite practice, independent exam and subsequent-practice forks, and isolated working-tree copies for each exam seed without cross-seed writeback. These are experience-artifact branches. Branching from arbitrary saved simulator states is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-59d35714f15572bf",
+      "resource_id": "paper-59d35714f15572bf",
+      "name": "RoboRSIBench: Benchmarking Recursive Self-Improvement in Embodied Agents",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.25122"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "computational-experimentation",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents develop and revise permitted code, models, designs, or analyses within task-specific instructions and resource budgets.",
+        "Public tests, local diagnostics, runtime measurements, and task-permitted computational experiments provide development feedback.",
+        "Formal runs disable network tools and additional skills, plugins, and MCP integrations.",
+        "Protected references and final verifiers are separated from research workspaces; some development self-checks expose only artifact presence."
+      ],
+      "focus": "Budgeted CPU/GPU research and engineering across 104 tasks from 13 benchmarks, including scientific numerical modeling, analysis of supplied datasets, paper replication, model training, and kernel optimization. Feedback comes from executed software, including simulations and measurements of computational performance. Supplied scientific or clinical data do not establish new physical measurements.",
+      "limits": "The index measures final artifact quality and does not itself establish recursive improvement. Development feedback varies by task. Each model-task condition has one run; model and harness effects are confounded. Cohort-derived normalization affects some scores, and audited rule violations can retain verifier rewards. General snapshot restoration and branching support are not established.",
+      "training": {
+        "reward": "Training of the evaluated researcher agents is not established. During evaluation, agents receive task-specific public tests or experimental diagnostics. Final frozen submissions are graded in fresh containers by sealed task-native evaluators using acceptance, accuracy, losses, scientific agreement, replication rubrics, or correctness-gated speedups. Scores are normalized, difficulty-weighted within benchmarks, and averaged equally across 13 benchmarks. Some tasks explicitly involve training candidate models.",
+        "reset": "Each scored run starts from the task's initial state with its own workspace and writable state. Prepared environment images can be reused, and final verification uses a fresh container. Agent-controlled reset to arbitrary intermediate research states is not established.",
+        "branching": "Agents record candidate revisions and self-checks and select one version for submission. Concurrent independent runs are supported. An explicit interface for cloning intermediate states, restoring snapshots, or branching a research trajectory is not established."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-fdd82a386fc80cc6",
+      "resource_id": "paper-fdd82a386fc80cc6",
+      "name": "RSI-Index: Large-Scale Evaluation Infrastructure for Recursive Self-Improvement",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.23623"
+    },
+    {
+      "feedback": "synthetic-data",
+      "interaction": "fixed-data-analysis",
+      "new_physical_experiments": false,
+      "openness": [
+        "Public questions for all splits and development answers; held-out answers are withheld.",
+        "Public construction, scoring and audit tools, build reports, exposure ledger, seeded frame sample and raw model completions.",
+        "A versioned snapshot is reported under DOI 10.5281/zenodo.23440746.",
+        "Annotations and audit outputs use CC-BY-4.0; rendered frames use upstream Apache-2.0 terms.",
+        "Human response files are not released."
+      ],
+      "focus": "Fixed multiple-choice evaluation of object identity across views, direction after a stated camera turn, and visibility or occlusion. Inputs are saved synthetic frames rendered with AI2-THOR and ProcTHOR. Labels come from simulator geometry and instance masks checked by pose replay. Evaluated models answer supplied questions; an interactive simulator control interface is not established. Simulator rendering and model inference are executed computations, but the evaluated task is spatial question answering rather than executing research experiments. No new physical measurements or robotic experiments are reported.",
+      "limits": "One renderer, resolution and field of view; Task B uses single in-place turns. Task A remains provisional. The computed ceiling bounds only predictors using the stated turn. Broader learned shortcut attacks and matched action counterfactuals have not run. No transfer to natural imagery, real sensors or robots is established. The human reference uses nine trained lab raters per task with reported protocol deviations.",
+      "training": {
+        "reward": "A training reward is not established; the benchmark is intended for evaluation and forbids training on items later used for evaluation. The evaluator compares parsed multiple-choice answers with simulator-derived labels. Parse failures and conflicting valid retries count as incorrect. Reporting separates tasks, turn cells and visibility classes, with scene-clustered uncertainty and action-only and trained-human references.",
+        "reset": "Interactive environment reset support is not established. Evaluation uses fixed saved items. Construction tools replay and re-render saved camera poses to verify labels.",
+        "branching": "Agent-controlled state branching or checkpoint support is not established. Matched Task-C triples and no-image controls are fixed evaluation variants. Proposed matched action counterfactuals have not run."
+      },
+      "evaluation_family": "other",
+      "id": "paper-78a9a875458ac812",
+      "resource_id": "paper-78a9a875458ac812",
+      "name": "EgoShift: Bounding the Action-Only Shortcut in Egocentric Spatial Updating for Vision-Language Models",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.20218"
     }
   ]
 }
