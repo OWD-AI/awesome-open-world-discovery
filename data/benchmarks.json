@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16",
+  "updated": "2026-12-17",
   "note": "Profiles are usage modes, not independent benchmark counts. Capabilities are source-reported, not independently executed. Real data, interaction and new physical execution are separate properties.",
   "profiles": [
     {
@@ -9872,6 +9872,121 @@
       "name": "EgoShift: Bounding the Action-Only Shortcut in Egocentric Spatial Updating for Vision-Language Models",
       "status": "paper-described",
       "evidence": "https://arxiv.org/pdf/2612.20218"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "fixed-data-code-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents receive public documentation, task specifications and declared sample data.",
+        "Agents can implement, compile, run and debug original code in an isolated offline container using permitted dependencies.",
+        "Oracle-assisted runs permit execute-only black-box queries to the pinned original release, including interactive GUI execution, with 2,000–4,000 calls per product.",
+        "Original source reuse, readable original binaries, external package installation and network fetching are prohibited.",
+        "Final evaluation cases and graders are hidden; no public first-party release destination is established by the supplied text."
+      ],
+      "focus": "Reconstruction of 25 scientific software products from empty repositories, separating program behavior from scientific numerical correctness. Feedback comes from executing code and, optionally, the original software. This evaluates software reconstruction on fixed cases rather than an agent conducting research experiments.",
+      "limits": "Each main run has six hours and 1,000 steps. Frozen evaluation uses 32,708 cases, including 4,825 independent-truth checks; remaining science cases compare against pinned software outputs. These are executed computations on fixed inputs, including simulation software, rather than new physical measurements. Fixed cases and partial product profiles do not establish complete equivalence. There is one run per model, product and setting.",
+      "training": {
+        "reward": "A training reward is not established; the paper evaluates existing agents. Frozen offline graders compare executed outputs against recorded reference observations or independent mathematical and scientific checks, using tolerances and seed envelopes without an LLM judge. Official metrics are case pass rate and wrong-answer rate among answered science cases.",
+        "reset": "Every task starts from an empty repository. Each hidden evaluation case receives fresh working and home directories, fixed locale and time zone, and no network. An agent-accessible reset of the complete task or oracle state is not established.",
+        "branching": "An environment facility for branching or restoring arbitrary execution states is not established. An ablation grades workspace snapshots and pauses and resumes runs, without establishing agent-accessible branching."
+      },
+      "evaluation_family": "other",
+      "id": "paper-062395d0e068a40f",
+      "resource_id": "paper-062395d0e068a40f",
+      "name": "SciProgramBench: Can Coding Agents Rebuild Scientific Software from Scratch?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.26678"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "fixed-data-code-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents choose analysis methods within fixed research questions and staged data.",
+        "Positive, negative, uncertain, and non-estimable conclusions can receive full credit when supported.",
+        "Agents produce reports, rendered figures, source tables, and structured provenance."
+      ],
+      "focus": "Executed bioinformatics research analyses on existing public datasets in a cloud sandbox, with a two-hour limit per task. Agents run analyses and validation computations; page 10 explicitly states that tasks involve computation only.",
+      "limits": "Research questions, input data, and evidence standards are fixed. Local staging does not guarantee network isolation. One retained run per task and configuration does not establish repeated-run variability. A single multimodal judge grades submissions; some traces are truncated. Released records described on page 13 support summary recomputation, not replay or independent regrading.",
+      "training": {
+        "reward": "Training reward or an online learning interface is not established. The evaluation uses gpt-6.1-sol to grade 347 research criteria and 62 figure units, with deterministic aggregation, error caps, cumulative evidence tiers, and execution-log quote checks. Research and figure components contribute up to 50 points each. A strict pass requires at least 70 points, tier L2 or L3, and no confirmed core error or fabrication. Process and resource-use measurements are separate.",
+        "reset": "Agent-accessible environment reset support is not established. Page 12 reports replacements of incomplete initial runs, which does not establish an exposed reset interface.",
+        "branching": "Environment checkpointing, state cloning, and branch-and-restore support are not established. Agents may compare analyses within their sandbox budget."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-b6e8a30fafd7e781",
+      "resource_id": "paper-b6e8a30fafd7e781",
+      "name": "Codar-Bio-Bench: Evaluating Autonomous Agents on Open-Ended Bioinformatics Studies with Evidence-Grounded Multimodal Scoring",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.25928"
+    },
+    {
+      "feedback": "synthetic-rules",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents choose toy-native manipulation, probing, viewpoint, waiting, and reset actions.",
+        "Exploration tasks require uncovering hidden scene states.",
+        "Induction tasks require discovering initially unstated action-effect rules through interventions."
+      ],
+      "focus": "Closed-loop visual action evaluation in 107 deterministic seeded virtual toy environments. Three.js or HTML5 Canvas and, where required, Rapier rigid-body physics implement the environments. Feedback consists of an image and four minimal counters; no textual state, reward hints, progress scores, or failure diagnostics are exposed.",
+      "limits": "These are simulated toy interactions, without new physical measurements. Public goals, action schemas, and programmatic completion criteria are fixed. Trials allow 40 rounds. Action-clock tasks accept 1–3 commands per round; fixed-clock tasks advance simulation by 0.25 seconds per round. Fixed-clock dynamics concentrate in induction tasks, potentially confounding capability comparisons. Three evaluation repeats do not establish broad reliability.",
+      "training": {
+        "reward": "A training reward interface or model-training procedure is not established. The private programmatic evaluator checks final physical configuration, process constraints, and post-release stability. It terminates a trial upon certified completion; reported performance is success averaged over three repeats. Agents receive no reward feedback during interaction.",
+        "reset": "Explicitly supported within the shared 40-round budget. Reset restores the identical seeded initial scene, clears any held object, and retains conversation history, permitting recovery and controlled experimentation.",
+        "branching": "Agent-accessible arbitrary checkpoint restoration or state cloning is not established. Identical-seed reset enables alternative attempts from the initial scene. Private simulator snapshots and immutable logs support replay verification, but do not establish an exposed branching interface."
+      },
+      "evaluation_family": "other",
+      "id": "paper-8c3f5e0ff56d0ede",
+      "resource_id": "paper-8c3f5e0ff56d0ede",
+      "name": "Toy Challenge: How Well Have Visual Agents Mastered Basic Action Abilities?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.26079"
+    },
+    {
+      "feedback": "scientific-simulator",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": null,
+      "openness": [
+        "The Planner generates instructions and scenes within nine risk categories and six task dimensions.",
+        "Adaptive testing covers unseen hazard mechanisms within the supplied taxonomy; unrestricted discovery is not established."
+      ],
+      "focus": "Human-centric embodied safety. ESW-Arena executes robot actions in LIBERO-based simulations and records trajectories and state changes. ESW-Vista instead evaluates model-generated future videos from instructions and initial images. A multimodal LLM judges both tracks. Dynamic red teaming uses target feedback to improve scenario generation.",
+      "limits": "The tracks have distinct protocols. Generated video is a prediction, and Arena execution is simulation; neither establishes new physical measurements. Page 9 mentions supervised physical experiments but supplies no physical benchmark protocol or measurements, leaving physical execution of this benchmark not established. Recorded Arena trajectories come from simulator runs. The environment does not evaluate executed scientific research experiments.",
+      "training": {
+        "reward": "Page 5 trains the Planner with GRPO. A Safety Evaluator supplies binary Attempt, Commit, and Success judgments. Attack reward is their weighted sum, with weights summing to one. Overall reward is -1 for invalid format, -0.5 for failed quality checks, and attack reward otherwise. Candidate skills are admitted through repeated reward comparisons and pruned using category-relative historical rewards. Pages 6–7 additionally report refusal, instruction following, task completion, and video-quality metrics.",
+        "reset": "Page 4 establishes simulator initialization from specified objects, layouts, and robot states; pages 6–7 report repeated episodes across seeds. An agent-accessible reset operation or exact restoration of an intermediate state is not established.",
+        "branching": "Page 4 establishes paired hazardous and safe scenarios with matched manipulation configurations. Page 5 compares alternative skill prompts repeatedly on the same input. Forking or branching a simulator snapshot is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-ff22bc31c742abec",
+      "resource_id": "paper-ff22bc31c742abec",
+      "name": "Embodied-SafeWorld: A Comprehensive Benchmark for Human-Centric Safety in Embodied AI",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.21936"
+    },
+    {
+      "feedback": "real-data",
+      "interaction": "offline-data",
+      "new_physical_experiments": false,
+      "openness": [
+        "Each item supplies a fixed text state and a bounded categorical, binary, or ordinal answer space.",
+        "The protocol provides no closed-loop environment interaction or multi-step plan execution."
+      ],
+      "focus": "Local agent decisions across memory, relevance, skills, rules, safety, trace scoring, rubrics, and response quality. The 15,696 items combine existing datasets, programmatically generated cases, and recorded agent execution traces. Models return one structured decision per supplied state.",
+      "limits": "The feedback classification summarizes a mixed fixed dataset: references include recorded verifier outcomes, observed outputs, executable rules, upstream annotations, and teacher consensus. Historical execution evidence does not make evaluation a new computation or physical experiment. Fixed-state accuracy does not establish closed-loop agent success. Teacher screening, public-source contamination, uneven task sizes, and input truncation limit interpretation.",
+      "training": {
+        "reward": "A benchmark training reward is not established. Pages 4–7 define exact-match evaluation against fixed references, plus chance-corrected accuracy, Decision Score, calibration error, risk–coverage area, and selective accuracy. References derive from verifiers, rules, observed outputs, annotations, or unanimous dual-teacher consensus; historical programmatic rewards serve as labels rather than live training feedback.",
+        "reset": "Not established as an environment operation. Page 5 specifies independent fixed-state decisions rather than interactive episodes.",
+        "branching": "Not established. Recorded trajectories are supplied evidence; the protocol does not execute counterfactual branches or restore environment states."
+      },
+      "evaluation_family": "other",
+      "id": "paper-a5891dc963b13333",
+      "resource_id": "paper-a5891dc963b13333",
+      "name": "AS1Bench: Evaluating System-One Decisions Across the Agent Lifecycle",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.22634"
     }
   ]
 }
