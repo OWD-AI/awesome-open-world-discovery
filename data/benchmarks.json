@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "note": "Profiles are usage modes, not independent benchmark counts. Capabilities are source-reported, not independently executed. Real data, interaction and new physical execution are separate properties.",
   "profiles": [
     {
@@ -9987,6 +9987,123 @@
       "name": "AS1Bench: Evaluating System-One Decisions Across the Agent Lifecycle",
       "status": "paper-described",
       "evidence": "https://arxiv.org/pdf/2612.22634"
+    },
+    {
+      "feedback": "probabilistic-model",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Fixed specifications supply initial images, next-state prompts, camera trajectories, and optional state-changing controls.",
+        "Adapters expose each generator's supported native controls and document unsupported or proxy conditioning.",
+        "Next-state prompts do not prescribe unique pixel-level outputs.",
+        "Reference videos and annotations remain evaluator-only."
+      ],
+      "focus": "Evaluate generated worlds through video outputs under prescribed viewpoint changes, temporal evolution, and interventions. The suite contains 5,000 core specifications, 960 duration-specific memory inputs, and 4,961 evaluator-side reference videos. Feedback consists of learned generators' predicted or rendered observations, including action-conditioned rollouts, rather than new physical measurements.",
+      "limits": "The protocol evaluates video generation and learned world simulation, not executed scientific research experiments. Recorded reference videos support evaluation and do not imply live physical execution. Physical plausibility is approximated by video metrics because underlying dynamics are unavailable. Native interfaces differ. Recovery scores can favor failed excursions, and duration comparisons lack per-instance uncertainty estimates.",
+      "training": {
+        "reward": "A training reward is not established in the supplied body. Evaluation uses fixed metrics and pretrained estimators for physical plausibility, spatiotemporal consistency, controllability, generative quality, and memory. Metrics are audited against human judgments; evaluator-only references support applicable measures.",
+        "reset": "Each specification supplies an initial observation. Resetting a generated environment or restoring an identical internal simulator state is not established.",
+        "branching": "Camera trajectories and optional interventions are specified as inputs. Forking alternative continuations from an identical saved internal state is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-cbecf56ad4490272",
+      "resource_id": "paper-cbecf56ad4490272",
+      "name": "WorldAtlas: A Unified Large-Scale Benchmark for World Generation toward World Intelligence",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.29238"
+    },
+    {
+      "feedback": "synthetic-scm",
+      "interaction": "fixed-data-analysis",
+      "new_physical_experiments": false,
+      "openness": [
+        "The paper states that the generator, method adapters, evaluation pipeline, configurations, and documentation are released.",
+        "Methods receive observed records and permitted metadata; direct-edge truth and latent drivers remain evaluator-only."
+      ],
+      "focus": "Recover direct lagged causal edges from generated observational time series under controlled latent confounding. Methods analyze the same fixed record within each setting and run, returning scores, selected relations, or lag information. This is synthetic structural data analysis rather than an interactive experimental environment.",
+      "limits": "Linear stationary Gaussian dynamics, AR(1) latent drivers, and finite parameter grids. There are no new physical measurements. Direct instantaneous effects, interventional distributions, and ancestral relations are outside the scored target. Structured PAG outputs are not scored. Empirical recovery classifications apply only to prespecified selector families and do not establish theoretical FDR guarantees.",
+      "training": {
+        "reward": "No benchmark-wide training reward or reinforcement-learning loop is established. The evaluator separately reports pair AUPR, operating-point precision/recall/F1, conditional lag accuracy, and selected-edge FDP and power against exact generated truth. Eligible recovery families use run-level two-sided tests against reference q with Holm correction; no composite score is formed.",
+        "reset": "Generation from recorded random states, initialization, burn-in, and fixed record lineage supports reproducible instance regeneration. An interactive environment reset API or checkpoint restoration facility is not established.",
+        "branching": "Controlled comparisons share direct structure across confounding strengths; positive strengths also share latent draws and innovation noise. Latent-driver counts use nested draws, while record lengths are separately rolled out and variable counts generally use independently generated systems. Runtime state forking or interactive counterfactual branching is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-764eded68fba6677",
+      "resource_id": "paper-764eded68fba6677",
+      "name": "MirageBench: When Does Lagged Causal Discovery Survive Latent Confounding?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.29138"
+    },
+    {
+      "feedback": "real-data",
+      "interaction": "fixed-data-analysis",
+      "new_physical_experiments": false,
+      "openness": [
+        "The benchmark uses public well-log sources and identifies a benchmark website and dataset location.",
+        "The 1,075 questions are divided into 646 public and 429 private leaderboard questions.",
+        "Petrophys is described as an open-source library."
+      ],
+      "focus": "Interpret existing depth-indexed well-log measurements through fixed questions and structured Petrophys contexts. Tasks cover single formations, comparisons across formations, and synthesis across wells. The described inference pipeline selects context fields and generates or synthesizes answers; an interactive laboratory or measurement-acquisition interface is not established.",
+      "limits": "The evidence consists of previously recorded well logs and derived quantities, not new physical measurements. Coverage is 40 wells across three basins. A single expert-corrected reference cannot capture every valid interpretation. The primary judge lacks the long log context; the separate numerical judge receives it. Expert–judge validation covers 50 answer pairs, and the full dataset was not independently double-annotated.",
+      "training": {
+        "reward": "Evaluation uses GPT-5 as primary judge and Qwen3 Next 80B A3B as numerical judge across 13 sub-metrics, aggregated as 0.4 Response Adequacy plus 0.2 each Trustworthiness, Style, and Reasoning Quality. Separate training wells support DPO, then GRPO with reward equal to the minimum of scientific alignment from a frozen Qwen3.5-27B judge, required-answer coverage, and a response guard. GRCO freezes weights and updates a text rule library from judged answer contrasts.",
+        "reset": "Questions and recorded contexts can be reused, but an explicit environment reset or checkpoint-restoration API is not established. GRCO performs an offline pass with library updates between batches.",
+        "branching": "Training samples multiple answers per fixed question: four or eight GRPO rollouts depending on backbone, and five GRCO answers. Hierarchical inference independently analyzes formations or wells before synthesis. These are answer candidates and decomposed analyses; branching or restoring a mutable physical environment is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-444c12f6bb6b1014",
+      "resource_id": "paper-444c12f6bb6b1014",
+      "name": "Expert-Reviewed Benchmark and Domain-Specialized LLM for Subsurface Well-Log Interpretation",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.29327"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "computational-experimentation",
+      "new_physical_experiments": false,
+      "openness": [
+        "The paper identifies a project page and code-and-benchmark repository.",
+        "The 46 problems draw on 77 publicly available datasets.",
+        "Agents receive task specifications and train/validation data; test labels remain hidden.",
+        "Public pretrained models are permitted if they were not trained on the target dataset."
+      ],
+      "focus": "Autonomous computer vision experimentation under GPU and wall-clock budgets. Agents inspect data, formulate approaches, write and execute code, train models, evaluate validation results, debug, and refine reusable pipelines. An alternative setting lets a frontier planner direct successive experiments through a fixed coding implementer. Feedback comes from executed computational experiments and visual inspection of recorded datasets.",
+      "limits": "No new physical measurements or interactive physical-device experiments are established. Work is bounded applied experimentation over fixed datasets. Hidden distribution shifts and trained multi-model pipelines remain difficult. Aggregate scores combine heterogeneous task metrics, and human reference solutions are not an upper bound. Repeated-run uncertainty for headline rankings is not established in the supplied pages.",
+      "training": {
+        "reward": "Training of the evaluated frontier agents or a benchmark-wide RL reward is not established. During development, agents receive execution results and validation reports. Final offline evaluation uses task-specific primary metrics, spanning 40 metrics across 13 families, mapped to a common higher-is-better 0–100 score. Specialist model training objectives are chosen as part of each solution rather than fixed by one benchmark reward.",
+        "reset": "Runs execute in isolated sandboxes with fixed task data and budgets: one GPU for four hours, two GPUs for eight hours, or four GPUs for eight hours, followed by a 30-minute delivery window. A reset API, restoration of intermediate environment state, or checkpoint-resume guarantee is not established.",
+        "branching": "Agents can investigate alternative methods and run successive experiments within their resource budget; the planner setting explicitly directs iterative experiments. Snapshot-based forks from identical intermediate progress or a dedicated branching API are not established."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-838ba0e5846be107",
+      "resource_id": "paper-838ba0e5846be107",
+      "name": "AutoCV-Bench: Can Frontier Models Autonomously Solve Computer Vision Problems?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.29408"
+    },
+    {
+      "feedback": "scientific-simulator",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Abstract instructions omit task details, requiring visual exploration and inference of scene-specific rules and prerequisites.",
+        "Agents choose action sequences and subgoals within fixed scenes, task predicates, action interfaces, and budgets.",
+        "Timed emergencies require detecting changes, responding, and resuming the main task.",
+        "A Native control interface is specified across five simulated robots; autonomous observation-only evaluation remains an open community track."
+      ],
+      "focus": "Interactive embodied task execution in MuJoCo simulation across 12 scenes and 48 task families, paired into 96 standard and abstract instruction variants. High-Level agents receive two rendered RGB views, HUD information, and action results. They can move, turn, adjust head pitch, switch cameras, wait, and invoke pose-conditioned interaction, submitting at most five actions per decision. Native control exposes timed base, joint, end-effector, and gripper commands with camera and proprioceptive queries (pages 5–7, 30).",
+      "limits": "Feedback comes from simulated physics, state machines, rendered observations, and fixed task predicates. No new physical measurements or real robot experiments are reported. Human trials are computer-based simulator gameplay. Native verification executes numerical commands in simulation using privileged planning and replay. High-Level evaluation uses one scored run per variant on seed 42 and compares complete harnesses with different inference budgets. Limits are 150 decisions, 1,800 seconds of game time, and 14,400 seconds of wall time. Native autonomous visual control is not evaluated; textile parameters lack physical calibration (pages 6–8, 18, 33–34).",
+      "training": {
+        "reward": "A policy-training reward and optimization protocol are not established. The primary evaluator uses deterministic task completion before termination, with final retained milestone progress, workflow coverage, and energy diagnostics. Energy starts at 100; travel costs 1 unit per meter, blocking 2 units per second, invalid interaction 5 units, and first-time milestones restore up to 3 units. These energy credits are episode mechanics; their use as a training reward is not established. Native completion additionally checks support, settling, and contact termination. Emergency recognition traces receive offline AI-assisted review, while event resolution is simulator-verified (pages 7, 12, 20, 33–35).",
+        "reset": "Independent trials start without prior episode knowledge. L2-to-L3 transfer resets the physical L3 scene and energy budget while preserving harness-specific notes, conversation, visual memory, or learned skills. Native reset invariance is audited before and after emergency onset. Evaluated VISTA instructions explicitly provide no reset or automatic replay of uncertain game actions; a general agent-accessible mid-episode reset is not established (pages 11, 25, 30–31).",
+        "branching": "Agent-accessible state snapshots, forks, and counterfactual rollout branching are not established. Evaluated interaction permits one action batch per response followed by new observations. Privileged Native planning uses retries and subsequent fresh-process replay, but this does not establish branching support for evaluated agents (pages 31, 33)."
+      },
+      "evaluation_family": "other",
+      "id": "paper-4ffe792e7bd732ba",
+      "resource_id": "paper-4ffe792e7bd732ba",
+      "name": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.28817"
     }
   ]
 }
