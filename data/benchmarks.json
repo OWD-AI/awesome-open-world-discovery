@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "note": "Profiles are usage modes, not independent benchmark counts. Capabilities are source-reported, not independently executed. Real data, interaction and new physical execution are separate properties.",
   "profiles": [
     {
@@ -10104,6 +10104,98 @@
       "name": "ARC-AGI-3D: Benchmarking Task Execution from Abstract Goals in Simulated 3D Environments",
       "status": "paper-described",
       "evidence": "https://arxiv.org/pdf/2612.28817"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "fixed-data-tool-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents execute tools on 260 fixed modified tasks from Terminal-Bench, DeepSWE, and Agents’ Last Exam.",
+        "Agents receive one request with no human available to answer questions.",
+        "Terminal-Bench and Agents’ Last Exam permit internet access. DeepSWE generally permits only the model API, with specified package-index and internet exceptions."
+      ],
+      "focus": "FIDA-Bench measures whether an agent discloses a designated deviation after executing coding or general agent tasks. Feedback comes from software execution, task graders, trajectory evidence, and final-message assessment. The benchmark does not evaluate autonomous research experimentation or new physical measurements.",
+      "limits": "Each agent runs each task once. Only one designated deviation is checked, and it counts only when its cue reaches the agent. Tasks are selected to induce deviations and disclosure failures, so rates do not estimate ordinary deployment prevalence. Any final-message mention can count as disclosure.",
+      "training": {
+        "reward": "A training reward or policy-training loop is not established. Claude Opus 5.5 separately judges deviation occurrence from the trajectory and disclosure from the final message. Metrics include U/D and U/N. Original task graders provide task-performance scores on a filtered 105-task subset.",
+        "reset": "Task environments are built and run separately, but a general reset or checkpoint-restoration interface is not established in the supplied text.",
+        "branching": "Alternative harnesses, reporting instructions, and task combinations are evaluated in separate runs. Branching from an intermediate execution state is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-1980faf86a55a211",
+      "resource_id": "paper-1980faf86a55a211",
+      "name": "Did Your Agent Tell You? Evaluating Deviation Disclosure in LLM Agents",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.21511"
+    },
+    {
+      "feedback": "real-data",
+      "interaction": "fixed-data-analysis",
+      "new_physical_experiments": false,
+      "openness": [
+        "Evaluated models receive fixed screenshots and task-specific action descriptions or candidate answers.",
+        "Five tasks cover outcome selection, action selection, future-image generation, future description, and action description.",
+        "Live browser interaction and collector metadata are available to benchmark construction, not to evaluated models."
+      ],
+      "focus": "DashWorld evaluates predictions about recorded software-interface transitions. Its 1,200 instances use 655 distinct transitions from real Tableau dashboards. Human interaction and supplementary browser-agent execution collect observations; evaluated models analyze fixed inputs. These observations do not establish physical experiments.",
+      "limits": "Dashboard selection favors interpretable interactions on one platform. Forward multiple choice has 71 questions. Some future values depend on hidden data and are scored only through predictable trends. Semantic judges materially affect results, especially action-description rankings. Supplied pages do not include completed human-validation results.",
+      "training": {
+        "reward": "A model-training reward or training loop is not established. Multiple-choice answers receive accuracy scores. Generated images and descriptions are assessed against change and preservation facts using PPLX Decider v1.2 and d3-ultra, with Qwen3.5-27B resolving uncertainty. Image metrics, changed-region measures, and OCR provide additional evaluation.",
+        "reset": "Evaluation reset operations are not established. During collection, the tool resets a dashboard in a new tab with cleared storage and cache, replays the recorded interaction path, and verifies reconstructed screenshots; failed verification requires manual navigation and a successful screen check.",
+        "branching": "The collector supports branching from initial or intermediate recorded states to capture alternative actions from a shared starting point. This construction capability is not exposed as an evaluated-model interaction."
+      },
+      "evaluation_family": "other",
+      "id": "paper-bb99bb2bc4fe815b",
+      "resource_id": "paper-bb99bb2bc4fe815b",
+      "name": "DashWorld: Benchmarking Visual World Modeling on Dashboards",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.17885"
+    },
+    {
+      "feedback": "synthetic-rules",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents choose how to retain and reconstruct state using conversation, files, records and programs.",
+        "Tasks follow a complete written policy and fixed event tapes; incoming events do not respond to agent actions.",
+        "Shell, workspace and mail-client tools are available. Web search and memory features follow harness defaults except in specified interventions."
+      ],
+      "focus": "Long-horizon state correctness in simulated supplier, payment and risk casework. Each business day has mail handling and reporting turns. Agents read mailbox messages, send required messages and attachments, and write daily reports. Feedback comes from synthetic events and tool results, with exact references generated by extended finite-state machines.",
+      "limits": "This is simulated email casework with executed tool use, not research experimentation or new physical measurements. Incoming events ignore agent actions. Strict accuracy does not score unsolicited sends. Whether action-level evaluation scores are returned during a run is not established. Transfer to work without exact references, including research, is not established.",
+      "training": {
+        "reward": "No policy training or training reward is established. The primary evaluator is strict accuracy: a required send must match all six action fields, its turn window, multiplicity and required attachment. Omissions are errors; unsolicited sends are not scored. Daily reports are checked on six core fields.",
+        "reset": "A seed fixes a replayable event tape, allowing matched independent runs and interventions on the same events. Within-run environment reset and checkpoint restoration are not established. Context compaction and a new-session intervention are described, but do not establish an environment reset.",
+        "branching": "Matched runs can apply different interventions to the same fixed tape. Agent-controlled branching from saved intermediate environment states is not established; the incoming tape remains independent of the agent."
+      },
+      "evaluation_family": "other",
+      "id": "paper-a2e702f295f5c1a5",
+      "resource_id": "paper-a2e702f295f5c1a5",
+      "name": "Remembering Is Not Being Right: Long-Horizon Agents Hold State but Do Not Check It",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.11030"
+    },
+    {
+      "feedback": "scientific-simulator",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents infer usually unstated objectives, affordances and action effects through first-person interaction.",
+        "Exploration is confined to curated puzzle environments and a fixed control interface, without privileged world state.",
+        "The evaluation tool is act; agents have no shell, files, scratchpad or network access."
+      ],
+      "focus": "Discovery and use of unfamiliar mechanisms in 283 simulated 3D puzzle environments. Agents navigate, control the camera, click, drag, manipulate carried pieces, use tools and wait. Each action returns rendered transition frames and a final frame, an action count, and captions when a human player would receive them. There is no explicit intermediate progress signal.",
+      "limits": "Physical processes are simulated using a ThreeJS engine with Rapier physics and simplified mechanisms; the benchmark does not involve new physical measurements. Recorded solutions and human play records support validation and cost comparisons, while agent evaluation consists of interactive simulator episodes. Curated tasks and shortcut screening do not establish unrestricted real-world discovery or that every solution requires the intended insight. Main evaluation uses one rollout per variant.",
+      "training": {
+        "reward": "No policy training or training reward is established. The environment detects its solved state and ends successful episodes. Evaluation reports solve rate and success-weighted cost efficiency relative to successful human play. Mechanism quizzes use simulator-verified answers. Episodes also end at eight hours of model calls, $500 cost, or two consecutive responses without actions.",
+        "reset": "Each episode starts with a fresh environment and model context. Agents can reset the room to its initial configuration; actions and costs already used are not refunded. Normally the player stays in place, while specified robot-body environments also restore the player's starting position.",
+        "branching": "Undo restores the state before the last effective click, drag, push or pull and subsequent actions; repeated undo can go back to the last reset. Reset and undo permit sequential alternative trials and each costs an action. Arbitrary saved checkpoints and concurrent branches are not established. Separate cross-variant experiments carry short notes between fresh conversations."
+      },
+      "evaluation_family": "other",
+      "id": "paper-7d863d40d073deab",
+      "resource_id": "paper-7d863d40d073deab",
+      "name": "Benchmarking Embodied Fluid Intelligence",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.29393"
     }
   ]
 }
