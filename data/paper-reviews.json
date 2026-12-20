@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "scope": "Targeted review of downloaded full texts: author/affiliation front matter and specified body, results, discussion or technical sections. Page references identify consulted PDF pages, including selected passages; this is not a claim of exhaustive line-by-line reading or independent reproduction. Downloads alone never establish review completion.",
   "reviews": {
     "f04": {
@@ -66022,6 +66022,37 @@
           1,
           5,
           13
+        ]
+      }
+    },
+    "paper-101b702956cd1a4f": {
+      "institutions": [
+        "Independent Researcher"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        2,
+        8,
+        10
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "A 48.8M-parameter prior-data fitted network uses multi-view neighbor screening, sparse within-row attention, induced attention across context rows, and separate distributional and graph heads. Training combines synthetic structural causal models, real tables, and experimental templates. Counterfactual queries attend to their factual records through a twin-row mechanism.",
+      "evidence": "On 6,000 public CausalArena tables, split-macro AUROC was 0.827 and F1 at threshold 0.25 was 0.545. Synthetic adjacency AUROC reached approximately 0.969 with 1,024 context rows, but hidden-confounder detection remained weaker at 0.652. LaLonde fusion improved discrepancy at some trial sizes without monotonic improvement.",
+      "discovery_use": "Directly contributes a learned causal representation that discovers graph structure and answers intervention and counterfactual queries, providing concrete capabilities for discovering and reasoning about unknown causal relationships.",
+      "limits": "Intervals depend on training priors and do not establish causal identification. No warning detects inputs outside those priors. Published comparator results use different folds, graphs, or counterfactual inputs. Counterfactual evaluation includes unchanged treatments with observed outcomes available. Synthetic intervention scoring uses individual realized outcomes and potentially downstream factual covariates, complicating interpretation. Screening remains quadratic in variable count; scaling uses single timed passes and allocation snapshots. The full supplied ten-page text was reviewed; only two pages were visually inspected.",
+      "classification_review": {
+        "date": "2026-12-20",
+        "category": "causality",
+        "rationale": "Directly contributes a learned causal representation that discovers graph structure and answers intervention and counterfactual queries, providing concrete capabilities for discovering and reasoning about unknown causal relationships.",
+        "pdf_sha256": "56e64f6efb394ad7744509ab83aef4a3bf07cdf903270ca2fdceb3aa6059b2a6",
+        "evidence_pages": [
+          1,
+          2,
+          8,
+          10
         ]
       }
     }

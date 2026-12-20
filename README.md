@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
-  <a href="#contents"><img src="https://img.shields.io/badge/works-2045-2563eb?style=flat-square" alt="2045 curated works"></a>
+  <a href="#contents"><img src="https://img.shields.io/badge/works-2046-2563eb?style=flat-square" alt="2046 curated works"></a>
   <a href="docs/benchmarks.md"><img src="https://img.shields.io/badge/environment_profiles-449-0f766e?style=flat-square" alt="449 environment profiles"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/contributions-welcome-7c3aed?style=flat-square" alt="Contributions welcome"></a>
 </p>
@@ -20,7 +20,7 @@
   <a href="https://owd-ai.github.io/awesome-open-world-discovery/">Research observatory ↗</a> · <a href="#what-is-owd">What is OWD?</a> · <a href="#why-owd">Why this focus?</a> · <a href="#updates">Latest papers</a> · <a href="#contents">Browse the list</a> · <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
-<p align="center"><sub>Literature checked through 2026-12-19 · Papers, author blogs, code, and benchmarks</sub></p>
+<p align="center"><sub>Literature checked through 2026-12-20 · Papers, author blogs, code, and benchmarks</sub></p>
 
 <a id="what-is-owd"></a>
 
@@ -54,7 +54,7 @@ Discovery involves deciding what to investigate, gathering evidence, testing exp
 
 **[Explore the research observatory →](https://owd-ai.github.io/awesome-open-world-discovery/#updates)**
 
-The latest 10 source-checked papers from our daily monitor · Updated 2026-12-19.
+The latest 10 source-checked papers from our daily monitor · Updated 2026-12-20.
 
 Visit the website for summaries, figures, today's updates, and the full research library.
 
@@ -78,7 +78,7 @@ Visit the website for summaries, figures, today's updates, and the full research
 | Topic | Research question | Works |
 | --- | --- | ---: |
 | 📚 [Discovery Foundations](#foundations) | What constitutes a discovery? | 86 |
-| 🧩 [Discovery Representations](#causality) | What representations enable discovery? | 254 |
+| 🧩 [Discovery Representations](#causality) | What representations enable discovery? | 255 |
 | 🔬 [Discovery Reasoning](#sci_methods) | How should agents formulate and test hypotheses? | 149 |
 | 🧠 [Discovery Training](#learning) | How can we train agents to discover? | 371 |
 | 🔄 [Continual Discovery](#adaptation) | How can agents learn from ongoing investigations? | 232 |
@@ -718,6 +718,8 @@ stitute of Technology
   Jini Yang, Chenglin Cui, Seungryong Kim, Changjae Oh · KAIST AI; Queen Mary University of London
 - <a id="paper-6a68af507ae4fe73"></a>**Training Expressive Video Diffusion World Models from Scratch in Under 50 GPU Hours** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.06312)* · [Paper](https://arxiv.org/abs/2612.06312)<br>
   Jerry Xiong, Ying Shen, Ismini Lourentzou · University of Illinois Urbana-Champaign
+- <a id="paper-101b702956cd1a4f"></a>**ULoC: A Sparse Foundation Model for the Unified Ladder of Causation** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.27545)* · [Paper](https://arxiv.org/abs/2612.27545) · [HF Model](https://huggingface.co/liminalplanes/uloc)<br>
+  Max Pagels · Independent Researcher
 - <a id="paper-9d2f4f43a3663915"></a>**UnboundRun: Real-Time Endless Parkour Worlds with 3D Visibility-Guided Memory** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.02942)* · [Paper](https://arxiv.org/abs/2612.02942) · [Project](https://yeyinglab.github.io/UnboundRun/) · [Code](https://github.com/YeyingLab/UnboundRun) · [HF Model](https://huggingface.co/dxy214/UnboundRun) · [Dataset](https://huggingface.co/datasets/teawhite/GameCrafter-Parkour-v3)<br>
   Xiyao Deng, Zhiyang Deng, Xingyi Yang, Yeying Jin · Tencent; National University of Singapore; The Hong Kong Polytechnic University
 - <a id="paper-5a5b4412db66e640"></a>**Unified Law for Visual Tasks (The Four Laws of Computer Vision)** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2611.24917)* · [Paper](https://arxiv.org/abs/2611.24917) · [Project](https://world-snapshot.github.io/WSMs) · [Code](https://github.com/World-Snapshot/WSMs) · [Code](https://github.com/World-Snapshot/ControlWorld) · [Code](https://github.com/World-Snapshot/wsg)<br>
