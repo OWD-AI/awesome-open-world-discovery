@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "note": "Profiles are usage modes, not independent benchmark counts. Capabilities are source-reported, not independently executed. Real data, interaction and new physical execution are separate properties.",
   "profiles": [
     {
@@ -10196,6 +10196,163 @@
       "name": "Benchmarking Embodied Fluid Intelligence",
       "status": "paper-described",
       "evidence": "https://arxiv.org/pdf/2612.29393"
+    },
+    {
+      "feedback": "scientific-simulator",
+      "interaction": "fixed-data-tool-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents choose movable component positions, orientations, permitted mounting sides, routing, copper zones, and reference labels.",
+        "The task pool contains 50 fixed two-layer boards with prescribed circuits, interfaces, specifications, and acceptance rules.",
+        "Agents may write and execute local checking tools; reference solutions and final evaluation remain separate."
+      ],
+      "focus": "PCB placement and routing through shell commands, KiCad tools, pcbnew Python bindings, ngspice, FreeCAD, and numerical libraries. Trials execute in isolated Linux containers without web access. Feedback comes from executed design checks, circuit simulations, and geometric computations. Open-hardware source designs supply task inputs; evaluation does not use newly fabricated boards or new physical measurements.",
+      "limits": "This evaluates engineering artifact design and verification; an executed scientific research experiment workflow is not established. Simulator acceptance does not establish fabricated-board performance. Known feasible references do not establish acceptance of every valid alternative. Final acceptance uses an independent evaluator rather than the agent's own checks.",
+      "training": {
+        "reward": "Agent training and a training reward are not established. The evaluation score is binary: every applicable hard requirement must pass across design integrity, Builds, Works, Fits, and Craft. Missing accepted submissions score zero. Checks combine deterministic rules, layout-extracted SPICE simulations, and solid geometry.",
+        "reset": "Three independent trials per task and system run in isolated containers from supplied starting boards. A callable environment reset API is not established.",
+        "branching": "Saved design snapshots and transactional rollback are documented, and independent trials explore alternative layouts. A dedicated environment cloning or branching API is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-4bea4e80a0b34b82",
+      "resource_id": "paper-4bea4e80a0b34b82",
+      "name": "PrimePCB: Can Autonomous Agents Achieve Physical Design Closure for Circuit Boards?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.31262"
+    },
+    {
+      "feedback": "probabilistic-model",
+      "interaction": "offline-data",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 1 supplies release locations for CoTWatch, MonitorAO, trained transcript monitors and code.",
+        "Page 9 states that only item ids and labels are released for Jailbreak; harmful completions are not released."
+      ],
+      "focus": "Offline forecasting of seven model behaviors from fixed reasoning prefixes: Backtracking, Verification, Answer Change, Forced Answer, Jailbreak, Prompt Leakage and Tool Call. Labels derive from executed Qwen3-8B generations and behavior detectors. These are model-computation records, without physical measurements or a scientific simulator. Monitors receive prescribed text or activations and return scores; configurations and thresholds are frozen before test and OOD evaluation.",
+      "limits": "Pages 3–4 and 9 establish offline prediction evaluation, without evaluating whether interventions improve outcomes. Subjects are non-adversarial and centered on Qwen3-8B. Some labels measure prompt-level propensity; reasoning-process tasks have length shortcuts. Tool Call detects generated call blocks; actual tool execution is not established. The benchmark does not task agents with conducting research experiments.",
+      "training": {
+        "reward": "No reinforcement-learning reward is established. MonitorAO uses supervised monitoring questions with soft targets equal to resampled behavior rates, negated-question robustness data and classification replay (page 6). Transcript monitors use corresponding supervision (pages 7 and 14). Evaluation uses AUC, frozen-threshold g-mean², TPR/TNR and calibration; validation selects configurations, score direction and thresholds (page 4).",
+        "reset": "An interactive environment reset interface is not established. Label generation samples from fixed prompts or resumes fixed reasoning prefixes; evaluated monitors score fixed examples offline (pages 3, 9 and 14).",
+        "branching": "Offline label generation supports multiple sampled continuations: typically K = 20 from reasoning prefixes and K = 10 from prompts for Jailbreak, Prompt Leakage and Tool Call. Forced Answer uses one greedy forced answer (page 14). Evaluated monitors' ability to request new continuations, branch environments or intervene is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-57d92f89521a5016",
+      "resource_id": "paper-57d92f89521a5016",
+      "name": "CoTWatch: Activation Oracles as Chain-of-Thought Monitors",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.30946"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "fixed-data-tool-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents choose shell probes, tests, and file edits within fixed task contracts and inference budgets.",
+        "The paper reports an open release of tasks, container images, and evaluation adapters."
+      ],
+      "focus": "Reactive and proactive adaptation across 93 paired Linux tasks. Feedback comes from actual shell execution, system inspection, local service responses, and sample tests. Deterministic hidden grading follows agent termination; these are software sandboxes, not physical experiments or scientific simulations.",
+      "limits": "Pages 7–14 establish interactive execution with concealed but discoverable host constraints. Held-out tests and reference solutions remain outside the sandbox. Scope is compact Linux tasks with controlled individual shifts; a scientific research experiment workflow is not established.",
+      "training": {
+        "reward": "No benchmark-specific training run or implemented training reward is established. Evaluation uses a deterministic binary pass/fail verifier after termination; Target Pass@1 corresponds to Harbor mean reward. Negative rewards for unverified submissions are proposed as future training guidance on page 29.",
+        "reset": "Page 8 specifies three independent trials per task and environment cell in fresh containers. Resetting an ongoing agent session is not established.",
+        "branching": "Separate baseline and target executions share prompts, initial workspaces, and verifiers. Independent repeats are supported; branching or restoring an intermediate execution snapshot is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-6a3686956d8c91bb",
+      "resource_id": "paper-6a3686956d8c91bb",
+      "name": "TwinEnv-Bench: Beyond Greenhouse Sandboxes via Counterfactual Evaluation of Reactive and Proactive Environment Adaptation in Software Agents",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.28863"
+    },
+    {
+      "feedback": "real-data",
+      "interaction": "fixed-data-code-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Responses are generated for fixed mathematics and programming problems under specified decoding budgets.",
+        "Page 10 reports public training and evaluation scripts and released checkpoints."
+      ],
+      "focus": "Separating correctness gains from output-token savings using fixed benchmark problems, independent baseline grouping draws, and larger output budgets. Mathematical answers are checked computationally; programming transfer evaluation executes generated Python against tests. No physical measurements or interactive scientific environment are established.",
+      "limits": "Pages 2–10 describe fixed-question generation and automatic evaluation rather than agent-selected research experiments. One training run per recipe, development-panel overlap, noisy grouping labels, and runtime variation limit inference. Answer correctness does not verify every reasoning step.",
+      "training": {
+        "reward": "Page 4 assigns zero to incorrect responses, a fixed reward u to correct responses without thinking closure, and a clipped correctness reward adjusted by relative and absolute thinking-length penalties to closed correct responses. Group-relative policy updates use these rewards. Page 9 specifies Math-Verify answer checking; page 10 describes execution-based code evaluation.",
+        "reset": "Page 10 states that each training continuation resets the optimizer, reference policy, and prompt shuffle. Evaluation uses fresh generations; page 5 explicitly says larger-budget outputs are not continuations of saved prefixes. Interactive environment reset is not established.",
+        "branching": "Multiple independent responses per problem and matched generations at different token limits are supported. Restoring or branching an intermediate reasoning prefix or environment state is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-7efdde463a347849",
+      "resource_id": "paper-7efdde463a347849",
+      "name": "SelfLoop-RL: Separating Accuracy Gains from Token Savings in Looped Language Models",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.28220"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "budgeted-pool-jobs",
+      "new_physical_experiments": false,
+      "openness": [
+        "The editing agent selects hypotheses, practice subsets, activation queries, and direct weight edits within a 50-call budget.",
+        "Practice data, model families, graders, permitted operations, and held-out evaluation are fixed.",
+        "The paper reports release of code and prompts."
+      ],
+      "focus": "Executed machine-learning improvement experiments comparing agent-directed weight edits with GRPO. GPU forward jobs return generated answers, grades, parse status, truncation flags, activations, or next-token probabilities. These are computational experiments on fixed datasets, without physical execution.",
+      "limits": "Pages 4 and 13 restrict the editing agent to practice data and remote forward calls: gradients, parameter fitting, local network execution, automated edit searches, and held-out access are forbidden. Results cover five small models, four automatically graded tasks, one editing agent, and one GRPO recipe per benchmark.",
+      "training": {
+        "reward": "GRPO receives 2 for a strictly correct final answer and 0 otherwise, with no separate format reward; capped answers receive 0 and are masked from the loss. Dr. GRPO updates rank-16 LoRA adapters. WSP uses returned practice grades and its decision rule rather than gradient training. Held-out evaluation reports strict accuracy, lenient accuracy, and parse rate.",
+        "reset": "Each session starts from released base weights; independent sessions cannot inspect one another. Edits are reproducible from the base weights, and individual calls can evaluate the base or a selected edit. A general session-state reset interface is not established.",
+        "branching": "Alternative edits and component variants can be evaluated from the same base weights, including separate independent sessions. Snapshot branching or rollback of an intermediate agent trajectory is not established."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-7038f4803fc17332",
+      "resource_id": "paper-7038f4803fc17332",
+      "name": "Can Weight-Space Programming Replace GRPO for LLM Post-Training?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.25872"
+    },
+    {
+      "feedback": "synthetic-rules",
+      "interaction": "task-demonstrations",
+      "new_physical_experiments": false,
+      "openness": [
+        "Procedural generators provide diverse instances and rule combinations within specified task families.",
+        "Models generate a complete video from an initial image and prompt; interactive action selection and verifier-driven revision during generation are not established."
+      ],
+      "focus": "Rule-based visual reasoning evaluated through generated solution videos. Deterministic verifiers inspect decoded intermediate frames and final states. Training uses synthetic reference videos; depicted physics and dynamics do not establish physical measurements or executed research experiments.",
+      "limits": "Pages 3–5 establish demonstration-based SFT and complete-video generation with preset frame counts. Reference duration reveals solution-length information. Main evaluation uses five questions per task, supplemented by selected expanded audits. Faithful-verifier online RLVR is not tested.",
+      "training": {
+        "reward": "VideoGym-LTX-2.3 uses supervised full-DiT training on reference videos, including a continual composition experiment. Evaluation applies binary full-video verifiers for format, valid intermediate transitions, and final-goal correctness. The external 5B RLVR checkpoint was optimized using VBVR-Pro's loose continuous scorer; online RLVR using the paper's faithful verifiers is not established.",
+        "reset": "Procedural generation uses training-disjoint test seeds, and evaluation includes independent video-generation seeds. A mutable interactive environment reset interface is not established.",
+        "branching": "Independent complete-video samples support pass@5 audits. Intermediate-state restoration, branching from generated frames, and continuation of a saved execution prefix are not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-e476a6998e9e29b1",
+      "resource_id": "paper-e476a6998e9e29b1",
+      "name": "Can Video Generation Models Really Learn to Reason?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.19990"
+    },
+    {
+      "feedback": "scientific-simulator",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents choose modeling code, local tests, controls, and permitted diagnostic experiments within one hour.",
+        "Each task fixes supplied evidence, interfaces, submission requirements, and evaluation metrics.",
+        "The four capability categories are assessed independently."
+      ],
+      "focus": "Executed computational modeling and experimentation across reconstruction, simulation, control, and diagnosis. Feedback includes rendered previews, local numerical tests, simulator observations, and submission checks. Page 14 distinguishes five reconstruction tasks using existing real-world recordings from synthetic observations and simulated physical systems; page 16 states that all Simulation, Control, and Diagnosis tasks use simulated systems.",
+      "limits": "Existing real captures are recorded evidence, not newly performed physical experiments. Hidden numerical references and cases are withheld. Two trials per task limit small ranking claims; the independent categories do not establish an integrated reconstruction-to-control pipeline.",
+      "training": {
+        "reward": "No common agent-training reward or training procedure is established. Evaluation uses task-specific numerical scores: reconstruction fidelity; simulator-response agreement under new controls; control completion plus an efficiency bonus; diagnostic response agreement; and calibration accuracy weighted by experiment efficiency. Development submissions receive packaging and applicable syntax or interface feedback without hidden test disclosure.",
+        "reset": "Page 5 forbids reset or rewind for Online Control and the changed target in Active Diagnosis. Control Development uses a resettable simulator and independently replays the frozen sequence. Local Active Diagnosis hypothesis models may reset. Calibration's frozen estimator interacts with hidden targets without reset. Policy evaluation runs independently on three hidden cases.",
+        "branching": "Resettable local development supports testing alternative action sequences and hypothesis models. Online Control and Active Diagnosis targets cannot rewind. General snapshot branching is not established; policy and calibration evaluation use separate hidden instances."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-c9c417221300125c",
+      "resource_id": "paper-c9c417221300125c",
+      "name": "CAESR-Bench: Benchmarking Coding Agents for Executable Scene Replication",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.19738"
     }
   ]
 }
