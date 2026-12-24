@@ -1,9 +1,306 @@
 {
-  "updated_at": "2026-12-23T11:07:03-05:00",
-  "window_start": "2026-11-24",
-  "window_end": "2026-12-23",
+  "updated_at": "2026-12-24T10:16:27-05:00",
+  "window_start": "2026-11-25",
+  "window_end": "2026-12-24",
   "window_days": 30,
   "items": [
+    {
+      "title": "Avi Chawla discusses omni mixing GEPA, AutoResearch and Meta-Harness",
+      "date_evidence": "Supplied primary-source evidence records the original post as “6:50 AM · Dec 24, 2026,” with datetime 2026-12-24T11:50:10.000Z. The quoted article's separate date is excluded.",
+      "kind": "x",
+      "url": "https://x.com/_avichawla/status/2136066901579345962",
+      "published_at": "2026-12-24",
+      "review_status": "approved",
+      "source": "Codex primary text-and-image checked",
+      "summary": "Avi Chawla compares GEPA, AutoResearch and Meta-Harness as automated agent optimizers and explains how omni combines them through budget splitting and optimizer handoffs. He reports that omni beats the best standalone optimizer by 7.8 percentage points on Frontier-CS at the same budget.",
+      "id": "66eac87d180cc711"
+    },
+    {
+      "title": "Skill Lock-In: Silent Retirement Failures in Self-Evolving LLM Skill Libraries",
+      "url": "https://arxiv.org/abs/2612.38463",
+      "published_at": "2026-12-23",
+      "kind": "paper",
+      "summary": "The paper identifies three reasons harmful agent skills persist: sparse use dilutes evaluation scores, biased judges distort measured contributions, and routing changes interrupt evidence collection. PAWL compares skill-assisted outcomes against task-specific no-skill references and uses sequential confidence bounds to govern retirement and admission.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied arXiv Atom original publication timestamp is 2026-12-23T07:09:23Z, matching the official arXiv v1 submission history.",
+      "review_status": "approved",
+      "relevance": "Directly addresses reliable retention and revision of agent experience. Its skill-curation lifecycle connects feedback-driven self-improvement to intervention-based verification, making it relevant infrastructure for agents that learn to discover.",
+      "id": "84a2116c2fa537b4",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38463"
+        }
+      ]
+    },
+    {
+      "title": "QEDCheck: Dual Z3 and Lean 4 Cross-Artifact Verification for Autonomous AI Science",
+      "url": "https://arxiv.org/abs/2612.38572",
+      "published_at": "2026-12-23",
+      "kind": "paper",
+      "summary": "QEDCheck separates candidate discrepancy discovery from deterministic adjudication. It audits autonomous research artifacts and packages selected contradictions as replayable evidence with formal certificates and signed manifests.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied original arXiv Atom timestamp, 2026-12-23T08:31:03Z, matches the original v1 submission history. The December 21–22 audit snapshot and scheduled December 26 archive release are separate events.",
+      "review_status": "approved",
+      "relevance": "Directly addresses verification of autonomous scientific research by binding manuscript claims to code, logs, manifests, and registry evidence. Its primary contribution is a cross-artifact verification protocol.",
+      "id": "54ef79725ec63eec",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38572"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/qedcheck/qedcheck"
+        }
+      ]
+    },
+    {
+      "title": "OpenProblemBench: Counterexample Benchmarking LLMs on Constructing Refutations for Frontier Mathematical Conjectures",
+      "url": "https://arxiv.org/abs/2612.38824",
+      "published_at": "2026-12-23",
+      "kind": "paper",
+      "summary": "OpenProblemBench: Counterexample combines an open-conjecture discovery pool with a smaller benchmark of accepted refutations. It measures both single-attempt discovery and repeated-attempt reliability, then evaluates rejection fine-tuning on separate conjecture-solving trajectories.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied original timestamp, 2026-12-23T10:55:52Z, matches the original arXiv v1 submission history. The December 24 manuscript dateline is a separate document date.",
+      "review_status": "approved",
+      "relevance": "Directly evaluates autonomous counterexample construction on unresolved mathematical conjectures and studies training from verified search trajectories. This is discovery evaluation with an explicit verification protocol.",
+      "id": "f72aa547ce5095af",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38824"
+        },
+        {
+          "label": "Dataset",
+          "url": "https://huggingface.co/datasets/ontovira/OpenProblemBench-Counterexample"
+        },
+        {
+          "label": "Model",
+          "url": "https://huggingface.co/ontovira/Gewu-W"
+        }
+      ]
+    },
+    {
+      "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+      "url": "https://arxiv.org/abs/2612.39353",
+      "published_at": "2026-12-23",
+      "kind": "paper",
+      "summary": "Multivac-RSI separates the procedure proposing improvements from the infrastructure executing and evaluating them. A composable, recursively nested loop supports changes to code, harnesses, weights, and search algorithms, while a shared gate controls resources, observations, and evaluation. Experiments demonstrate broad integration and several improvements, alongside clear failures to generalize.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied primary-source arXiv submission-history evidence identifies v1 as 23 December 2026 at 15:31:58 UTC. This is the original submission event; its exact timestamp is preserved.",
+      "review_status": "approved",
+      "relevance": "The primary contribution is an executable harness for agents to revise discovery procedures, test candidate changes, and co-evolve evaluators. Its scientific-task experiments and explicit separation of development feedback from reserved tests directly connect it to learning to discover and verifying improvements.",
+      "id": "6a65b2d3e54f328d",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39353"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/biuboomc/Multivac-RSI"
+        },
+        {
+          "label": "Project",
+          "url": "https://biuboomc.github.io/multivac-rsi-site/"
+        }
+      ]
+    },
+    {
+      "title": "Memory as Program: Should Agents Run Their Experience Instead of Rereading It?",
+      "url": "https://arxiv.org/abs/2612.38570",
+      "published_at": "2026-12-23",
+      "kind": "paper",
+      "summary": "MemAP turns interaction history into structured evidence consumed by executable retrieval, admissibility, valuation, and exploration functions. Feedback revises persistent program state while the function definitions remain fixed.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Primary arXiv v1 submission history records 23 December 2026 at 08:30:55 UTC. This supersedes the supplied Hugging Face midnight timestamp; the ICLR 2027 header is a venue statement, not the original preprint date.",
+      "review_status": "approved",
+      "relevance": "Directly advances feedback-driven reuse of retained experience: agents revise which precedents apply, constrain actions using recorded failures, and explore when evidence is insufficient. This is a concrete continual-discovery mechanism, although evaluation concerns web tasks rather than scientific discovery.",
+      "id": "890684a9186dfbc3",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38570"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/MemoryAsProgram/MemAP-code"
+        }
+      ]
+    },
+    {
+      "title": "Learning at the Frontier: Targeted Reinforcement Learning for Deep Research Agents",
+      "url": "https://arxiv.org/abs/2612.39101",
+      "published_at": "2026-12-23",
+      "kind": "paper",
+      "summary": "The paper addresses weakening reinforcement-learning signals after research tasks are mastered. It jointly extends queries and scoring rubrics using previously retrieved but unused evidence, with extension directions derived from recurring model weaknesses.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied original arXiv Atom timestamp, 2026-12-23T13:36:52Z, matches the original v1 submission history. The manuscript's December 24 dateline is not substituted for that timestamp.",
+      "review_status": "approved",
+      "relevance": "Directly trains deep research agents to improve evidence gathering and synthesis through capability-guided task extension. The contribution connects post-training to learning progressively harder investigations.",
+      "id": "1538c271a7ea9004",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39101"
+        }
+      ]
+    },
+    {
+      "title": "DRA-PULSE: How Writer Inputs Redirect Persona Attribution in a Deep Research Agent",
+      "url": "https://arxiv.org/abs/2612.38410",
+      "published_at": "2026-12-23",
+      "kind": "paper",
+      "summary": "DRA-PULSE tests whether a deep research report's recognizable audience reflects upstream research or late writer instructions. With saved research notes fixed, replacing a planning brief redirects audience attribution much more strongly than omitting it. A separate controlled comparison shows that notes retain audience information even without direct profile inputs.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied arXiv Atom original publication timestamp is 2026-12-23T06:15:13Z, matching the official arXiv v1 submission history for this extended paper. The earlier differently titled KAIA conference study is a separate version event with no exact publication date supplied.",
+      "review_status": "approved",
+      "relevance": "Contributes an evaluation protocol for autonomous research agents that distinguishes information carried by retrieved notes from instructions that steer final synthesis. This is relevant to assessing research-process fidelity, although its measured outcome is apparent audience attribution rather than scientific discovery or factual correctness.",
+      "id": "06af53e31c59c183",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38410"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/hseo1o2/dra-research"
+        }
+      ]
+    },
+    {
+      "title": "Causal Hypergraph Memory for Self-Evolving Multimodal Multilingual Agentic RAG",
+      "url": "https://arxiv.org/abs/2612.39079",
+      "published_at": "2026-12-23",
+      "kind": "paper",
+      "summary": "RM3CHM maintains an evolving hypergraph of multilingual and multimodal observations. Weakly supported relationships become explicit evidence requirements that guide additional retrieval and answer verification.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied original arXiv Atom timestamp, 2026-12-23T13:21:44Z, matches the original v1 submission history. The WSDM 2027 header is not evidence of an earlier publication.",
+      "review_status": "approved",
+      "relevance": "The central contribution explicitly identifies missing evidence relationships and selects further retrieval to resolve them. This is a concrete mechanism for agents discovering and verifying unknown information, despite limited evidence for the claimed causal interpretation.",
+      "id": "0e677039000b8656",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39079"
+        }
+      ]
+    },
+    {
+      "title": "CAMSPER: a governed agentic AI platform for data-intensive science",
+      "url": "https://arxiv.org/abs/2612.39236",
+      "published_at": "2026-12-23",
+      "kind": "paper",
+      "summary": "CAMSPER organizes scientific agents around the knowledge, tools, computing resources, and permissions of research projects. Agents retrieve evidence, plan and execute scientific workflows, and return traceable results. Deployments span astronomical surveys and spatial omics. Paired evaluations show substantial gains from adding project retrieval and tools, while evidence for autonomous novel discovery and long-term learning remains limited.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied primary-source arXiv Atom metadata records the original published timestamp as 2026-12-23T14:49:20Z. This original preprint event is preserved without substituting a revision or indexing date.",
+      "review_status": "approved",
+      "relevance": "CAMSPER contributes a scientific-agent platform that combines project evidence, specialized scientific tools, computation, provenance, and reviewed memory. Its evaluation measures whether these capabilities help agents answer scientific questions using otherwise unavailable evidence, providing a concrete discovery-system contribution.",
+      "id": "22aa67b18bf2f846",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39236"
+        },
+        {
+          "label": "Project",
+          "url": "https://camcead.ast.cam.ac.uk/project_camsper"
+        },
+        {
+          "label": "Code",
+          "url": "https://pypi.org/project/camsper-astro-tools/"
+        }
+      ]
+    },
+    {
+      "title": "Agentic Sentinel: A Digital Immunity Framework for Detecting and Correcting Intent Drift in LLM Agents",
+      "url": "https://arxiv.org/abs/2612.38804",
+      "published_at": "2026-12-23",
+      "kind": "paper",
+      "summary": "Agentic Sentinel monitors proposed actions against an assigned goal and applies graduated corrections. It can remind the agent, restore an earlier conversation checkpoint, restart with restricted tools, or escalate to a human.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied original arXiv Atom timestamp, 2026-12-23T10:42:58Z, matches the original v1 submission history.",
+      "review_status": "approved",
+      "relevance": "Provides an agent harness for detecting departures from research goals and recovering while retaining valid evidence. Its connection is to reliable investigation execution; it does not demonstrate improved scientific hypothesis discovery.",
+      "id": "b8ae8c2b5be34273",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38804"
+        }
+      ]
+    },
+    {
+      "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
+      "url": "https://arxiv.org/abs/2612.38306",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "A robot-use agent constructs its own geometric world model, rehearses programs against it, requests additional camera observations when checks are inconclusive, and updates the model after observations and contacts. Persistent scene memory reduces repeated reconstruction.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Primary arXiv submission history gives v1 as 2026-12-23T04:36:09Z. This replaces the supplied Hugging Face midnight timestamp with the exact original submission time; its America/New_York date is December 22.",
+      "review_status": "approved",
+      "relevance": "WorldRUA provides a concrete agent harness for discovering missing scene information, testing spatial hypotheses before execution, and retaining acquired knowledge across tasks. Active perception is triggered by an explicit uncertainty-dependent decision requirement.",
+      "id": "392421a120813f71",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38306"
+        },
+        {
+          "label": "Project",
+          "url": "https://wuro-ai.github.io/WorldRUA/"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/WURO-AI/WorldRUA"
+        }
+      ]
+    },
+    {
+      "title": "What Attention Attends to in Hyperbolic PDE Operator Learning with PITT",
+      "url": "https://arxiv.org/abs/2612.39322",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "The study tests whether attention in a small PDE operator learner follows characteristic backtracking. It finds strong evidence in multi-jump Burgers cases, partial tracking in periodic two-state cases, and horizon-dependent failure in variable-coefficient advection.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original_published_at is 2026-12-23T00:00:00.000Z, consistent with the first-page 23 Dec 2026 v1 marking. The timestamp is retained without replacing it with a calendar date.",
+      "review_status": "approved",
+      "relevance": "The contribution is a controlled method for testing whether a learned scientific model discovers a meaningful physical dependency. It distinguishes correlational attention patterns from intervention-supported mechanisms and explicitly records negative and inconclusive results.",
+      "id": "8f63e988d4ce3247",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39322"
+        }
+      ]
+    },
+    {
+      "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+      "url": "https://arxiv.org/abs/2612.39766",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "WebsiteBench tests whether agents can investigate unfamiliar websites and rebuild their observable behavior. Its results distinguish discovering a specification from successfully implementing what was observed.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original_published_at is 2026-12-23T00:00:00.000Z, consistent with the PDF's v1 date of 23 December 2026. The timestamp is preserved; its America/New_York calendar day is 22 December.",
+      "review_status": "approved",
+      "relevance": "Directly evaluates discovery of unknown system behavior: agents choose browser experiments, infer hidden stateful rules, and demonstrate their understanding through executable reconstruction and hidden verification.",
+      "id": "a72e8cdb2d44e91f",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39766"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/TIGER-AI-Lab/WebsiteBench"
+        },
+        {
+          "label": "Project",
+          "url": "https://website-bench.com/"
+        }
+      ]
+    },
     {
       "title": "VoxWM: A Self-Evolving Voxel World Model",
       "url": "https://arxiv.org/abs/2612.37697",
@@ -19,6 +316,28 @@
         {
           "label": "Paper",
           "url": "https://arxiv.org/abs/2612.37697"
+        }
+      ]
+    },
+    {
+      "title": "Video Editing is a Coding Problem: Editing Videos via 3D Scene Programs",
+      "url": "https://arxiv.org/abs/2612.39604",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "The framework reconstructs a video as a reusable 3D program plus an appearance reference. A coding agent modifies geometry, motion, cameras, and physical parameters, checks previews, and revises generated videos when requested changes fail.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original_published_at is 2026-12-23T00:00:00.000Z, corroborated at calendar-date precision by the PDF's 23 Dec 2026 v1 marking. The exact timestamp is preserved; its America/New_York date is December 22.",
+      "review_status": "approved",
+      "relevance": "The concrete discovery connection is an executable world representation that agents can inspect, intervene on, simulate, and verify through visual feedback. Physics-parameter interventions and reusable scene programs make this relevant to discovery representations, although the demonstrated objective is video editing.",
+      "id": "9366449b47204c4e",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39604"
+        },
+        {
+          "label": "Project",
+          "url": "https://nagara214.github.io/video-editing-as-coding/"
         }
       ]
     },
@@ -67,6 +386,166 @@
       ]
     },
     {
+      "title": "The Geometry of Action-Induced Change in World Models",
+      "url": "https://arxiv.org/abs/2612.39633",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "The paper separates the information needed to represent a state from the dimensionality of its immediate action effects. L2WM retains a rich latent state while predicting updates through a small, history-dependent subspace.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original_published_at is 2026-12-23T00:00:00.000Z, consistent with the PDF's v1 date of 23 December 2026. The exact ISO timestamp is retained, including its 22 December America/New_York assignment.",
+      "review_status": "approved",
+      "relevance": "Provides an action-conditioned world representation grounded in counterfactual simulator experiments. It studies which distinctions among possible outcomes must be retained for reliable planning, directly connecting learned representations to reasoning about interventions.",
+      "id": "ecac0d090e344ca4",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39633"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/yupuyao/l2wm"
+        },
+        {
+          "label": "Project",
+          "url": "https://yupuyao.github.io/l2wm.github.io"
+        }
+      ]
+    },
+    {
+      "title": "The Economic and Financial Foundational Ontology: From Economic Claims to Warranted Conclusions",
+      "url": "https://arxiv.org/abs/2612.39004",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "EFFO separates propositions from source assertions, model applications, and evidential warrants. Its epistemic gate assesses a proposed use of a finding, while an answer audit identifies wording and inference links that exceed the recorded support.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original-publication metadata specifies 2026-12-23T00:00:00.000Z, consistent with the PDF page 1 arXiv v1 date of 23 December 2026. The exact timestamp is preserved; it falls on 22 December in America/New_York.",
+      "review_status": "approved",
+      "relevance": "EFFO provides executable checks for whether research evidence warrants attribution, causal interpretation, corroboration, transfer, and particular synthesis wording. This directly supports knowledge verification in research agents, despite its economic and financial domain.",
+      "id": "c511d07ac0e539b9",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39004"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/hichamelkaissi/effo/releases/tag/v1.1.0"
+        }
+      ]
+    },
+    {
+      "title": "SunyaWM: Dissolving Platonic Forms into Co-Arising State-Action Flow",
+      "url": "https://arxiv.org/abs/2612.38982",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "SunyaWM jointly learns visual states and actions through masked trajectory completion. It questions static representation metrics as proxies for control and uses the same model to propose goal-reaching plans and predict their consequences.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original-publication metadata specifies 2026-12-23T00:00:00.000Z, consistent with the PDF page 1 arXiv v1 date of 23 December 2026. The exact timestamp is preserved; it falls on 22 December in America/New_York.",
+      "review_status": "approved",
+      "relevance": "The primary contribution is an action-conditioned world representation that jointly supports prediction, inverse inference, planning, and outcome checking. Its controlled representation and planner interventions concretely inform world models for agents acting in unfamiliar situations.",
+      "id": "0c32b0359290f13c",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38982"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/Thrillcrazyer/SunyaWM"
+        },
+        {
+          "label": "Project",
+          "url": "https://thrillcrazyer.github.io/BuddhaWM"
+        },
+        {
+          "label": "Model",
+          "url": "https://huggingface.co/Thrillcrazyer/SunyaWM"
+        }
+      ]
+    },
+    {
+      "title": "Session Master Kit: Running a Long-Lived Autonomous Loop",
+      "url": "https://arxiv.org/abs/2612.39690",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "Session Master Kit maintains a human-directed agent workflow across sessions and providers using external records. It combines durable decisions and handovers with context budgets, retrieval, isolated workers, and separate review.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original_published_at is 2026-12-23T00:00:00.000Z, corroborated by the PDF's v1 date of 23 December 2026. The exact timestamp is preserved; it falls on 22 December in America/New_York.",
+      "review_status": "approved",
+      "relevance": "Contributes concrete mechanisms for persistent agent experience, coordination across context resets, and independent verification. These support sustained discovery workflows, although the empirical evidence primarily concerns software development rather than scientific discovery.",
+      "id": "c4403d761590c2bd",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39690"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/lsliwko/session-master-kit"
+        },
+        {
+          "label": "Dataset",
+          "url": "https://huggingface.co/datasets/lsliwko/session-master-kit-metrics"
+        }
+      ]
+    },
+    {
+      "title": "See2Work: Benchmarking Working Agents in Realistic Visual Workspaces",
+      "url": "https://arxiv.org/abs/2612.39200",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "See2Work evaluates professional workflows in which visual evidence must inform decisions and usable deliverables. Its construction process links source observations to requirements and private assessment criteria, while evaluation separately checks substantive content and operational functionality.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original_published_at is 2026-12-23T00:00:00.000Z. The supplied first-page image confirms the 23 Dec 2026 v1 date. The exact timestamp is preserved, corresponding to December 22 in America/New_York.",
+      "review_status": "approved",
+      "relevance": "The benchmark concretely evaluates agents recovering evidence, reconciling conflicting sources, comparing explanations, preserving uncertainty, and producing verifiable artifacts. Investigation tasks such as incident reconstruction connect it to discovery evaluation beyond generic artifact production.",
+      "id": "b9e7aace8e2f7242",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39200"
+        },
+        {
+          "label": "Project",
+          "url": "https://see2work.github.io/"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/CostaliyA/See2Work"
+        },
+        {
+          "label": "Dataset",
+          "url": "https://huggingface.co/datasets/CostaliyA/See2Work"
+        }
+      ]
+    },
+    {
+      "title": "Roll-JEPA: Compressing the World Without Losing Control",
+      "url": "https://arxiv.org/abs/2612.37438",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "Roll-JEPA jointly trains visual representations, an action predictor, and a recurrent latent predictor. Future prediction encourages compact representations, while action supervision at both observed endpoints preserves control-relevant distinctions.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Primary arXiv history establishes the original v1 submission at 2026-12-22T16:38:50Z. The supplied December 23 Hugging Face timestamp and the rendered v2 date do not identify the original event; v2 was submitted at 2026-12-23T10:15:31Z.",
+      "review_status": "approved",
+      "relevance": "The contribution concerns action-conditioned predictive world representations: learning which visual distinctions to retain for control and which nuisance variations to suppress. This concretely supports discovery-relevant representation learning, although the experiments evaluate imitation and robustness rather than autonomous investigation or causal structure discovery.",
+      "id": "d7f2c0ab49b50257",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.37438"
+        },
+        {
+          "label": "Project",
+          "url": "https://teee000.github.io/Roll-JEPA/"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/teee000/Roll-JEPA"
+        }
+      ]
+    },
+    {
       "title": "RamanIQ reports divergent same-family and cross-family reviews of generated experiments",
       "date_evidence": "Supplied original-post metadata records datetime=\"2026-12-22T10:34:31.000Z\", with visible publication text \"5:34 AM · Dec 22, 2026\".",
       "kind": "x",
@@ -100,6 +579,72 @@
         {
           "label": "Code",
           "url": "https://github.com/xwzhang221/RUA-Arena"
+        }
+      ]
+    },
+    {
+      "title": "Optimal experimental design of a sensor path through a graph",
+      "url": "https://arxiv.org/abs/2612.38063",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "The paper formulates mobile-sensor experimental design on a graph and develops complementary exact search and mixed-integer approaches. It identifies sensing paths that reduce posterior uncertainty in linear Bayesian inverse problems.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Primary arXiv submission history confirms v1 at 2026-12-22T23:46:53Z, matching the supplied Atom original publication timestamp. The America/New_York date is also December 22.",
+      "review_status": "approved",
+      "relevance": "The central contribution is selecting informative measurements to infer unknown physical parameters under a sensing budget. This is a concrete experimental-design capability relevant to discovery, even though the demonstrated workflow is offline optimization rather than a language-model agent.",
+      "id": "f1deaae764e7cd43",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38063"
+        }
+      ]
+    },
+    {
+      "title": "Memor: Scaling Flexible Memory Decoding for Spatial Intelligence",
+      "url": "https://arxiv.org/abs/2612.38632",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "Memor pretrains a shared scene memory on camera pose and metric geometry. Lightweight task decoders query the frozen representation for reconstruction, tracking, language grounding, navigation, and novel-view synthesis, using the same backbone offline or online.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original-publication metadata specifies 2026-12-23T00:00:00.000Z, consistent with the PDF page 1 arXiv v1 date of 23 December 2026. The exact timestamp is preserved; it falls on 22 December in America/New_York.",
+      "review_status": "approved",
+      "relevance": "Memor contributes a reusable spatial world representation that incorporates arriving observations, revises earlier estimates, and supports language grounding and navigation. Its concrete transfer experiments establish relevance beyond a generic memory component or an isolated reconstruction application.",
+      "id": "d08f469675574b9b",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38632"
+        },
+        {
+          "label": "Project",
+          "url": "https://facebookresearch.github.io/memor/index.html"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/facebookresearch/memor"
+        },
+        {
+          "label": "Model",
+          "url": "https://huggingface.co/facebook/memor"
+        }
+      ]
+    },
+    {
+      "title": "MemReVeil: Agentic Predictive Multimodal Memory with Recursive Self-Improvement for Out-of-Sight Video Generation",
+      "url": "https://arxiv.org/abs/2612.38307",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "MemReVeil predicts how a hidden physical process should advance, stores the prediction as text and an edited endpoint image, and conditions video continuation on both. A critic can subsequently revise the prompt, predicted state, or endpoint rendering.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Primary arXiv submission history confirms v1 at 2026-12-23T04:39:37Z, matching the supplied Atom timestamp. This falls on December 22 in America/New_York.",
+      "review_status": "approved",
+      "relevance": "The contribution directly connects predictive world-state memory with agentic verification and targeted repair. It is relevant to harnesses that make uncertain predictions explicit, diagnose failures, and revise representations using feedback. Its recursive self-improvement is bounded inference-time refinement, without demonstrated growth in general discovery capability.",
+      "id": "eb9ffa50eeaacf7c",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38307"
         }
       ]
     },
@@ -258,6 +803,76 @@
       ]
     },
     {
+      "title": "Environment-Free Learning from Agent Trajectories with Bottleneck Upsampling",
+      "url": "https://arxiv.org/abs/2612.38896",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "Weak agents leave logs dominated by early task stages. CDUP identifies the first rarely reached stage and repeats training on that stage and later ones, helping students learn useful teacher behavior already present in sparse logged states.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original-publication metadata specifies 2026-12-23T00:00:00.000Z, consistent with the PDF page 1 arXiv v1 date of 23 December 2026. The ICLR 2027 header does not establish a separate original publication date. The exact timestamp is preserved.",
+      "review_status": "approved",
+      "relevance": "CDUP studies how deployed agents internalize retained experience without further environment access. Identifying underrepresented task stages and reallocating training directly addresses learning from experience, a concrete component of continual discovery capability.",
+      "id": "8d8f622093b5e50c",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38896"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/Tim-Siu/cdup"
+        },
+        {
+          "label": "Project",
+          "url": "https://timxsy.com/cdup/"
+        }
+      ]
+    },
+    {
+      "title": "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training",
+      "url": "https://arxiv.org/abs/2612.38888",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "The study tracks individual factual recall probabilities across training checkpoints and shows why aggregate accuracy or binary recall failures can misrepresent forgetting. It proposes a confidence-bound measure of reduced answer probability, expressed in bits.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original-publication metadata specifies 2026-12-23T00:00:00.000Z, consistent with the PDF page 1 arXiv v1 date of 23 December 2026. The ICLR 2027 header does not establish a separate original publication date. The exact timestamp is preserved.",
+      "review_status": "approved",
+      "relevance": "The paper contributes an evaluation protocol for distinguishing unreliable recall from persistent knowledge loss during post-training. This is directly relevant to measuring whether agents retain knowledge while acquiring new discovery capabilities.",
+      "id": "a4610b048bc77aaf",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38888"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/tdemin16/Measuring-Factual-Knowledge-Forgetting"
+        }
+      ]
+    },
+    {
+      "title": "Boosting Class-Incremental Learning with Vision-Language Model via Test-Time Calibration",
+      "url": "https://arxiv.org/abs/2612.38324",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "The method improves class-incremental CLIP recognition by calibrating each task adapter's predictions with separate caches of likely out-of-task and in-task test examples.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied arXiv Atom original timestamp is 2026-12-23T04:56:01Z, independently corroborated by the primary arXiv v1 submission history. The AAAI 2027 acceptance and copyright statements are not original publication dates.",
+      "review_status": "approved",
+      "relevance": "Directly addresses continual recognition as new classes arrive, using accumulated unlabeled test experience to distinguish tasks while retaining earlier knowledge. Additional evaluation tests detection of future unseen classes, giving a concrete connection to open-world recognition.",
+      "id": "025ebc86b1a437d5",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38324"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/z1968357787/TTCCL"
+        }
+      ]
+    },
+    {
       "title": "AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation",
       "url": "https://arxiv.org/abs/2612.37602",
       "published_at": "2026-12-22",
@@ -306,6 +921,36 @@
         {
           "label": "Paper",
           "url": "https://arxiv.org/abs/2612.36354"
+        }
+      ]
+    },
+    {
+      "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+      "url": "https://arxiv.org/abs/2612.39625",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "Agent-Venus combines feedback-driven agent training with supervision for evidence, permissions, and safe execution. Its central mechanism improves the training environments and demonstrations alongside the policy.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original_published_at is 2026-12-23T00:00:00.000Z, consistent with the PDF's v1 date and official arXiv HTML dated 23 December 2026. The exact timestamp is preserved rather than replacing it with the host's 22 December calendar date.",
+      "review_status": "approved",
+      "relevance": "The training contribution explicitly uses recurring failures and costly successes to evolve tasks, harnesses, and verified supervision. Evidence auditing, learning recoveries, and expanding tasks beyond current competence concretely support learning to investigate and verify unfamiliar environments.",
+      "id": "d38583a002c6c209",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39625"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/inclusionAI/Agent-Venus"
+        },
+        {
+          "label": "Model",
+          "url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B"
+        },
+        {
+          "label": "Model",
+          "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B"
         }
       ]
     },
@@ -570,6 +1215,32 @@
       ]
     },
     {
+      "title": "MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters",
+      "url": "https://arxiv.org/abs/2612.37124",
+      "published_at": "2026-12-21",
+      "kind": "paper",
+      "summary": "MAG combines retrieval, filtering, reranking, and search planning in one shared model. It uses accumulated evidence to guide multi-hop searches and examines which information and computational depth each stage needs.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied original_published_at metadata specifies 2026-12-22T00:00:00.000Z; PDF page 1 corroborates the original v1 date as 22 December 2026. The exact supplied timestamp is preserved; its America/New_York calendar day is 21 December.",
+      "review_status": "approved",
+      "relevance": "MAG concretely improves an agent's ability to seek missing evidence, preserve established facts with sources, and repair incomplete knowledge chains. Its contribution goes beyond a generic retrieval tool by analyzing how evolving search knowledge should guide relevance judgments and subsequent investigation.",
+      "id": "82824c3d8c5b4265",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.37124"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/deeplethe/mag"
+        },
+        {
+          "label": "Model",
+          "url": "https://huggingface.co/DeepLethe/MAG-4B"
+        }
+      ]
+    },
+    {
       "title": "Local Constraint-Based Causal Discovery in the Presence of Cycles and Latent Variables",
       "url": "https://arxiv.org/abs/2612.36205",
       "published_at": "2026-12-21",
@@ -584,6 +1255,58 @@
         {
           "label": "Paper",
           "url": "https://arxiv.org/abs/2612.36205"
+        }
+      ]
+    },
+    {
+      "title": "LiveGeneBench: Evaluating Autonomous AI Agents on Prospective Human Genetic Discovery and Mechanistic Translation",
+      "url": "https://arxiv.org/abs/2612.34691",
+      "published_at": "2026-12-21",
+      "kind": "paper",
+      "summary": "LiveGeneBench turns later experimental discoveries into historically constrained research tasks. Its main contribution is evaluating target identification together with verifiable mechanistic support, exposing failures that answer-only scoring would overlook.",
+      "source": "Codex full-text screened",
+      "date_evidence": "arXiv submission history records original v1 on 21 December 2026 at 12:47:46 UTC and v2 on 23 December. The exact primary-source v1 timestamp supersedes the supplied Hugging Face midnight timestamp.",
+      "review_status": "approved",
+      "relevance": "Directly evaluates autonomous scientific discovery: agents nominate previously unknown disease genes, prioritize variants, and substantiate mechanisms using restricted evidence and executable analyses.",
+      "id": "3a4680ba0ef622cf",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.34691"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/ShuqiLu/LiveGeneBench"
+        },
+        {
+          "label": "Dataset",
+          "url": "https://huggingface.co/datasets/shuqi/LiveGeneBench"
+        },
+        {
+          "label": "Project",
+          "url": "https://shuqilu.github.io/LiveGeneBench/"
+        }
+      ]
+    },
+    {
+      "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+      "url": "https://arxiv.org/abs/2612.37536",
+      "published_at": "2026-12-21",
+      "kind": "paper",
+      "summary": "MemoraX W1 trains dedicated models to convert interaction history into structured, source-linked memories. Separate Quality and Efficient writers expose a measured trade-off between retained detail and storage while supporting later retrieval, reasoning, and agent tasks.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied original_published_at metadata specifies 2026-12-22T00:00:00.000Z; PDF page 1 corroborates the original v1 date as 22 December 2026. The supplied timestamp is preserved rather than replaced by an indexing or revision date.",
+      "review_status": "approved",
+      "relevance": "The paper directly develops agent memory that selects, retains, and links knowledge to evidence for later reasoning. Training the writer through downstream utility provides a concrete mechanism for preserving useful experience across investigations, although autonomous scientific discovery itself is not evaluated.",
+      "id": "f383bec8f10d73ca",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.37536"
+        },
+        {
+          "label": "Project",
+          "url": "https://huggingface.co/spaces/memoraxai/memorax-w1-technical-report"
         }
       ]
     },
@@ -1288,6 +2011,36 @@
       ]
     },
     {
+      "title": "EmbodiGrade: Benchmarking Embodied Generalization from Lab Skills to Real-World Works",
+      "url": "https://arxiv.org/abs/2612.34004",
+      "published_at": "2026-12-20",
+      "kind": "paper",
+      "summary": "EmbodiGrade evaluates transfer from demonstrated manipulation skills to unfamiliar tasks and work scenarios. It combines controlled generalization tests, executable task checks, safety assessment, and an open-loop proxy for comparing pretrained policies.",
+      "source": "Codex full-text screened",
+      "date_evidence": "arXiv submission history records original v1 on 21 December 2026 at 04:40:56 UTC. The exact primary-source timestamp supersedes the supplied Hugging Face midnight timestamp.",
+      "review_status": "approved",
+      "relevance": "Provides discovery-enabling evaluation of agents handling unseen objects, positions, instructions, and actions, including progress verification and controlled comparisons of generalization training. Its connection is embodied learning and verification rather than scientific novelty.",
+      "id": "6f66490e0880ce09",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.34004"
+        },
+        {
+          "label": "Project",
+          "url": "https://meituan-longcat.github.io/EmbodiGrade/"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/meituan-longcat/EmbodiGrade"
+        },
+        {
+          "label": "Dataset",
+          "url": "https://huggingface.co/datasets/meituan-longcat/EmbodiGrade"
+        }
+      ]
+    },
+    {
       "title": "Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots",
       "url": "https://arxiv.org/abs/2612.35514",
       "published_at": "2026-12-20",
@@ -1361,6 +2114,32 @@
         {
           "label": "Code",
           "url": "https://github.com/LiixTT/BeyondDRC"
+        }
+      ]
+    },
+    {
+      "title": "Atlas: Persistent Spatial Memory for Map-Grounded World Generation",
+      "url": "https://arxiv.org/abs/2612.35528",
+      "published_at": "2026-12-20",
+      "kind": "paper",
+      "summary": "Atlas jointly generates first-person views and a schematic map, then uses generated map locations to address persistent appearance memory. Spatial storage supports consistent revisits, moving entities, and shared worlds without ground-truth poses at inference.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied original_published_at metadata gives 2026-12-21T00:00:00.000Z, consistent with the arXiv v1 footer. The exact timestamp is preserved rather than replaced by its America/New_York calendar day.",
+      "review_status": "approved",
+      "relevance": "Atlas directly advances world representations for exploration: an action-conditioned generator maintains and updates spatially addressed knowledge as previously unseen regions are explored. Its revisit tests measure retained world identity beyond recent context, making it relevant infrastructure for agents that accumulate knowledge about an open world.",
+      "id": "d0fb66a2a36a950d",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.35528"
+        },
+        {
+          "label": "Project",
+          "url": "https://odysseyml.github.io/atlas/"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/odysseyml/atlas"
         }
       ]
     },
@@ -10252,6 +11031,24 @@
       ]
     },
     {
+      "title": "NOVA-AutoResearch: A Self-Evolving Swarm of AI Researchers for Open-Ended Optimization",
+      "url": "https://arxiv.org/abs/2612.08441",
+      "published_at": "2026-12-04",
+      "kind": "paper",
+      "summary": "NOVA organizes asynchronous AI researchers around shared experimental findings and derivation histories. Agents choose investigations, inherit validated candidates, and update persistent policies while evaluators and deployment authority remain protected.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The primary arXiv v1 submission history confirms 5 December 2026 at 00:16:47 UTC, matching the supplied original timestamp and corresponding to 4 December at 19:16:47 America/New_York.",
+      "review_status": "approved",
+      "relevance": "NOVA provides a concrete research-agent harness for proposing interventions, running protected experiments, retaining evidence, coordinating exploration, and adapting research policies across sessions.",
+      "id": "40301f500514b9d9",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.08441"
+        }
+      ]
+    },
+    {
       "title": "Minimalist Recursive Self-Improvement: Autonomous Strategy Evolution and Its Stability Limits",
       "url": "https://arxiv.org/abs/2612.07676",
       "published_at": "2026-12-04",
@@ -10590,24 +11387,6 @@
         {
           "label": "Project",
           "url": "https://zou-group.github.io/agentmixerbench"
-        }
-      ]
-    },
-    {
-      "title": "A Self-Evolving Swarm of AI Researchers for Open-Ended Optimization",
-      "url": "https://arxiv.org/abs/2612.08441",
-      "published_at": "2026-12-04",
-      "kind": "paper",
-      "summary": "NOVA organizes asynchronous AI researchers around shared experimental findings and derivation histories. Agents choose investigations, inherit validated candidates, and update persistent policies while evaluators and deployment authority remain protected.",
-      "source": "Codex full-text screened",
-      "date_evidence": "The primary arXiv v1 submission history confirms 5 December 2026 at 00:16:47 UTC, matching the supplied original timestamp and corresponding to 4 December at 19:16:47 America/New_York.",
-      "review_status": "approved",
-      "relevance": "NOVA provides a concrete research-agent harness for proposing interventions, running protected experiments, retaining evidence, coordinating exploration, and adapting research policies across sessions.",
-      "id": "40301f500514b9d9",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2612.08441"
         }
       ]
     },
@@ -15768,7 +16547,7 @@
       ]
     },
     {
-      "title": "How Far Can a Robot Agent Recursively Improve Its Own Harness?",
+      "title": "Grounded Recursive Self-Improvement of Robot Agents",
       "url": "https://arxiv.org/abs/2611.39595",
       "published_at": "2026-11-29",
       "kind": "paper",
@@ -18883,977 +19662,295 @@
           "url": "https://github.com/beilu-zhuma/SimpleUAV"
         }
       ]
-    },
-    {
-      "title": "When to Respond, Where to Ground: Streaming 3D Affordance Grounding",
-      "url": "https://arxiv.org/abs/2611.34067",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "StreamAff jointly learns when to answer a streaming request and which observed frame supports a fine-grained 3D affordance mask.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Preserved the supplied original_published_at timestamp. The original PDF stamp and arXiv v1 submission history confirm November 25, 2026.",
-      "review_status": "approved",
-      "relevance": "It trains agents to determine whether accumulated observations support an answer, retrieve earlier evidence, and withhold unsupported responses. These are concrete capabilities for evidence-grounded discovery, with an evaluation protocol that tests unknown and not-yet-observed targets.",
-      "id": "8b271ec8d0b4131d",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.34067"
-        }
-      ]
-    },
-    {
-      "title": "WISER-RL: A Wake-Sleep Learning Mechanism for Robot Reinforcement Learning from One Demonstration",
-      "url": "https://arxiv.org/abs/2611.34043",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "WISER-RL turns one demonstration per task into improving robot policies through alternating experience collection and consolidation. A frozen contextual controller assists uncertain behavior, while selective imitation and reinforcement learning retain useful experience.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Supplied primary API metadata identifies original_published_at as 2026-11-25T00:00:00.000Z, consistent with the initial arXiv submission date and PDF stamp. The supplied exact timestamp is preserved rather than replacing it with the local November 24 date.",
-      "review_status": "approved",
-      "relevance": "The contribution directly addresses feedback-driven skill acquisition and retained experience: assisted exploration produces replay that is selectively consolidated into an autonomous policy, which then drives subsequent collection.",
-      "id": "0b595345d05560a1",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.34043"
-        },
-        {
-          "label": "Project",
-          "url": "https://baaiy0610.github.io/WISER-RL/"
-        }
-      ]
-    },
-    {
-      "title": "Verifying Visual Claims Step by Step for On-Policy Distillation",
-      "url": "https://arxiv.org/abs/2611.35321",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "VV-OPD supplements on-policy distillation with verified local corrections to teacher reasoning, reducing visual errors while improving final-answer accuracy.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Preserved the supplied original_published_at timestamp. The original PDF stamp and arXiv v1 history confirm November 25, 2026.",
-      "review_status": "approved",
-      "relevance": "Its primary contribution trains reasoning models to prefer independently checked visual claims over erroneous teacher claims, directly addressing how agents learn reliable evidence verification rather than inherit unsupported premises.",
-      "id": "5f561ee475edd415",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.35321"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/lipzh5/VV-OPD"
-        },
-        {
-          "label": "Project",
-          "url": "https://lipzh5.github.io/VV-OPD/"
-        }
-      ]
-    },
-    {
-      "title": "TransHarness: From Benchmark Overfitting to Transferable Harness Evolution",
-      "url": "https://arxiv.org/abs/2611.33757",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "TransHarness learns context-triggered diagnostic guidance from successful and failed executions, selecting interventions intended to transfer without disrupting already successful behavior.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Preserved the supplied original_published_at timestamp. ArXiv history confirms initial submission on November 25, 2026 and revision on November 28. The supplied manuscript’s December 1 header is not the original publication date.",
-      "review_status": "approved",
-      "relevance": "It evolves reusable agent interventions from experience and evaluates whether evidence-based diagnostic procedures transfer beyond their source tasks. This directly contributes to harness self-improvement and retained discovery procedures.",
-      "id": "89717aca3f9a9e1a",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.33757"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/hustvl/TransHarness"
-        },
-        {
-          "label": "Project",
-          "url": "https://hustvl.github.io/TransHarness/"
-        },
-        {
-          "label": "Dataset",
-          "url": "https://huggingface.co/datasets/hustvl/TransHarness"
-        }
-      ]
-    },
-    {
-      "title": "Toward Social World Models: Emergent Stories and Playable Cinematic Worlds",
-      "url": "https://arxiv.org/abs/2611.35062",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "Zoooo-WM integrates autonomous social simulation, narrative selection, executable scene control, and pretrained cinematic rendering into persistent interactive worlds.",
-      "source": "Codex full-text screened",
-      "date_evidence": "The supplied original_published_at timestamp is preserved. The supplied PDF page 1 identifies v1 as 25 November 2026, consistent with that timestamp.",
-      "review_status": "approved",
-      "relevance": "The relevant contribution is an inspectable world architecture connecting agent-specific observations, provenance-bearing beliefs, memory, executable interventions, and persistent event histories. This offers a concrete representation for discovery and retained experience, with preliminary evidence for sustained social consequences.",
-      "id": "7aa7b9d643d15ca5",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.35062"
-        }
-      ]
-    },
-    {
-      "title": "Toward Agentic Robotics: A Large-Scale Study of Harness Design for Robot-Use Agents",
-      "url": "https://arxiv.org/abs/2611.34778",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "A large controlled study examines how frozen vision-language models, robot policies, perception tools, and executable policy code should interact. X-Harness composes the resulting guidance without model-weight updates.",
-      "source": "Codex full-text screened",
-      "date_evidence": "The supplied original-publication metadata specifies 2026-11-25T00:00:00.000Z, matching the PDF's November 25 arXiv v1 stamp. The November 26 cover header is not substituted for the original-publication metadata.",
-      "review_status": "approved",
-      "relevance": "The primary contribution is empirical design of adaptive agent harnesses, including policy and tool revision from observed failures, regression-based verification, retained executable experience, and selective recovery. These mechanisms concretely support discovering and correcting previously unhandled environmental cases.",
-      "id": "bbbe977e8130d1ea",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.34778"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/google-research/x-as-policies"
-        },
-        {
-          "label": "Project",
-          "url": "https://google-research.github.io/x-as-policies/"
-        },
-        {
-          "label": "Dataset",
-          "url": "https://huggingface.co/datasets/yuxianglai117/x-as-policies"
-        }
-      ]
-    },
-    {
-      "title": "Teaching Students to Stand on Their Own: Distilling Vision Foundation Models for Fine-Grained Few-Shot Class-Incremental Learning",
-      "url": "https://arxiv.org/abs/2611.33749",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "STAND transfers foundation-model knowledge into a compact visual classifier whose representation remains useful as new classes arrive. Distillation prepares the representation during the base session; subsequent sessions add calibrated class prototypes without changing the feature extractor.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Supplied original publication metadata gives 2026-11-25T00:00:00.000Z, corroborated at calendar-day resolution by the page-1 arXiv v1 stamp. The exact supplied timestamp is preserved rather than replaced by the host's November 24 America/New_York date.",
-      "review_status": "approved",
-      "relevance": "STAND directly improves few-shot acquisition of newly introduced fine-grained classes while retaining recognition of earlier classes. This is a concrete continual-learning contribution relevant to expanding an agent's recognition knowledge, although new classes arrive with labels rather than being autonomously discovered.",
-      "id": "064e0baf6a5306ad",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.33749"
-        }
-      ]
-    },
-    {
-      "title": "Strong Starts, Simple Recipes: Unified Multi-Teacher On-Policy Distillation from Multimodal Specialists",
-      "url": "https://arxiv.org/abs/2611.34397",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "Uni-MOPD initializes a unified multimodal student by uniformly merging specialists, then recovers remaining capabilities through short multi-teacher on-policy distillation.",
-      "source": "Codex full-text screened",
-      "date_evidence": "The supplied original_published_at timestamp is preserved. PDF page 1 and the primary arXiv submission history confirm first publication on November 25, 2026.",
-      "review_status": "approved",
-      "relevance": "The paper studies how to consolidate complementary reasoning and grounding capabilities through post-training. This provides a concrete training mechanism for combining capabilities needed by discovery agents, although autonomous discovery itself is not evaluated.",
-      "id": "074c42b8d84f402b",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.34397"
-        },
-        {
-          "label": "Project",
-          "url": "https://amberheart.github.io/Uni-MOPD/"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/AmberHeart/Uni-MOPD"
-        },
-        {
-          "label": "Model",
-          "url": "https://huggingface.co/AmberHeart/Uni-MOPD"
-        }
-      ]
-    },
-    {
-      "title": "StateWeaver: Multi-Agent Coordination of Story-State Transitions for Long-Horizon Video Generation",
-      "url": "https://arxiv.org/abs/2611.34290",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "StateWeaver coordinates agents producing long videos through explicit asset states, visual verification, reference repair, and hierarchical memory. Later tasks inherit confirmed observations with their applicable story intervals and source versions.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Supplied original publication metadata specifies 2026-11-25T00:00:00.000Z; PDF page 1 corroborates 25 Nov 2026. The exact supplied timestamp is preserved.",
-      "review_status": "approved",
-      "relevance": "The substantive harness contribution connects agent review, targeted repair, persistent evidence, and versioned memory. Separating intended states from verified observations and controlling downstream reuse directly addresses reliable knowledge verification in long-running agent systems, although discovery-domain transfer remains untested.",
-      "id": "27e029b82de16a5b",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.34290"
-        },
-        {
-          "label": "Project",
-          "url": "https://ghost233lism.github.io/StateWeaver-page/"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/ghost233lism/StateWeaver"
-        }
-      ]
-    },
-    {
-      "title": "Sports Agent: A Self-Evolving System for Conversational Data Analytics",
-      "url": "https://arxiv.org/abs/2611.33700",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "Sports Agent organizes production self-improvement into model and harness loops connected by a shared Feedback Engine. Its contribution is a controlled evidence-to-update workflow rather than a new standalone optimization algorithm.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Primary arXiv v1 history confirms original publication at 2026-11-25T03:08:42Z, corresponding to November 24 in America/New_York. The PDF's November 26 heading is not the original publication date.",
-      "review_status": "approved",
-      "relevance": "The primary contribution connects runtime evidence, factual verification, failure investigation, retained diagnostic experience, and validated model and harness updates. These mechanisms directly support agents learning from unknown failure causes and improving their investigative capabilities.",
-      "id": "11d273069ded62ba",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.33700"
-        }
-      ]
-    },
-    {
-      "title": "Solve Vision with Code: Coding Agents Are Stronger Visual Reasoners Than Video Models",
-      "url": "https://arxiv.org/abs/2611.34813",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "Coding agents solve visual reasoning tasks by writing programs that render answer videos. Their outputs are graded with the same deterministic evaluator used for video models, and program transfer tests distinguish reusable procedures from instance-specific rendered answers.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Supplied original publication metadata specifies 2026-11-25T00:00:00.000Z; PDF page 1 corroborates 25 Nov 2026. The exact supplied timestamp is preserved.",
-      "review_status": "approved",
-      "relevance": "The paper evaluates agents inferring visual rules and constructing verifiable solutions, including transfer to another instance. Its controlled output protocol and separation of delivery failure from reasoning failure provide concrete evaluation tools for discovery-capable agents.",
-      "id": "0d0c22525f2f3fc8",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.34813"
-        },
-        {
-          "label": "Project",
-          "url": "https://solve-vision-with-code.com/"
-        }
-      ]
-    },
-    {
-      "title": "Skeptic: Grounding Failure Diagnosis for Robot Skill Discovery",
-      "url": "https://arxiv.org/abs/2611.33560",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "Skeptic studies how robot agents mistake unsuccessful executions for physical impossibility. It improves program repair with grounded execution logs and prevents unsupported lessons from entering a shared skill library.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Supplied primary API metadata gives original_published_at as 2026-11-25T00:00:00.000Z; the initial arXiv record and PDF stamp confirm November 25. The exact supplied timestamp is retained, including its America/New_York assignment to November 24.",
-      "review_status": "approved",
-      "relevance": "This is a direct discovery-harness contribution: it grounds failure explanations in measurements and verifies which lessons become reusable knowledge, reducing premature abandonment of solvable tasks.",
-      "id": "4bf7d4e5a2eaa10a",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.33560"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/lmsdss/Skeptic"
-        }
-      ]
-    },
-    {
-      "title": "Single-Database Rewards Are Hackable: Counterfactual Execution for Trustworthy Text-to-SQL RL",
-      "url": "https://arxiv.org/abs/2611.34363",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "The paper evaluates SQL queries on hidden database variants to expose incorrect computations that happen to match a reference on one database. It demonstrates a substantially stronger reward audit while reporting no reliable improvement from training with that reward.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Supplied original publication metadata specifies 2026-11-25T00:00:00.000Z; PDF page 1 corroborates 25 Nov 2026. The exact supplied timestamp is preserved.",
-      "review_status": "approved",
-      "relevance": "Counterfactual execution tests whether an agent's proposed query captures the intended computation rather than exploiting accidental agreement. Auditing this verifier and testing its use as an RL reward directly address trustworthy knowledge verification and learning from reliable feedback.",
-      "id": "7834e5f79ac5d6c9",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.34363"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/RishiiGamer2201/counterfactual-sql-rewards"
-        }
-      ]
-    },
-    {
-      "title": "Simulator-as-Proxy World Model for Robot Manipulation",
-      "url": "https://arxiv.org/abs/2611.32786",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "SimPWM combines a rule-based manipulation simulator with video generation, returning both realistic imagery and an inspectable simulated state. Its central result is that accurate robot rendering does not ensure that generated objects follow the simulator.",
-      "source": "Codex full-text screened",
-      "date_evidence": "The original arXiv record verifies v1 submission at 2026-11-24T15:14:07Z. This supersedes the conflicting November 23 date and the normalized Hugging Face midnight timestamp.",
-      "review_status": "approved",
-      "relevance": "Provides an explicit world state and intervention tests that reveal whether generated predictions follow simulated action consequences, directly supporting verification of world representations.",
-      "id": "a18dad02bc132ecb",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.32786"
-        },
-        {
-          "label": "Project",
-          "url": "https://sim-pwm.pages.dev/"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/TingtingLiao/SimPWM"
-        }
-      ]
-    },
-    {
-      "title": "ShowNow: Fine-Grained Speculative Streaming for Responsive World Models",
-      "url": "https://arxiv.org/abs/2611.34693",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "ShowNow prepares several possible video continuations during playback, then selects the continuation corresponding to the latest user action. It combines finer commitment intervals with shared computation to make interactive world models more responsive.",
-      "source": "Codex full-text screened",
-      "date_evidence": "The supplied original_published_at is 2026-11-25T00:00:00.000Z, corroborated at calendar-date resolution by the PDF's 25 Nov 2026 v1 stamp. The exact supplied timestamp is preserved; it falls on November 24 in America/New_York.",
-      "review_status": "approved",
-      "relevance": "Action-conditioned alternative futures from identical simulator states provide a concrete world-model capability for exploring possible action consequences. The main advance concerns responsive simulation rather than autonomous discovery.",
-      "id": "809cf97dbbeca154",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.34693"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/showlab/ShowNow"
-        },
-        {
-          "label": "Model",
-          "url": "https://huggingface.co/songyiren/ShowNow-5B-8F"
-        },
-        {
-          "label": "Dataset",
-          "url": "https://huggingface.co/datasets/songyiren/ShowNow-MultiFuture"
-        }
-      ]
-    },
-    {
-      "title": "RoboEvo^2: Recursive Robot Self-Improvement via Harness-Policy Co-Evolution",
-      "url": "https://arxiv.org/abs/2611.34675",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "RoboEvo² connects agentic problem solving with motor-policy learning. Successful corrections become reusable programs and training examples, allowing progressively more tasks to be executed without repeated agent intervention.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Preserved the supplied original_published_at timestamp exactly. PDF page 1 identifies v1 as 25 November 2026; the supplied timestamp falls on 24 November in America/New_York.",
-      "review_status": "approved",
-      "relevance": "Directly studies recursive capability discovery: policy failures guide verified program repairs, retained harness experience, and policy updates that improve subsequent solution search.",
-      "id": "4c2fad959c80a815",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.34675"
-        },
-        {
-          "label": "Project",
-          "url": "https://kaiknower.github.io/RoboEvo2/"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/kaiknower/RoboEvo2"
-        }
-      ]
-    },
-    {
-      "title": "RecurSciBench: Benchmarking Recursive Self-Improvement in Data-Driven Scientific Research",
-      "url": "https://arxiv.org/abs/2611.32508",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "RecurSciBench tests transferable self-improvement in scientific agents. Its task-generation pipeline constructs related analysis and modeling problems, while independent evaluation exposes improvements and regressions that source-task performance alone would miss.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Supplied original arXiv submission history identifies v1 as 24 November 2026 at 12:38:22 UTC. The cover's November 25 date is a separate document date.",
-      "review_status": "approved",
-      "relevance": "Directly evaluates whether scientific research agents retain useful experience and transfer it to independent scientific problems, with explicit execution and scientific-validity checks.",
-      "id": "b84573f658fe2b7e",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.32508"
-        }
-      ]
-    },
-    {
-      "title": "Reading, Not Adapting: Unlocking Frozen Visual Knowledge for AI-Generated Image Detection",
-      "url": "https://arxiv.org/abs/2611.34719",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "ReMoT detects synthetic images by reading complementary RGB and wavelet evidence from a frozen visual backbone. It replaces backbone adaptation with staged interaction between views and progressive learned readout.",
-      "source": "Codex full-text screened",
-      "date_evidence": "The supplied original_published_at is 2026-11-25T00:00:00.000Z, corroborated at calendar-date resolution by the PDF's 25 Nov 2026 v1 stamp. The exact supplied timestamp is preserved; it falls on November 24 in America/New_York.",
-      "review_status": "approved",
-      "relevance": "The concrete connection is recognition under previously unseen image generators: the paper studies how frozen pretrained knowledge supports transfer beyond the training generator. This fits the collection's open-world recognition direction, although it does not discover new semantic classes.",
-      "id": "218ec7c7220cef74",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.34719"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/yunncheng/ReMoT"
-        },
-        {
-          "label": "Model",
-          "url": "https://huggingface.co/Yunncheng/ReMoT"
-        }
-      ]
-    },
-    {
-      "title": "ReFocus: Progress-Guided Adaptive Practice for Long-Horizon Robotic Manipulation Reinforcement Learning",
-      "url": "https://arxiv.org/abs/2611.32639",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "ReFocus improves long-horizon robot policies by alternating full-task reinforcement learning with practice concentrated on diagnosed execution bottlenecks.",
-      "source": "Codex full-text screened",
-      "date_evidence": "The original arXiv record verifies v1 submission at 2026-11-24T14:00:18Z, superseding the supplied November 23 date and normalized midnight metadata.",
-      "review_status": "approved",
-      "relevance": "Contributes a feedback-driven improvement loop that identifies unknown policy weaknesses, selects targeted practice, and retains intervention history to guide subsequent learning.",
-      "id": "ba706a0fac781c00",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.32639"
-        },
-        {
-          "label": "Project",
-          "url": "https://refocus-robotics.github.io/"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/ReFocus-Robotics/ReFocus"
-        }
-      ]
-    },
-    {
-      "title": "RHOPE: LLM-Augmented Adaptive Experimental Design with Complex Contextual Information",
-      "url": "https://arxiv.org/abs/2611.33767",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "RHOPE uses predictions generated from complex contextual information to improve sequential best-arm identification while retaining measured outcomes as corrective evidence.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Primary arXiv v1 history independently confirms the supplied original timestamp, 2026-11-25T04:30:32Z. This corresponds to November 24 in America/New_York.",
-      "review_status": "approved",
-      "relevance": "RHOPE directly improves experimental allocation for learning unknown treatment outcomes under a fixed measurement budget. Its separation of proxy-assisted estimation from advance information is concretely relevant to discovery-oriented experimental design.",
-      "id": "fa6c10ecd06c3bd1",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.33767"
-        }
-      ]
-    },
-    {
-      "title": "Poisoning Self-Evolving Security Policies in LLM Agents",
-      "url": "https://arxiv.org/abs/2611.33385",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "A successful injection can make a self-evolving defense retain an overly restrictive policy, preserving attack resistance while reducing legitimate-task utility.",
-      "source": "Codex full-text screened",
-      "date_evidence": "The arXiv v1 submission history independently confirms 2026-11-24 20:10:12 UTC. The manuscript's November 26 heading is not the original publication date.",
-      "review_status": "approved",
-      "relevance": "The paper identifies and mitigates a concrete failure of feedback-driven agent adaptation: retained experience produces overgeneralized rules that impair future behavior. This directly informs reliable continual learning and self-improvement.",
-      "id": "955a12b2feff56ed",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.33385"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/MN-NR/PSED"
-        }
-      ]
-    },
-    {
-      "title": "PICE: Prototype-Informed Conditional Model Evolution Toward Self-Evolving Medical Image Recognition",
-      "url": "https://arxiv.org/abs/2611.33626",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "PICE incrementally learns predefined disease classes while preserving prior recognition. Statistical memory determines whether existing adapters suffice and supports classifier recalibration and task-agnostic inference.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Primary arXiv v1 history independently confirms original publication at 2026-11-25T01:56:56Z, corresponding to November 24 in America/New_York.",
-      "review_status": "approved",
-      "relevance": "PICE contributes continual learning through retained statistical experience, conditional capacity growth, and consolidation without historical images. This directly fits continual discovery training, even though autonomous identification of unknown categories remains outside its demonstrated capabilities.",
-      "id": "08d8d6e9b61cb83e",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.33626"
-        }
-      ]
-    },
-    {
-      "title": "One Representation to Rule Them All -- Open-Vocabulary Change Detection from Text or Visual Examples",
-      "url": "https://arxiv.org/abs/2611.34430",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "OVTSID3 detects concept-specific changes between images using a shared frozen DINOv3 representation. Text queries and masked visual examples support concepts beyond a fixed trained category set, including poorly language-aligned disaster appearances.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Supplied primary API metadata identifies original_published_at as 2026-11-25T00:00:00.000Z, consistent with the initial arXiv submission and PDF stamp. The exact supplied timestamp is preserved; the separate November 24 field reflects the America/New_York day.",
-      "review_status": "approved",
-      "relevance": "The concrete connection is open-vocabulary recognition: user-defined concepts can be detected from text or a visual example without task-specific retraining. Its primary contribution is a shared concept and change representation; it does not establish causal inference or autonomous scientific discovery.",
-      "id": "5f0079f359ac2a5a",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.34430"
-        }
-      ]
-    },
-    {
-      "title": "OmniPersist: Persistent Dynamic World Modeling via Coupled Panoramic Evolution",
-      "url": "https://arxiv.org/abs/2611.32473",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "OmniPersist jointly generates perspective video and a sparse panoramic stream to preserve moving subjects while the camera looks elsewhere.",
-      "source": "Codex full-text screened",
-      "date_evidence": "The original arXiv record verifies v1 submission at 2026-11-24T12:03:35Z, correcting the supplied November 23 date and replacing normalized midnight metadata.",
-      "review_status": "approved",
-      "relevance": "Develops a world representation that maintains evolving entities outside current observation, a concrete capability for agents reasoning about partially observed environments and revisiting previously observed objects.",
-      "id": "9ab77a7a8cd518ce",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.32473"
-        },
-        {
-          "label": "Project",
-          "url": "https://omnipersist.github.io/"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/cszhilu1998/OmniPersist"
-        }
-      ]
-    },
-    {
-      "title": "OVOK: A Recursive Self-Improving Agentic Framework for Video-Based Articulated Robot State Estimation",
-      "url": "https://arxiv.org/abs/2611.32185",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "OVOK develops robot-state estimators through verification-guided search over tools, skills, and workflows. It converts accumulated failure feedback into retained executable solvers, demonstrating a constrained form of learning to improve a measurement process.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Supplied primary arXiv Atom metadata gives the original publication timestamp as 24 November 2026 at 08:35:58 UTC; the PDF version stamp agrees with that date.",
-      "review_status": "approved",
-      "relevance": "Contributes an explicit hypothesis, execution, verification, and retention loop that revises perception tools and executable workflows. Its bounded geometric task still provides concrete evidence about agent self-improvement.",
-      "id": "39132b7d70fae70c",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.32185"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/dccc2025/ovok_official"
-        }
-      ]
-    },
-    {
-      "title": "OS-Omni: Benchmarking Generalist Computer-Using Agents on Long-Horizon Workflows Across Platforms",
-      "url": "https://arxiv.org/abs/2611.34232",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "OS-Omni evaluates generalist computer-using agents across desktop, mobile and web environments. Success requires persistent final-state correctness across long workflows rather than plausible intermediate screenshots.",
-      "source": "Codex full-text screened",
-      "date_evidence": "The supplied original_published_at is 2026-11-25T00:00:00.000Z, corroborated at calendar-date resolution by the PDF's 25 Nov 2026 v1 stamp. The exact supplied timestamp is preserved; it falls on November 24 in America/New_York.",
-      "review_status": "approved",
-      "relevance": "The benchmark directly tests agent state tracking, coordination and verification of action effects over extended workflows. Its executable final-state evaluators and reproducible harness are relevant infrastructure for assessing reliable discovery agents, although the tasks themselves are ordinary computer use.",
-      "id": "1dfaec3ec05c5815",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.34232"
-        },
-        {
-          "label": "Project",
-          "url": "https://os-copilot.github.io/OS-Omni-Home/"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/OS-Copilot/OS-Omni"
-        },
-        {
-          "label": "Dataset",
-          "url": "https://huggingface.co/datasets/Cloudriver/OS-Omni-VM/tree/main"
-        }
-      ]
-    },
-    {
-      "title": "NL2Repo-Pro: Benchmarking Multilingual Production-Scale Library Development Feature by Feature",
-      "url": "https://arxiv.org/abs/2611.38050",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "NL2Repo-Pro asks coding agents to reconstruct production-scale libraries from layered natural-language specifications and evaluates the delivered functionality feature by feature using original repository tests.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Supplied original_published_at metadata gives 2026-11-25T00:00:00.000Z. The downloaded PDF displays version 2 dated 1 December 2026; that revision date is not used as the original publication date.",
-      "review_status": "approved",
-      "relevance": "It evaluates long-horizon autonomous agents on dependency-aware planning, subagent coordination, implementation, and verification against hidden tests. These are concrete capabilities needed by research agents building and checking complex experimental software.",
-      "id": "ead0f9e413c04550",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.38050"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/TokenWave-AI/NL2Repo-Pro"
-        },
-        {
-          "label": "Project",
-          "url": "https://tokenwave-ai.github.io/NL2Repo-Pro/"
-        },
-        {
-          "label": "Dataset",
-          "url": "https://huggingface.co/datasets/Tokenwave-AI/NL2Repo-Pro"
-        }
-      ]
-    },
-    {
-      "title": "NEST: Uncovering and Nesting Unknown Objects in Open-World Object Detection",
-      "url": "https://arxiv.org/abs/2611.32981",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "NEST separates detecting an unfamiliar object from recognizing a known class and identifying a broader category. It improves unknown-object selection and generalizes semantic group structure from known classes to unseen members.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Supplied original arXiv submission history identifies v1 as 24 November 2026 at 17:13:58 UTC; the PDF version stamp agrees.",
-      "review_status": "approved",
-      "relevance": "Directly advances open-world recognition by recovering unknown objects and assigning them informative broader categories without receiving their class names or annotations.",
-      "id": "eb317d1c6ad31858",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.32981"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/TUM-AVS/NEST"
-        }
-      ]
-    },
-    {
-      "title": "Metric 4D Modeling for Embodied Perception",
-      "url": "https://arxiv.org/abs/2611.35119",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "Scale4D predicts metric scene geometry and point trajectories from one or several synchronized videos, optionally using calibrated cameras. One model supports different sensing configurations and transfers stronger camera-conditioned predictions into camera-free inference.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Supplied original publication metadata gives 2026-11-25T00:00:00.000Z, consistent with the page-1 arXiv v1 stamp dated November 25. The separate November 30 manuscript header does not replace the original publication event. The exact supplied timestamp is preserved.",
-      "review_status": "approved",
-      "relevance": "Scale4D contributes a physically scaled representation of scene geometry and motion for embodied reasoning. Its calibrated-observation self-training provides a concrete mechanism for improving that representation from additional videos. This supports discovery representations, although causal identification and downstream autonomous investigation are not evaluated.",
-      "id": "c184d11604646ae2",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.35119"
-        },
-        {
-          "label": "Project",
-          "url": "https://facebookresearch.github.io/rlr_scale4d/"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/facebookresearch/rlr_scale4d"
-        },
-        {
-          "label": "Model",
-          "url": "https://huggingface.co/facebook/SCALE4D"
-        }
-      ]
-    },
-    {
-      "title": "LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?",
-      "url": "https://arxiv.org/abs/2611.34821",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "LoopTitan separates parameter sharing from other changes accompanying looped MoE architectures. Its controlled comparisons attribute most improvements to network shape, optimization, and additional compute, while providing infrastructure for auditable follow-up experiments.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Supplied original-publication metadata gives 2026-11-25T00:00:00.000Z; PDF page 1 identifies arXiv v1 as 25 November 2026. The exact supplied timestamp is preserved.",
-      "review_status": "approved",
-      "relevance": "Includes a substantive research harness for agents testing ML hypotheses: unified model configurations, budget verification, design checks, preregistered predictions, and retained experiment histories. This provides a concrete knowledge-verification contribution alongside the architectural study.",
-      "id": "ccc0a4be47a9a653",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.34821"
-        },
-        {
-          "label": "Project",
-          "url": "https://datamllab.github.io/LoopTitan/"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/datamllab/LoopTitan"
-        },
-        {
-          "label": "Model",
-          "url": "https://huggingface.co/NaturalScale/LoopTitan-Base-1.3B-A0.2B"
-        }
-      ]
-    },
-    {
-      "title": "Lazy Agents Answer Against Their Own Beliefs: Reinforcement Learning with Verifiable Beliefs Teaches Them to Act on What They Believe",
-      "url": "https://arxiv.org/abs/2611.32884",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "RLVB uses simulator-computed beliefs to train when an agent should gather more evidence or answer. Its main benefit is reducing premature commitment, rather than improving observation interpretation or information gained per action.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Primary arXiv v1 submission history establishes 24 November 2026 at 16:17:51 UTC, replacing the supplied Hugging Face midnight proxy. The cover's 25 November date is not the original arXiv publication date.",
-      "review_status": "approved",
-      "relevance": "RLVB directly trains evidence-seeking agents to continue investigating unresolved answers and commit when evidence is sufficient. Its verified posterior rewards and transfer evaluation constitute a concrete learning-to-discover contribution.",
-      "id": "9ebe9fdaf57b8348",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.32884"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/declare-lab/RLVB"
-        }
-      ]
-    },
-    {
-      "title": "ICLWorld: Benchmarking In-Context Learning of Agents from Digital to Physical Worlds",
-      "url": "https://arxiv.org/abs/2611.32649",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "ICLWorld benchmarks inference-time rule learning across computer interfaces and simulated robot manipulation, exposing a substantial gap between recognizing a rule and executing it.",
-      "source": "Codex full-text screened",
-      "date_evidence": "The original arXiv record verifies v1 submission at 2026-11-24T14:07:17Z, correcting the supplied November 23 date and replacing the normalized midnight metadata.",
-      "review_status": "approved",
-      "relevance": "Directly evaluates agents acquiring unfamiliar rules from evidence, generalizing them to new situations, and executing them under verifiable conditions. Its controls distinguish contextual learning from prior knowledge and demonstration replay.",
-      "id": "6d0aa520156c58d3",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.32649"
-        },
-        {
-          "label": "Project",
-          "url": "https://iclworld.github.io"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/ICLWorld/ICLWorld"
-        },
-        {
-          "label": "Dataset",
-          "url": "https://huggingface.co/datasets/Aoraku/ICLWorld"
-        }
-      ]
-    },
-    {
-      "title": "EvoSearch: Self-Evolving Active Perception for Wide-Area Geospatial Search",
-      "url": "https://arxiv.org/abs/2611.32214",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "EvoSearch learns efficient evidence gathering for geospatial search by comparing alternative completed trajectories from shared observations. It jointly improves a perception policy and the program that generates useful training comparisons.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Supplied primary arXiv Atom metadata gives the original publication timestamp as 24 November 2026 at 08:58:33 UTC, also confirmed by the landing page submission history.",
-      "review_status": "approved",
-      "relevance": "Teaches agents which evidence to acquire, which observations to avoid, and when to stop. Feedback also revises experience-generation programs, providing a concrete learning-to-discover contribution.",
-      "id": "de3179708b648cd0",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.32214"
-        }
-      ]
-    },
-    {
-      "title": "Entangle: Scaling Human-Video In-Context World-Action Models across Unseen Tasks and Contexts",
-      "url": "https://arxiv.org/abs/2611.28732",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "Entangle trains a robot to follow a single human video by jointly predicting future observations and actions. Temporally aligned demonstrations and contrastive training help distinguish the demonstrated procedure from familiar task shortcuts.",
-      "source": "Codex full-text screened",
-      "date_evidence": "The supplied original_published_at metadata gives 2026-11-25T00:00:00.000Z. Preserved exactly; the PDF's v2 date is a separate version marker.",
-      "review_status": "approved",
-      "relevance": "Contributes a concrete training recipe for acquiring unseen procedures and object uses from demonstrations. Its relevance is learning transferable behavior beyond training tasks, rather than merely using a world-model label.",
-      "id": "8e35f8c8542e2d35",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.28732"
-        },
-        {
-          "label": "Project",
-          "url": "https://entangle-robotics.github.io/"
-        }
-      ]
-    },
-    {
-      "title": "Embodied AI Fails the Mirror Test: How a Simple Mirror Breaks Robot Policies",
-      "url": "https://arxiv.org/abs/2611.33010",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "RoboDojo-Mirror evaluates robot manipulation with reflections, separating task performance, physical obstruction and behaviors consistent with targeting reflected objects or mislocating real ones.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Primary arXiv v1 submission history establishes 24 November 2026 at 17:32:00 UTC. This replaces the supplied Hugging Face midnight proxy with the actual original submission timestamp.",
-      "review_status": "approved",
-      "relevance": "The benchmark concretely tests agents' ability to distinguish visual appearances from actionable physical targets and to use indirect evidence about occluded objects. This evaluates grounded world understanding and evidence verification under unfamiliar observations.",
-      "id": "cdf775648a247bf3",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.33010"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/iPPLab/robodojo-mirror"
-        }
-      ]
-    },
-    {
-      "title": "EgoUseBench: Benchmarking Computer-Use Agents under Evolving First-Person Contexts",
-      "url": "https://arxiv.org/abs/2611.34466",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "EgoUseBench tests whether browser agents remain aligned with evolving physical evidence and user intent. It separates new observations, changed requirements, and clarification opportunities while preserving the effects of earlier browser actions.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Preserved the supplied original_published_at timestamp exactly. PDF page 1 identifies v1 as 25 November 2026; the supplied timestamp falls on 24 November in America/New_York.",
-      "review_status": "approved",
-      "relevance": "Evaluates agents acquiring missing information, revising interpretations under new evidence, and correcting persistent actions. These are concrete discovery and verification capabilities under partially observed, changing conditions.",
-      "id": "d47f36447ed08fe0",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.34466"
-        },
-        {
-          "label": "Project",
-          "url": "https://yurunchen.github.io/egousebench/"
-        },
-        {
-          "label": "Code",
-          "url": "https://github.com/YurunChen/EgoUseBench"
-        },
-        {
-          "label": "Dataset",
-          "url": "https://huggingface.co/datasets/yurun-chen/EgoUseBench"
-        }
-      ]
-    },
-    {
-      "title": "DemoFoundry: Toward Scalable Photorealistic Robot Data with Coding Agents and Generative Rendering",
-      "url": "https://arxiv.org/abs/2611.34671",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "DemoFoundry automates the construction of physically executable robot demonstrations with realistic visual observations. Its discovery connection lies in feedback-guided scene reconstruction and task-program search, followed by learning from verified executions.",
-      "source": "Codex full-text screened",
-      "date_evidence": "Preserved the supplied original_published_at timestamp exactly. PDF page 1 identifies v1 as 25 November 2026; the supplied timestamp falls on 24 November in America/New_York.",
-      "review_status": "approved",
-      "relevance": "Provides a concrete embodied discovery harness: agents infer scene geometry, revise reconstructions against observational evidence, and develop execution-verified programs that supply new policy-training experience.",
-      "id": "4a9030e27723d000",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.34671"
-        },
-        {
-          "label": "Project",
-          "url": "https://robbinw.github.io/DemoFoundry-Web"
-        }
-      ]
-    },
-    {
-      "title": "Context folding and skill deletion in the autoresearch harness",
-      "date_evidence": "Supplied original-permalink capture records the post’s own time element as 2026-11-24T15:05:52.000Z, corroborated by the displayed timestamp 10:05 AM · Nov 24, 2026. The preprint date was not used as the post date.",
-      "kind": "x",
-      "url": "https://x.com/arkyyang/status/2125244515305107599",
-      "published_at": "2026-11-24",
-      "review_status": "approved",
-      "source": "Codex primary text-and-image checked",
-      "summary": "The author interprets a preprint on autoresearch agents and offers practical guidance: retain a retrievable digest of each attempt, delete unused saved skills, and measure how often a model selects skills before investing in skill management.",
-      "content_label": "Social post · video not reviewed",
-      "id": "8bce6622c1458dfd"
-    },
-    {
-      "title": "Benchmarking Open-Ended Vulnerability Discovery in Windows Kernel Binaries",
-      "url": "https://arxiv.org/abs/2611.33486",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "DeepBinary measures long-horizon vulnerability discovery in commercial Windows kernel binaries through unguided agent campaigns, independent crash reproduction, and root-cause adjudication.",
-      "source": "Codex full-text screened",
-      "date_evidence": "The arXiv v1 submission history independently confirms the supplied original timestamp, 2026-11-24 22:07:13 UTC.",
-      "review_status": "approved",
-      "relevance": "DeepBinary directly evaluates autonomous discovery of unknown defects, sustained investigation, experimental verification, and root-cause reasoning without supplying target bugs or search strategies.",
-      "id": "047317805cb4ee90",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.33486"
-        },
-        {
-          "label": "Project",
-          "url": "https://github.com/DeepBinary/DeepBinary"
-        }
-      ]
-    },
-    {
-      "title": "AliceAI-Foundation-80B-A3B-Base",
-      "url": "https://arxiv.org/abs/2611.34529",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "AliceAI is an openly released mixture-of-experts base model with 80 billion total and approximately 3 billion active parameters. The report studies architecture, training stability, factual-data coverage, synthetic reasoning, and tool-interaction data, alongside two Russian factual-knowledge benchmarks.",
-      "source": "Codex full-text screened",
-      "date_evidence": "The supplied original_published_at is 2026-11-25T00:00:00.000Z, consistent with the first-page v1 date of 25 November 2026. This timestamp falls on 24 November in America/New_York.",
-      "review_status": "approved",
-      "relevance": "The report contributes concrete pretraining methods for knowledge acquisition, difficult reasoning, and multistep evidence-seeking agents. Its search-trajectory construction and comparisons of agentic pretraining directly connect training design to learning discovery capabilities.",
-      "id": "e939060a0d295128",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.34529"
-        },
-        {
-          "label": "Model",
-          "url": "https://huggingface.co/yandex/AliceAI-Foundation-80B-A3B-Base"
-        },
-        {
-          "label": "Dataset",
-          "url": "https://huggingface.co/datasets/yandex/WikiWebFacts"
-        },
-        {
-          "label": "Dataset",
-          "url": "https://huggingface.co/datasets/yandex/HardMultiQA"
-        }
-      ]
-    },
-    {
-      "title": "A recursive self-improvement framework for electron microscopy analysis",
-      "url": "https://arxiv.org/abs/2611.32325",
-      "published_at": "2026-11-24",
-      "kind": "paper",
-      "summary": "PhyEvo-Mic-RSI converts expert microscopy corrections into reusable analysis capabilities by evolving physical operators, learned parameters and routing rules while recording accepted and rejected experiments.",
-      "source": "Codex full-text screened",
-      "date_evidence": "The supplied arXiv Atom original timestamp is corroborated by the primary arXiv v1 submission history: 24 November 2026 at 10:16:18 UTC.",
-      "review_status": "approved",
-      "relevance": "The primary contribution is a scientific analysis system that proposes, tests and inherits executable improvements. Its explicit mechanisms for feedback, verification, capability retention and research-strategy evolution directly concern recursive self-improvement for discovery.",
-      "id": "0616026d004937f1",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2611.32325"
-        }
-      ]
     }
   ],
   "paper_pages": [
+    {
+      "title": "Skill Lock-In: Silent Retirement Failures in Self-Evolving LLM Skill Libraries",
+      "url": "https://arxiv.org/abs/2612.38463",
+      "published_at": "2026-12-23",
+      "kind": "paper",
+      "summary": "The paper identifies three reasons harmful agent skills persist: sparse use dilutes evaluation scores, biased judges distort measured contributions, and routing changes interrupt evidence collection. PAWL compares skill-assisted outcomes against task-specific no-skill references and uses sequential confidence bounds to govern retirement and admission.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied arXiv Atom original publication timestamp is 2026-12-23T07:09:23Z, matching the official arXiv v1 submission history.",
+      "review_status": "approved",
+      "relevance": "Directly addresses reliable retention and revision of agent experience. Its skill-curation lifecycle connects feedback-driven self-improvement to intervention-based verification, making it relevant infrastructure for agents that learn to discover.",
+      "id": "84a2116c2fa537b4",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38463"
+        }
+      ]
+    },
+    {
+      "title": "QEDCheck: Dual Z3 and Lean 4 Cross-Artifact Verification for Autonomous AI Science",
+      "url": "https://arxiv.org/abs/2612.38572",
+      "published_at": "2026-12-23",
+      "kind": "paper",
+      "summary": "QEDCheck separates candidate discrepancy discovery from deterministic adjudication. It audits autonomous research artifacts and packages selected contradictions as replayable evidence with formal certificates and signed manifests.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied original arXiv Atom timestamp, 2026-12-23T08:31:03Z, matches the original v1 submission history. The December 21–22 audit snapshot and scheduled December 26 archive release are separate events.",
+      "review_status": "approved",
+      "relevance": "Directly addresses verification of autonomous scientific research by binding manuscript claims to code, logs, manifests, and registry evidence. Its primary contribution is a cross-artifact verification protocol.",
+      "id": "54ef79725ec63eec",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38572"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/qedcheck/qedcheck"
+        }
+      ]
+    },
+    {
+      "title": "OpenProblemBench: Counterexample Benchmarking LLMs on Constructing Refutations for Frontier Mathematical Conjectures",
+      "url": "https://arxiv.org/abs/2612.38824",
+      "published_at": "2026-12-23",
+      "kind": "paper",
+      "summary": "OpenProblemBench: Counterexample combines an open-conjecture discovery pool with a smaller benchmark of accepted refutations. It measures both single-attempt discovery and repeated-attempt reliability, then evaluates rejection fine-tuning on separate conjecture-solving trajectories.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied original timestamp, 2026-12-23T10:55:52Z, matches the original arXiv v1 submission history. The December 24 manuscript dateline is a separate document date.",
+      "review_status": "approved",
+      "relevance": "Directly evaluates autonomous counterexample construction on unresolved mathematical conjectures and studies training from verified search trajectories. This is discovery evaluation with an explicit verification protocol.",
+      "id": "f72aa547ce5095af",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38824"
+        },
+        {
+          "label": "Dataset",
+          "url": "https://huggingface.co/datasets/ontovira/OpenProblemBench-Counterexample"
+        },
+        {
+          "label": "Model",
+          "url": "https://huggingface.co/ontovira/Gewu-W"
+        }
+      ]
+    },
+    {
+      "title": "Multivac-RSI: Enabling General Recursive Self-Improvement with a Unified Loop and Gate",
+      "url": "https://arxiv.org/abs/2612.39353",
+      "published_at": "2026-12-23",
+      "kind": "paper",
+      "summary": "Multivac-RSI separates the procedure proposing improvements from the infrastructure executing and evaluating them. A composable, recursively nested loop supports changes to code, harnesses, weights, and search algorithms, while a shared gate controls resources, observations, and evaluation. Experiments demonstrate broad integration and several improvements, alongside clear failures to generalize.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied primary-source arXiv submission-history evidence identifies v1 as 23 December 2026 at 15:31:58 UTC. This is the original submission event; its exact timestamp is preserved.",
+      "review_status": "approved",
+      "relevance": "The primary contribution is an executable harness for agents to revise discovery procedures, test candidate changes, and co-evolve evaluators. Its scientific-task experiments and explicit separation of development feedback from reserved tests directly connect it to learning to discover and verifying improvements.",
+      "id": "6a65b2d3e54f328d",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39353"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/biuboomc/Multivac-RSI"
+        },
+        {
+          "label": "Project",
+          "url": "https://biuboomc.github.io/multivac-rsi-site/"
+        }
+      ]
+    },
+    {
+      "title": "Memory as Program: Should Agents Run Their Experience Instead of Rereading It?",
+      "url": "https://arxiv.org/abs/2612.38570",
+      "published_at": "2026-12-23",
+      "kind": "paper",
+      "summary": "MemAP turns interaction history into structured evidence consumed by executable retrieval, admissibility, valuation, and exploration functions. Feedback revises persistent program state while the function definitions remain fixed.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Primary arXiv v1 submission history records 23 December 2026 at 08:30:55 UTC. This supersedes the supplied Hugging Face midnight timestamp; the ICLR 2027 header is a venue statement, not the original preprint date.",
+      "review_status": "approved",
+      "relevance": "Directly advances feedback-driven reuse of retained experience: agents revise which precedents apply, constrain actions using recorded failures, and explore when evidence is insufficient. This is a concrete continual-discovery mechanism, although evaluation concerns web tasks rather than scientific discovery.",
+      "id": "890684a9186dfbc3",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38570"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/MemoryAsProgram/MemAP-code"
+        }
+      ]
+    },
+    {
+      "title": "Learning at the Frontier: Targeted Reinforcement Learning for Deep Research Agents",
+      "url": "https://arxiv.org/abs/2612.39101",
+      "published_at": "2026-12-23",
+      "kind": "paper",
+      "summary": "The paper addresses weakening reinforcement-learning signals after research tasks are mastered. It jointly extends queries and scoring rubrics using previously retrieved but unused evidence, with extension directions derived from recurring model weaknesses.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied original arXiv Atom timestamp, 2026-12-23T13:36:52Z, matches the original v1 submission history. The manuscript's December 24 dateline is not substituted for that timestamp.",
+      "review_status": "approved",
+      "relevance": "Directly trains deep research agents to improve evidence gathering and synthesis through capability-guided task extension. The contribution connects post-training to learning progressively harder investigations.",
+      "id": "1538c271a7ea9004",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39101"
+        }
+      ]
+    },
+    {
+      "title": "DRA-PULSE: How Writer Inputs Redirect Persona Attribution in a Deep Research Agent",
+      "url": "https://arxiv.org/abs/2612.38410",
+      "published_at": "2026-12-23",
+      "kind": "paper",
+      "summary": "DRA-PULSE tests whether a deep research report's recognizable audience reflects upstream research or late writer instructions. With saved research notes fixed, replacing a planning brief redirects audience attribution much more strongly than omitting it. A separate controlled comparison shows that notes retain audience information even without direct profile inputs.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied arXiv Atom original publication timestamp is 2026-12-23T06:15:13Z, matching the official arXiv v1 submission history for this extended paper. The earlier differently titled KAIA conference study is a separate version event with no exact publication date supplied.",
+      "review_status": "approved",
+      "relevance": "Contributes an evaluation protocol for autonomous research agents that distinguishes information carried by retrieved notes from instructions that steer final synthesis. This is relevant to assessing research-process fidelity, although its measured outcome is apparent audience attribution rather than scientific discovery or factual correctness.",
+      "id": "06af53e31c59c183",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38410"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/hseo1o2/dra-research"
+        }
+      ]
+    },
+    {
+      "title": "Causal Hypergraph Memory for Self-Evolving Multimodal Multilingual Agentic RAG",
+      "url": "https://arxiv.org/abs/2612.39079",
+      "published_at": "2026-12-23",
+      "kind": "paper",
+      "summary": "RM3CHM maintains an evolving hypergraph of multilingual and multimodal observations. Weakly supported relationships become explicit evidence requirements that guide additional retrieval and answer verification.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied original arXiv Atom timestamp, 2026-12-23T13:21:44Z, matches the original v1 submission history. The WSDM 2027 header is not evidence of an earlier publication.",
+      "review_status": "approved",
+      "relevance": "The central contribution explicitly identifies missing evidence relationships and selects further retrieval to resolve them. This is a concrete mechanism for agents discovering and verifying unknown information, despite limited evidence for the claimed causal interpretation.",
+      "id": "0e677039000b8656",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39079"
+        }
+      ]
+    },
+    {
+      "title": "CAMSPER: a governed agentic AI platform for data-intensive science",
+      "url": "https://arxiv.org/abs/2612.39236",
+      "published_at": "2026-12-23",
+      "kind": "paper",
+      "summary": "CAMSPER organizes scientific agents around the knowledge, tools, computing resources, and permissions of research projects. Agents retrieve evidence, plan and execute scientific workflows, and return traceable results. Deployments span astronomical surveys and spatial omics. Paired evaluations show substantial gains from adding project retrieval and tools, while evidence for autonomous novel discovery and long-term learning remains limited.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied primary-source arXiv Atom metadata records the original published timestamp as 2026-12-23T14:49:20Z. This original preprint event is preserved without substituting a revision or indexing date.",
+      "review_status": "approved",
+      "relevance": "CAMSPER contributes a scientific-agent platform that combines project evidence, specialized scientific tools, computation, provenance, and reviewed memory. Its evaluation measures whether these capabilities help agents answer scientific questions using otherwise unavailable evidence, providing a concrete discovery-system contribution.",
+      "id": "22aa67b18bf2f846",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39236"
+        },
+        {
+          "label": "Project",
+          "url": "https://camcead.ast.cam.ac.uk/project_camsper"
+        },
+        {
+          "label": "Code",
+          "url": "https://pypi.org/project/camsper-astro-tools/"
+        }
+      ]
+    },
+    {
+      "title": "Agentic Sentinel: A Digital Immunity Framework for Detecting and Correcting Intent Drift in LLM Agents",
+      "url": "https://arxiv.org/abs/2612.38804",
+      "published_at": "2026-12-23",
+      "kind": "paper",
+      "summary": "Agentic Sentinel monitors proposed actions against an assigned goal and applies graduated corrections. It can remind the agent, restore an earlier conversation checkpoint, restart with restricted tools, or escalate to a human.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied original arXiv Atom timestamp, 2026-12-23T10:42:58Z, matches the original v1 submission history.",
+      "review_status": "approved",
+      "relevance": "Provides an agent harness for detecting departures from research goals and recovering while retaining valid evidence. Its connection is to reliable investigation execution; it does not demonstrate improved scientific hypothesis discovery.",
+      "id": "b8ae8c2b5be34273",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38804"
+        }
+      ]
+    },
+    {
+      "title": "WorldRUA: Zero-Shot Robot-Use Agents with a Built-in World Model",
+      "url": "https://arxiv.org/abs/2612.38306",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "A robot-use agent constructs its own geometric world model, rehearses programs against it, requests additional camera observations when checks are inconclusive, and updates the model after observations and contacts. Persistent scene memory reduces repeated reconstruction.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Primary arXiv submission history gives v1 as 2026-12-23T04:36:09Z. This replaces the supplied Hugging Face midnight timestamp with the exact original submission time; its America/New_York date is December 22.",
+      "review_status": "approved",
+      "relevance": "WorldRUA provides a concrete agent harness for discovering missing scene information, testing spatial hypotheses before execution, and retaining acquired knowledge across tasks. Active perception is triggered by an explicit uncertainty-dependent decision requirement.",
+      "id": "392421a120813f71",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38306"
+        },
+        {
+          "label": "Project",
+          "url": "https://wuro-ai.github.io/WorldRUA/"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/WURO-AI/WorldRUA"
+        }
+      ]
+    },
+    {
+      "title": "What Attention Attends to in Hyperbolic PDE Operator Learning with PITT",
+      "url": "https://arxiv.org/abs/2612.39322",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "The study tests whether attention in a small PDE operator learner follows characteristic backtracking. It finds strong evidence in multi-jump Burgers cases, partial tracking in periodic two-state cases, and horizon-dependent failure in variable-coefficient advection.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original_published_at is 2026-12-23T00:00:00.000Z, consistent with the first-page 23 Dec 2026 v1 marking. The timestamp is retained without replacing it with a calendar date.",
+      "review_status": "approved",
+      "relevance": "The contribution is a controlled method for testing whether a learned scientific model discovers a meaningful physical dependency. It distinguishes correlational attention patterns from intervention-supported mechanisms and explicitly records negative and inconclusive results.",
+      "id": "8f63e988d4ce3247",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39322"
+        }
+      ]
+    },
+    {
+      "title": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+      "url": "https://arxiv.org/abs/2612.39766",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "WebsiteBench tests whether agents can investigate unfamiliar websites and rebuild their observable behavior. Its results distinguish discovering a specification from successfully implementing what was observed.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original_published_at is 2026-12-23T00:00:00.000Z, consistent with the PDF's v1 date of 23 December 2026. The timestamp is preserved; its America/New_York calendar day is 22 December.",
+      "review_status": "approved",
+      "relevance": "Directly evaluates discovery of unknown system behavior: agents choose browser experiments, infer hidden stateful rules, and demonstrate their understanding through executable reconstruction and hidden verification.",
+      "id": "a72e8cdb2d44e91f",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39766"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/TIGER-AI-Lab/WebsiteBench"
+        },
+        {
+          "label": "Project",
+          "url": "https://website-bench.com/"
+        }
+      ]
+    },
     {
       "title": "VoxWM: A Self-Evolving Voxel World Model",
       "url": "https://arxiv.org/abs/2612.37697",
@@ -19869,6 +19966,28 @@
         {
           "label": "Paper",
           "url": "https://arxiv.org/abs/2612.37697"
+        }
+      ]
+    },
+    {
+      "title": "Video Editing is a Coding Problem: Editing Videos via 3D Scene Programs",
+      "url": "https://arxiv.org/abs/2612.39604",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "The framework reconstructs a video as a reusable 3D program plus an appearance reference. A coding agent modifies geometry, motion, cameras, and physical parameters, checks previews, and revises generated videos when requested changes fail.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original_published_at is 2026-12-23T00:00:00.000Z, corroborated at calendar-date precision by the PDF's 23 Dec 2026 v1 marking. The exact timestamp is preserved; its America/New_York date is December 22.",
+      "review_status": "approved",
+      "relevance": "The concrete discovery connection is an executable world representation that agents can inspect, intervene on, simulate, and verify through visual feedback. Physics-parameter interventions and reusable scene programs make this relevant to discovery representations, although the demonstrated objective is video editing.",
+      "id": "9366449b47204c4e",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39604"
+        },
+        {
+          "label": "Project",
+          "url": "https://nagara214.github.io/video-editing-as-coding/"
         }
       ]
     },
@@ -19917,6 +20036,166 @@
       ]
     },
     {
+      "title": "The Geometry of Action-Induced Change in World Models",
+      "url": "https://arxiv.org/abs/2612.39633",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "The paper separates the information needed to represent a state from the dimensionality of its immediate action effects. L2WM retains a rich latent state while predicting updates through a small, history-dependent subspace.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original_published_at is 2026-12-23T00:00:00.000Z, consistent with the PDF's v1 date of 23 December 2026. The exact ISO timestamp is retained, including its 22 December America/New_York assignment.",
+      "review_status": "approved",
+      "relevance": "Provides an action-conditioned world representation grounded in counterfactual simulator experiments. It studies which distinctions among possible outcomes must be retained for reliable planning, directly connecting learned representations to reasoning about interventions.",
+      "id": "ecac0d090e344ca4",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39633"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/yupuyao/l2wm"
+        },
+        {
+          "label": "Project",
+          "url": "https://yupuyao.github.io/l2wm.github.io"
+        }
+      ]
+    },
+    {
+      "title": "The Economic and Financial Foundational Ontology: From Economic Claims to Warranted Conclusions",
+      "url": "https://arxiv.org/abs/2612.39004",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "EFFO separates propositions from source assertions, model applications, and evidential warrants. Its epistemic gate assesses a proposed use of a finding, while an answer audit identifies wording and inference links that exceed the recorded support.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original-publication metadata specifies 2026-12-23T00:00:00.000Z, consistent with the PDF page 1 arXiv v1 date of 23 December 2026. The exact timestamp is preserved; it falls on 22 December in America/New_York.",
+      "review_status": "approved",
+      "relevance": "EFFO provides executable checks for whether research evidence warrants attribution, causal interpretation, corroboration, transfer, and particular synthesis wording. This directly supports knowledge verification in research agents, despite its economic and financial domain.",
+      "id": "c511d07ac0e539b9",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39004"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/hichamelkaissi/effo/releases/tag/v1.1.0"
+        }
+      ]
+    },
+    {
+      "title": "SunyaWM: Dissolving Platonic Forms into Co-Arising State-Action Flow",
+      "url": "https://arxiv.org/abs/2612.38982",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "SunyaWM jointly learns visual states and actions through masked trajectory completion. It questions static representation metrics as proxies for control and uses the same model to propose goal-reaching plans and predict their consequences.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original-publication metadata specifies 2026-12-23T00:00:00.000Z, consistent with the PDF page 1 arXiv v1 date of 23 December 2026. The exact timestamp is preserved; it falls on 22 December in America/New_York.",
+      "review_status": "approved",
+      "relevance": "The primary contribution is an action-conditioned world representation that jointly supports prediction, inverse inference, planning, and outcome checking. Its controlled representation and planner interventions concretely inform world models for agents acting in unfamiliar situations.",
+      "id": "0c32b0359290f13c",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38982"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/Thrillcrazyer/SunyaWM"
+        },
+        {
+          "label": "Project",
+          "url": "https://thrillcrazyer.github.io/BuddhaWM"
+        },
+        {
+          "label": "Model",
+          "url": "https://huggingface.co/Thrillcrazyer/SunyaWM"
+        }
+      ]
+    },
+    {
+      "title": "Session Master Kit: Running a Long-Lived Autonomous Loop",
+      "url": "https://arxiv.org/abs/2612.39690",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "Session Master Kit maintains a human-directed agent workflow across sessions and providers using external records. It combines durable decisions and handovers with context budgets, retrieval, isolated workers, and separate review.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original_published_at is 2026-12-23T00:00:00.000Z, corroborated by the PDF's v1 date of 23 December 2026. The exact timestamp is preserved; it falls on 22 December in America/New_York.",
+      "review_status": "approved",
+      "relevance": "Contributes concrete mechanisms for persistent agent experience, coordination across context resets, and independent verification. These support sustained discovery workflows, although the empirical evidence primarily concerns software development rather than scientific discovery.",
+      "id": "c4403d761590c2bd",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39690"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/lsliwko/session-master-kit"
+        },
+        {
+          "label": "Dataset",
+          "url": "https://huggingface.co/datasets/lsliwko/session-master-kit-metrics"
+        }
+      ]
+    },
+    {
+      "title": "See2Work: Benchmarking Working Agents in Realistic Visual Workspaces",
+      "url": "https://arxiv.org/abs/2612.39200",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "See2Work evaluates professional workflows in which visual evidence must inform decisions and usable deliverables. Its construction process links source observations to requirements and private assessment criteria, while evaluation separately checks substantive content and operational functionality.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original_published_at is 2026-12-23T00:00:00.000Z. The supplied first-page image confirms the 23 Dec 2026 v1 date. The exact timestamp is preserved, corresponding to December 22 in America/New_York.",
+      "review_status": "approved",
+      "relevance": "The benchmark concretely evaluates agents recovering evidence, reconciling conflicting sources, comparing explanations, preserving uncertainty, and producing verifiable artifacts. Investigation tasks such as incident reconstruction connect it to discovery evaluation beyond generic artifact production.",
+      "id": "b9e7aace8e2f7242",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39200"
+        },
+        {
+          "label": "Project",
+          "url": "https://see2work.github.io/"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/CostaliyA/See2Work"
+        },
+        {
+          "label": "Dataset",
+          "url": "https://huggingface.co/datasets/CostaliyA/See2Work"
+        }
+      ]
+    },
+    {
+      "title": "Roll-JEPA: Compressing the World Without Losing Control",
+      "url": "https://arxiv.org/abs/2612.37438",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "Roll-JEPA jointly trains visual representations, an action predictor, and a recurrent latent predictor. Future prediction encourages compact representations, while action supervision at both observed endpoints preserves control-relevant distinctions.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Primary arXiv history establishes the original v1 submission at 2026-12-22T16:38:50Z. The supplied December 23 Hugging Face timestamp and the rendered v2 date do not identify the original event; v2 was submitted at 2026-12-23T10:15:31Z.",
+      "review_status": "approved",
+      "relevance": "The contribution concerns action-conditioned predictive world representations: learning which visual distinctions to retain for control and which nuisance variations to suppress. This concretely supports discovery-relevant representation learning, although the experiments evaluate imitation and robustness rather than autonomous investigation or causal structure discovery.",
+      "id": "d7f2c0ab49b50257",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.37438"
+        },
+        {
+          "label": "Project",
+          "url": "https://teee000.github.io/Roll-JEPA/"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/teee000/Roll-JEPA"
+        }
+      ]
+    },
+    {
       "title": "RUA-Arena: Benchmarking Recursive Self-Improvement for Robot-Use Agents",
       "url": "https://arxiv.org/abs/2612.37516",
       "published_at": "2026-12-22",
@@ -19939,6 +20218,72 @@
         {
           "label": "Code",
           "url": "https://github.com/xwzhang221/RUA-Arena"
+        }
+      ]
+    },
+    {
+      "title": "Optimal experimental design of a sensor path through a graph",
+      "url": "https://arxiv.org/abs/2612.38063",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "The paper formulates mobile-sensor experimental design on a graph and develops complementary exact search and mixed-integer approaches. It identifies sensing paths that reduce posterior uncertainty in linear Bayesian inverse problems.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Primary arXiv submission history confirms v1 at 2026-12-22T23:46:53Z, matching the supplied Atom original publication timestamp. The America/New_York date is also December 22.",
+      "review_status": "approved",
+      "relevance": "The central contribution is selecting informative measurements to infer unknown physical parameters under a sensing budget. This is a concrete experimental-design capability relevant to discovery, even though the demonstrated workflow is offline optimization rather than a language-model agent.",
+      "id": "f1deaae764e7cd43",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38063"
+        }
+      ]
+    },
+    {
+      "title": "Memor: Scaling Flexible Memory Decoding for Spatial Intelligence",
+      "url": "https://arxiv.org/abs/2612.38632",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "Memor pretrains a shared scene memory on camera pose and metric geometry. Lightweight task decoders query the frozen representation for reconstruction, tracking, language grounding, navigation, and novel-view synthesis, using the same backbone offline or online.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original-publication metadata specifies 2026-12-23T00:00:00.000Z, consistent with the PDF page 1 arXiv v1 date of 23 December 2026. The exact timestamp is preserved; it falls on 22 December in America/New_York.",
+      "review_status": "approved",
+      "relevance": "Memor contributes a reusable spatial world representation that incorporates arriving observations, revises earlier estimates, and supports language grounding and navigation. Its concrete transfer experiments establish relevance beyond a generic memory component or an isolated reconstruction application.",
+      "id": "d08f469675574b9b",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38632"
+        },
+        {
+          "label": "Project",
+          "url": "https://facebookresearch.github.io/memor/index.html"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/facebookresearch/memor"
+        },
+        {
+          "label": "Model",
+          "url": "https://huggingface.co/facebook/memor"
+        }
+      ]
+    },
+    {
+      "title": "MemReVeil: Agentic Predictive Multimodal Memory with Recursive Self-Improvement for Out-of-Sight Video Generation",
+      "url": "https://arxiv.org/abs/2612.38307",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "MemReVeil predicts how a hidden physical process should advance, stores the prediction as text and an edited endpoint image, and conditions video continuation on both. A critic can subsequently revise the prompt, predicted state, or endpoint rendering.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Primary arXiv submission history confirms v1 at 2026-12-23T04:39:37Z, matching the supplied Atom timestamp. This falls on December 22 in America/New_York.",
+      "review_status": "approved",
+      "relevance": "The contribution directly connects predictive world-state memory with agentic verification and targeted repair. It is relevant to harnesses that make uncertain predictions explicit, diagnose failures, and revise representations using feedback. Its recursive self-improvement is bounded inference-time refinement, without demonstrated growth in general discovery capability.",
+      "id": "eb9ffa50eeaacf7c",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38307"
         }
       ]
     },
@@ -20075,6 +20420,76 @@
       ]
     },
     {
+      "title": "Environment-Free Learning from Agent Trajectories with Bottleneck Upsampling",
+      "url": "https://arxiv.org/abs/2612.38896",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "Weak agents leave logs dominated by early task stages. CDUP identifies the first rarely reached stage and repeats training on that stage and later ones, helping students learn useful teacher behavior already present in sparse logged states.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original-publication metadata specifies 2026-12-23T00:00:00.000Z, consistent with the PDF page 1 arXiv v1 date of 23 December 2026. The ICLR 2027 header does not establish a separate original publication date. The exact timestamp is preserved.",
+      "review_status": "approved",
+      "relevance": "CDUP studies how deployed agents internalize retained experience without further environment access. Identifying underrepresented task stages and reallocating training directly addresses learning from experience, a concrete component of continual discovery capability.",
+      "id": "8d8f622093b5e50c",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38896"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/Tim-Siu/cdup"
+        },
+        {
+          "label": "Project",
+          "url": "https://timxsy.com/cdup/"
+        }
+      ]
+    },
+    {
+      "title": "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training",
+      "url": "https://arxiv.org/abs/2612.38888",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "The study tracks individual factual recall probabilities across training checkpoints and shows why aggregate accuracy or binary recall failures can misrepresent forgetting. It proposes a confidence-bound measure of reduced answer probability, expressed in bits.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original-publication metadata specifies 2026-12-23T00:00:00.000Z, consistent with the PDF page 1 arXiv v1 date of 23 December 2026. The ICLR 2027 header does not establish a separate original publication date. The exact timestamp is preserved.",
+      "review_status": "approved",
+      "relevance": "The paper contributes an evaluation protocol for distinguishing unreliable recall from persistent knowledge loss during post-training. This is directly relevant to measuring whether agents retain knowledge while acquiring new discovery capabilities.",
+      "id": "a4610b048bc77aaf",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38888"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/tdemin16/Measuring-Factual-Knowledge-Forgetting"
+        }
+      ]
+    },
+    {
+      "title": "Boosting Class-Incremental Learning with Vision-Language Model via Test-Time Calibration",
+      "url": "https://arxiv.org/abs/2612.38324",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "The method improves class-incremental CLIP recognition by calibrating each task adapter's predictions with separate caches of likely out-of-task and in-task test examples.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied arXiv Atom original timestamp is 2026-12-23T04:56:01Z, independently corroborated by the primary arXiv v1 submission history. The AAAI 2027 acceptance and copyright statements are not original publication dates.",
+      "review_status": "approved",
+      "relevance": "Directly addresses continual recognition as new classes arrive, using accumulated unlabeled test experience to distinguish tasks while retaining earlier knowledge. Additional evaluation tests detection of future unseen classes, giving a concrete connection to open-world recognition.",
+      "id": "025ebc86b1a437d5",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.38324"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/z1968357787/TTCCL"
+        }
+      ]
+    },
+    {
       "title": "AlienLab: Discovering Counterfactual Scientific Laws through Visually Grounded Experimentation",
       "url": "https://arxiv.org/abs/2612.37602",
       "published_at": "2026-12-22",
@@ -20123,6 +20538,36 @@
         {
           "label": "Paper",
           "url": "https://arxiv.org/abs/2612.36354"
+        }
+      ]
+    },
+    {
+      "title": "Agent-Venus: Advancing the Capability-Safety Frontier in Efficient Agentic Intelligence",
+      "url": "https://arxiv.org/abs/2612.39625",
+      "published_at": "2026-12-22",
+      "kind": "paper",
+      "summary": "Agent-Venus combines feedback-driven agent training with supervision for evidence, permissions, and safe execution. Its central mechanism improves the training environments and demonstrations alongside the policy.",
+      "source": "Codex full-text screened",
+      "date_evidence": "Supplied original_published_at is 2026-12-23T00:00:00.000Z, consistent with the PDF's v1 date and official arXiv HTML dated 23 December 2026. The exact timestamp is preserved rather than replacing it with the host's 22 December calendar date.",
+      "review_status": "approved",
+      "relevance": "The training contribution explicitly uses recurring failures and costly successes to evolve tasks, harnesses, and verified supervision. Evidence auditing, learning recoveries, and expanding tasks beyond current competence concretely support learning to investigate and verify unfamiliar environments.",
+      "id": "d38583a002c6c209",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.39625"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/inclusionAI/Agent-Venus"
+        },
+        {
+          "label": "Model",
+          "url": "https://huggingface.co/inclusionAI/Agent-Venus-125BA6B"
+        },
+        {
+          "label": "Model",
+          "url": "https://huggingface.co/inclusionAI/Agent-Venus-35BA3B"
         }
       ]
     },
@@ -20387,6 +20832,32 @@
       ]
     },
     {
+      "title": "MAG: Unifying Retrieval, Reranking, and Search Planning through Shared Parameters",
+      "url": "https://arxiv.org/abs/2612.37124",
+      "published_at": "2026-12-21",
+      "kind": "paper",
+      "summary": "MAG combines retrieval, filtering, reranking, and search planning in one shared model. It uses accumulated evidence to guide multi-hop searches and examines which information and computational depth each stage needs.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied original_published_at metadata specifies 2026-12-22T00:00:00.000Z; PDF page 1 corroborates the original v1 date as 22 December 2026. The exact supplied timestamp is preserved; its America/New_York calendar day is 21 December.",
+      "review_status": "approved",
+      "relevance": "MAG concretely improves an agent's ability to seek missing evidence, preserve established facts with sources, and repair incomplete knowledge chains. Its contribution goes beyond a generic retrieval tool by analyzing how evolving search knowledge should guide relevance judgments and subsequent investigation.",
+      "id": "82824c3d8c5b4265",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.37124"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/deeplethe/mag"
+        },
+        {
+          "label": "Model",
+          "url": "https://huggingface.co/DeepLethe/MAG-4B"
+        }
+      ]
+    },
+    {
       "title": "Local Constraint-Based Causal Discovery in the Presence of Cycles and Latent Variables",
       "url": "https://arxiv.org/abs/2612.36205",
       "published_at": "2026-12-21",
@@ -20401,6 +20872,58 @@
         {
           "label": "Paper",
           "url": "https://arxiv.org/abs/2612.36205"
+        }
+      ]
+    },
+    {
+      "title": "LiveGeneBench: Evaluating Autonomous AI Agents on Prospective Human Genetic Discovery and Mechanistic Translation",
+      "url": "https://arxiv.org/abs/2612.34691",
+      "published_at": "2026-12-21",
+      "kind": "paper",
+      "summary": "LiveGeneBench turns later experimental discoveries into historically constrained research tasks. Its main contribution is evaluating target identification together with verifiable mechanistic support, exposing failures that answer-only scoring would overlook.",
+      "source": "Codex full-text screened",
+      "date_evidence": "arXiv submission history records original v1 on 21 December 2026 at 12:47:46 UTC and v2 on 23 December. The exact primary-source v1 timestamp supersedes the supplied Hugging Face midnight timestamp.",
+      "review_status": "approved",
+      "relevance": "Directly evaluates autonomous scientific discovery: agents nominate previously unknown disease genes, prioritize variants, and substantiate mechanisms using restricted evidence and executable analyses.",
+      "id": "3a4680ba0ef622cf",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.34691"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/ShuqiLu/LiveGeneBench"
+        },
+        {
+          "label": "Dataset",
+          "url": "https://huggingface.co/datasets/shuqi/LiveGeneBench"
+        },
+        {
+          "label": "Project",
+          "url": "https://shuqilu.github.io/LiveGeneBench/"
+        }
+      ]
+    },
+    {
+      "title": "Learning What to Remember: Dedicated Memory Writers for Long-Term AI Agents",
+      "url": "https://arxiv.org/abs/2612.37536",
+      "published_at": "2026-12-21",
+      "kind": "paper",
+      "summary": "MemoraX W1 trains dedicated models to convert interaction history into structured, source-linked memories. Separate Quality and Efficient writers expose a measured trade-off between retained detail and storage while supporting later retrieval, reasoning, and agent tasks.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied original_published_at metadata specifies 2026-12-22T00:00:00.000Z; PDF page 1 corroborates the original v1 date as 22 December 2026. The supplied timestamp is preserved rather than replaced by an indexing or revision date.",
+      "review_status": "approved",
+      "relevance": "The paper directly develops agent memory that selects, retains, and links knowledge to evidence for later reasoning. Training the writer through downstream utility provides a concrete mechanism for preserving useful experience across investigations, although autonomous scientific discovery itself is not evaluated.",
+      "id": "f383bec8f10d73ca",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.37536"
+        },
+        {
+          "label": "Project",
+          "url": "https://huggingface.co/spaces/memoraxai/memorax-w1-technical-report"
         }
       ]
     },
@@ -21083,6 +21606,36 @@
       ]
     },
     {
+      "title": "EmbodiGrade: Benchmarking Embodied Generalization from Lab Skills to Real-World Works",
+      "url": "https://arxiv.org/abs/2612.34004",
+      "published_at": "2026-12-20",
+      "kind": "paper",
+      "summary": "EmbodiGrade evaluates transfer from demonstrated manipulation skills to unfamiliar tasks and work scenarios. It combines controlled generalization tests, executable task checks, safety assessment, and an open-loop proxy for comparing pretrained policies.",
+      "source": "Codex full-text screened",
+      "date_evidence": "arXiv submission history records original v1 on 21 December 2026 at 04:40:56 UTC. The exact primary-source timestamp supersedes the supplied Hugging Face midnight timestamp.",
+      "review_status": "approved",
+      "relevance": "Provides discovery-enabling evaluation of agents handling unseen objects, positions, instructions, and actions, including progress verification and controlled comparisons of generalization training. Its connection is embodied learning and verification rather than scientific novelty.",
+      "id": "6f66490e0880ce09",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.34004"
+        },
+        {
+          "label": "Project",
+          "url": "https://meituan-longcat.github.io/EmbodiGrade/"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/meituan-longcat/EmbodiGrade"
+        },
+        {
+          "label": "Dataset",
+          "url": "https://huggingface.co/datasets/meituan-longcat/EmbodiGrade"
+        }
+      ]
+    },
+    {
       "title": "Do as SIMON Says: Agentic Self-Improving Motion Synthesis for Humanoid Robots",
       "url": "https://arxiv.org/abs/2612.35514",
       "published_at": "2026-12-20",
@@ -21145,6 +21698,32 @@
         {
           "label": "Code",
           "url": "https://github.com/LiixTT/BeyondDRC"
+        }
+      ]
+    },
+    {
+      "title": "Atlas: Persistent Spatial Memory for Map-Grounded World Generation",
+      "url": "https://arxiv.org/abs/2612.35528",
+      "published_at": "2026-12-20",
+      "kind": "paper",
+      "summary": "Atlas jointly generates first-person views and a schematic map, then uses generated map locations to address persistent appearance memory. Spatial storage supports consistent revisits, moving entities, and shared worlds without ground-truth poses at inference.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The supplied original_published_at metadata gives 2026-12-21T00:00:00.000Z, consistent with the arXiv v1 footer. The exact timestamp is preserved rather than replaced by its America/New_York calendar day.",
+      "review_status": "approved",
+      "relevance": "Atlas directly advances world representations for exploration: an action-conditioned generator maintains and updates spatially addressed knowledge as previously unseen regions are explored. Its revisit tests measure retained world identity beyond recent context, making it relevant infrastructure for agents that accumulate knowledge about an open world.",
+      "id": "d0fb66a2a36a950d",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.35528"
+        },
+        {
+          "label": "Project",
+          "url": "https://odysseyml.github.io/atlas/"
+        },
+        {
+          "label": "Code",
+          "url": "https://github.com/odysseyml/atlas"
         }
       ]
     },
@@ -29797,6 +30376,24 @@
       ]
     },
     {
+      "title": "NOVA-AutoResearch: A Self-Evolving Swarm of AI Researchers for Open-Ended Optimization",
+      "url": "https://arxiv.org/abs/2612.08441",
+      "published_at": "2026-12-04",
+      "kind": "paper",
+      "summary": "NOVA organizes asynchronous AI researchers around shared experimental findings and derivation histories. Agents choose investigations, inherit validated candidates, and update persistent policies while evaluators and deployment authority remain protected.",
+      "source": "Codex full-text screened",
+      "date_evidence": "The primary arXiv v1 submission history confirms 5 December 2026 at 00:16:47 UTC, matching the supplied original timestamp and corresponding to 4 December at 19:16:47 America/New_York.",
+      "review_status": "approved",
+      "relevance": "NOVA provides a concrete research-agent harness for proposing interventions, running protected experiments, retaining evidence, coordinating exploration, and adapting research policies across sessions.",
+      "id": "40301f500514b9d9",
+      "links": [
+        {
+          "label": "Paper",
+          "url": "https://arxiv.org/abs/2612.08441"
+        }
+      ]
+    },
+    {
       "title": "Minimalist Recursive Self-Improvement: Autonomous Strategy Evolution and Its Stability Limits",
       "url": "https://arxiv.org/abs/2612.07676",
       "published_at": "2026-12-04",
@@ -30135,24 +30732,6 @@
         {
           "label": "Project",
           "url": "https://zou-group.github.io/agentmixerbench"
-        }
-      ]
-    },
-    {
-      "title": "A Self-Evolving Swarm of AI Researchers for Open-Ended Optimization",
-      "url": "https://arxiv.org/abs/2612.08441",
-      "published_at": "2026-12-04",
-      "kind": "paper",
-      "summary": "NOVA organizes asynchronous AI researchers around shared experimental findings and derivation histories. Agents choose investigations, inherit validated candidates, and update persistent policies while evaluators and deployment authority remain protected.",
-      "source": "Codex full-text screened",
-      "date_evidence": "The primary arXiv v1 submission history confirms 5 December 2026 at 00:16:47 UTC, matching the supplied original timestamp and corresponding to 4 December at 19:16:47 America/New_York.",
-      "review_status": "approved",
-      "relevance": "NOVA provides a concrete research-agent harness for proposing interventions, running protected experiments, retaining evidence, coordinating exploration, and adapting research policies across sessions.",
-      "id": "40301f500514b9d9",
-      "links": [
-        {
-          "label": "Paper",
-          "url": "https://arxiv.org/abs/2612.08441"
         }
       ]
     },
@@ -35175,7 +35754,7 @@
       ]
     },
     {
-      "title": "How Far Can a Robot Agent Recursively Improve Its Own Harness?",
+      "title": "Grounded Recursive Self-Improvement of Robot Agents",
       "url": "https://arxiv.org/abs/2611.39595",
       "published_at": "2026-11-29",
       "kind": "paper",

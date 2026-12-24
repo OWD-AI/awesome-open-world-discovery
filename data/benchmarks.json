@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "note": "Profiles are usage modes, not independent benchmark counts. Capabilities are source-reported, not independently executed. Real data, interaction and new physical execution are separate properties.",
   "profiles": [
     {
@@ -10813,6 +10813,143 @@
       "name": "THIRD-ARC: Diagnosing Perceptual Bottlenecks of LLM Agents in Interactive Games with Unknown Rules",
       "status": "paper-described",
       "evidence": "https://arxiv.org/pdf/2612.30616"
+    },
+    {
+      "feedback": "probabilistic-model",
+      "interaction": "computational-experimentation",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 2 lists the dataset destination: https://huggingface.co/datasets/ontovira/OpenProblemBench-Counterexample.",
+        "Page 7 lists the Gewu-W model destination: https://huggingface.co/ontovira/Gewu-W.",
+        "Availability, licensing, and completeness of those destinations are not established by the supplied pages."
+      ],
+      "focus": "Counterexample construction for literature-derived open mathematical conjectures. Harbor tasks permit Python execution and web search. Pages 7–8 describe executed symbolic and numerical experiments, including Python/SymPy checks and exhaustive enumeration. These are computational research experiments; no scientific simulator or new physical measurements are described. Page 11 specifies final binary acceptance by an automated reasoning judge checking witness specification, satisfaction of hypotheses, and refutation of the stated conclusion.",
+      "limits": "Unsolved conjectures may be true. The 30-task split is selected from accepted refutations. Literature access prevents acceptance from establishing historical novelty or training-data independence. Natural-language model judging is fallible and does not provide formal proof certification. Whether judges supply feedback during an ongoing solver attempt is not established.",
+      "training": {
+        "reward": "Pages 7 and 11 describe rejection fine-tuning on accepted counterexample trajectories from conjectures disjoint from evaluation sets. The evaluator issues binary is_counterexample judgments; timeouts and missing final submissions receive zero credit. An online reinforcement-learning reward or optimization procedure is not established.",
+        "reset": "Page 11 specifies one attempt per OPB-CE-OPEN conjecture and four independent attempts per OPB-CE-30 task. Environment reset mechanics, state restoration, and snapshot support are not established.",
+        "branching": "Four independent attempts are supported. Branching or cloning an intermediate environment state, and resuming alternative continuations from a checkpoint, are not established."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-f72aa547ce5095af",
+      "resource_id": "paper-f72aa547ce5095af",
+      "name": "OpenProblemBench: Counterexample Benchmarking LLMs on Constructing Refutations for Frontier Mathematical Conjectures",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.38824"
+    },
+    {
+      "feedback": "probabilistic-model",
+      "interaction": "fixed-data-tool-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 10 lists the conference-study companion repository: https://github.com/hseo1o2/dra-research.",
+        "Coverage of the complete extension is not established by the supplied pages.",
+        "Page 10 states that raw retrieved pages were not retained."
+      ],
+      "focus": "Apparent audience attribution for personalized deep-research reports. Original research runs execute bounded web retrieval and save planning briefs, search records, notes, and reports. The principal interventions reuse recorded source notes and messages, then execute new writer generations with omitted or substituted inputs. Model matchers return one of three candidate profiles; source accuracy and donor-directed switches are computed from those labels. This is a digital pipeline intervention using recorded research artifacts, without a scientific simulator or new physical measurements.",
+      "limits": "Matcher labels measure apparent audience, with no established relationship to factual correctness, usefulness, or scientific discovery. Candidate construction, position, excerpt length, language, generation batches, and recurring profiles affect interpretation. Human validation was not collected. Raw retrieved pages are unavailable for replaying compression on identical evidence.",
+      "training": {
+        "reward": "Agent training and a training reward are not established. Evaluation uses model-selected profile labels, source Acc@1, and source-to-donor switch statistics. Solar Pro 4 and GPT-5.4-nano judge the main writer interventions; supplementary personalization ratings use GPT-4o-mini.",
+        "reset": "Pages 3–4 and 12 establish regeneration from saved seed-0 notes, messages, and briefs with input-hash checks and controlled writer settings. Page 8 reports repeated task-plus-notes generations. A general environment reset API, full retrieval replay, and snapshot restoration are not established.",
+        "branching": "Alternative writer continuations from the same saved research notes are explicitly supported through omission and replacement conditions. Cloning or branching an intermediate live retrieval state is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-06af53e31c59c183",
+      "resource_id": "paper-06af53e31c59c183",
+      "name": "DRA-PULSE: How Writer Inputs Redirect Persona Attribution in a Deep Research Agent",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.38410"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "computational-experimentation",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 13 states that benchmark code, Harbor task definitions, local reference environments, bundled oracle solutions, and verifier and test suites are publicly released.",
+        "Reference source code, oracle solutions, and hidden tests are withheld from agents during task execution.",
+        "Agent trajectories and internal verification records remain private.",
+        "Release availability was not independently verified."
+      ],
+      "focus": "Agents infer website behavior by probing running local reference applications and reconstruct executable offline replicas. Within 16 hours, they may navigate and operate browser controls, inspect screenshots, page metadata and indexed interactive elements, retrieve permitted images and fonts, edit candidate code, run local checks, and revisit the reference. Reference source, HTML exports, JavaScript, CSS and API responses are blocked. Feedback comes from executed application behavior and candidate self-testing. These are deterministic local website substitutes with actual software execution, rather than scientific simulators, fixed recorded datasets or new physical measurements. The task evaluates software reconstruction rather than executed scientific research experiments.",
+      "limits": "The browser gateway and local substitutes limit production realism. Hidden tests cover predefined discoverable behaviors rather than complete equivalence. Binary visual checkpoints are sensitive to rendering differences. Evaluator feedback is unavailable during reconstruction. Model training procedures and an online training interface are not established by the supplied body.",
+      "training": {
+        "reward": "Pages 5–6 define the final evaluator as passed hidden cases divided by total cases, with equal binary credit. Tests cover HTTP responses, browser workflows and system requirements. Browser functional credit requires both Playwright and Browser Use to pass; every declared visual checkpoint must reach baseline-normalized SSIM of at least 0.99. Unauthorized copying disqualifies a submission. Hidden scores are supplied only after reconstruction; use as a model-training reward is not established.",
+        "reset": "Pages 4–6 establish frozen local reference bundles, candidate restart checks, and separate candidate runtime and browser state for the two browser evaluators. Arbitrary agent-controlled reference-state resets, snapshot restoration and episode reset APIs are not established.",
+        "branching": "Agents can revise code, self-test and revisit the running reference. Native branching from saved environment states, cloning reference states and counterfactual snapshot forks are not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-a72e8cdb2d44e91f",
+      "resource_id": "paper-a72e8cdb2d44e91f",
+      "name": "WebsiteBench: Can AI Agents Rebuild Websites Through Browser Exploration?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.39766"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "fixed-data-tool-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents receive the public query, offline workspace, source materials, tools, and task-specific production skill.",
+        "Evidence maps, task plans, rubrics, reference evidence, and grading records are withheld from evaluated agents.",
+        "Public release availability and licensing are not established by the supplied pages."
+      ],
+      "focus": "120 professional tasks across nine domains and 24 scenarios. Agents inspect fixed images, videos, records, and native files, then use tools to create and revise deliverables. Each run is limited to two hours or 200 agent steps. Inputs include recorded real-world evidence and authored conditions; tool observations and functional checks come from executed computation. These are offline workspaces, not live physical experiments or a general scientific simulator.",
+      "limits": "One run per model-task pair. Harness tools and execution policies differ. Rubric judgments are model-based and can share biases; sampled human agreement does not establish every verdict. Executed notebooks and modeled alternatives occur in individual tasks, but the benchmark primarily evaluates bounded professional deliverables rather than executed research experiments.",
+      "training": {
+        "reward": "Training reward is not established; the paper evaluates existing model-harness configurations. Evaluation first validates required artifacts; any confirmed submission-side validation failure gives the task zero credit. Binary positive criteria, negative criteria, and functional checks receive equal weight. Qwen-3.5-Omni-Plus judges audio; GPT-6.1-Sol and Haiku 5.5 independently judge other content and operate separate submission copies for functional checks. GPT-6-Astra adjudicates disagreements. Rubric Pass Rate pools passed criteria; Task Success Rate requires every criterion to pass. Scored evaluator feedback during the agent run is not established.",
+        "reset": "Runs use isolated task workspaces and separate output directories. A general environment reset or checkpoint-restore interface is not established. A reset requirement for the submitted film game concerns that artifact, not the benchmark environment.",
+        "branching": "Agents may revise artifacts and construct alternatives with available tools. Environment snapshotting, rollback, and branching from saved execution states are not established. Separate evaluator copies do not establish agent-accessible branching."
+      },
+      "evaluation_family": "other",
+      "id": "paper-b9e7aace8e2f7242",
+      "resource_id": "paper-b9e7aace8e2f7242",
+      "name": "See2Work: Benchmarking Working Agents in Realistic Visual Workspaces",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.39200"
+    },
+    {
+      "feedback": "real-data",
+      "interaction": "fixed-data-analysis",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 10 states that all evaluated model checkpoints and datasets are publicly released.",
+        "Page 10 states that the analysis code is publicly released."
+      ],
+      "focus": "Fixed factual QA datasets evaluated through repeated executed model inference across checkpoints. Answer correctness is scored against ground truth. Separate stationary-binomial simulations model sampling variability; they are statistical simulations, not physical experiments or interactive scientific environments.",
+      "limits": "Measures prompt- and decoding-dependent extractable factual knowledge. Exact-match scoring can reject valid answers. Certification is per fact; simulations calibrated to observed counts do not establish a universal simultaneous guarantee. No autonomous research experiment interaction is provided.",
+      "training": {
+        "reward": "No benchmark training reward is established. The evaluator uses exact match against valid ground-truth answers, followed by recall statistics and Clopper–Pearson knowledge-loss bounds. The separate math fine-tuning experiment uses NLL on assistant-only output, as specified on page 17.",
+        "reset": "Repeated sampling from fixed checkpoints with deterministic seeds is described on page 16. An environment reset interface is not established.",
+        "branching": "Checkpoint comparisons and separate stochastic rollouts are supported. Branching or restoring an interactive environment state is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-a4610b048bc77aaf",
+      "resource_id": "paper-a4610b048bc77aaf",
+      "name": "Did Your LLM Really Forget? Measuring Factual Recall During LLM Post-Training",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.38888"
+    },
+    {
+      "feedback": "scientific-datasets-and-hidden-verifiers",
+      "interaction": "computational-experimentation",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 1 provides code, harness, dataset, project, and leaderboard locations.",
+        "Page 17 states that tasks, rubrics, anonymized aggregate summary statistics, and judge specifications are archived with versioned release manifests."
+      ],
+      "focus": "Agents execute research analyses using Python and bioinformatics tools over historical multiomics datasets, inspect computation results, and retrieve date-gated literature. Hidden targets derive from recorded wet-lab and clinical discoveries. Agents perform new computational analyses; the benchmark does not execute new physical measurements.",
+      "limits": "Conditional prospective rediscovery rather than a fully historical reconstruction: mounted GWAS statistics include 2021–2026 releases, while functional knowledge and literature are restricted to before 2022. Parametric memorization remains possible. Mechanistic judging uses an LLM, and judge selection and agreement estimation share a calibration set. Main comparisons use single runs of complete native agent systems.",
+      "training": {
+        "reward": "No agent-training reward or training run is established. The evaluator uses deterministic nDCG@10 for gene discovery and adjusted MAP for variant ranking. A frozen zero-tool judge checks atomic mechanism rubrics against observed execution evidence. Joint Score combines ranking and mechanism; passing requires both ranking success and mechanism score at least 0.5. Timeouts, crashes, and refusals score zero.",
+        "reset": "The variant track locks the blind ranking submission and uses a separate session for contrastive mechanism evaluation, as described on page 8. Closed-book and research-sandbox runs are separate settings. A general environment reset API is not established.",
+        "branching": "Agents may choose analyses, scripts, data sources, and admissible literature queries. Environment snapshots, rollback, or branching from an intermediate execution state are not established."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-3a4680ba0ef622cf",
+      "resource_id": "paper-3a4680ba0ef622cf",
+      "name": "LiveGeneBench: Evaluating Autonomous AI Agents on Prospective Human Genetic Discovery and Mechanistic Translation",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.34691"
     }
   ]
 }
