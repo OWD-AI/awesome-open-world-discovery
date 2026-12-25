@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "note": "Profiles are usage modes, not independent benchmark counts. Capabilities are source-reported, not independently executed. Real data, interaction and new physical execution are separate properties.",
   "profiles": [
     {
@@ -10950,6 +10950,325 @@
       "name": "LiveGeneBench: Evaluating Autonomous AI Agents on Prospective Human Genetic Discovery and Mechanistic Translation",
       "status": "paper-described",
       "evidence": "https://arxiv.org/pdf/2612.34691"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "computational-experimentation",
+      "new_physical_experiments": false,
+      "openness": [
+        "The paper promises to open-source ArchEval Infrastructure and ArchEval-Bench upon publication; release availability is not established by the supplied pages.",
+        "Agents receive task specifications, development workloads, and permitted tools, with no internet access.",
+        "Design graders, held-out workloads, and improved baselines are inaccessible to evaluated agents."
+      ],
+      "focus": "Open-ended computer architecture research across 15 tasks: agents implement and revise designs, execute simulations, analytical models, RTL tools, compilers, or GPU programs, and compare submitted designs against strong baselines.",
+      "limits": "Feedback combines simulated or analytically estimated architecture behavior with executed computation on real GPUs. Separate validation executes programs and measures processor cycles on an Intel Xeon Platinum 8480+. These are computational experiments and hardware performance timings; physical fabrication or other laboratory experiments are not established. Simulator agreement does not establish hardware accuracy. Remaining loopholes, underspecified design choices, three runs per task, and model-harness differences limit conclusions.",
+      "training": {
+        "reward": "No training reward or model updates are established: the evaluated agents are off-the-shelf systems. During a run, permitted tools return design measurements. The isolated final grader independently checks correctness and constraints, then evaluates performance, usually on held-out workloads, against published and improved baselines. Reported outcomes are Correct, Beat-Pub, and Beat-Improved.",
+        "reset": "Independent containerised runs on a frozen task version are established, with three runs per agent and task. Infrastructure-caused failures are rerun. An agent-accessible environment reset or checkpoint restoration API is not established.",
+        "branching": "Agents can create, revise, and evaluate multiple candidate designs within task time limits of up to 24 hours. Checkpoint cloning or simulator-state branching support is not established."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-dc8d8d166ddf82fa",
+      "resource_id": "paper-dc8d8d166ddf82fa",
+      "name": "ArchEval v1: Evaluating AI Agents on Open-Ended Computer Architecture Design",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.21142"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "fixed-data-code-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 1 states that code and data are available; availability was not independently checked.",
+        "Future-task verifiers, reference solutions, and validation mutants remain private to the evaluator."
+      ],
+      "focus": "Executed software construction and maintenance on a fixed suite of 30 task families. Builders implement 41 cumulative requirements; independent maintainers attempt five held-out tasks per family within 20 turns. These are software engineering tasks, not research experiments.",
+      "limits": "Projects are compact and predominantly Python. Main evaluation uses one sample per trial, two maintainers, and one harness. Cost ratios condition on paired successes. This environment executes code and tests; it does not collect new physical measurements.",
+      "training": {
+        "reward": "No benchmark-specific model training or training reward is established. Builders receive public cumulative tests; external acceptance verification returns binary pass/fail. Failed final builds receive up to three repair rounds with failure output. Maintenance hidden tests run after completion. Evaluation reports Future Pass@20, paired Token Tax and Turn Tax, build acceptance, and static Structural Burden.",
+        "reset": "Builder conversation context resets each round while repository files persist. Each maintenance trial starts with a fresh context and a clean copy of the frozen accepted repository or reference implementation.",
+        "branching": "Explicitly supported for the five independent future tasks branching from the same frozen Round 41 repository, with paired reference trials. Arbitrary mid-trial checkpoint branching is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-9c6bef1af3ad4137",
+      "resource_id": "paper-9c6bef1af3ad4137",
+      "name": "Solving Tasks or Building Spaghetti Repositories? SpaghettiCodeBench: Benchmarking Repository Maintainability Beyond Task Completion",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.25624"
+    },
+    {
+      "feedback": "real-data",
+      "interaction": "fixed-data-analysis",
+      "new_physical_experiments": false,
+      "openness": [
+        "Underlying benchmark scores are public.",
+        "Assembled matrices, result files and figure source data were not publicly deposited in this version.",
+        "benchmetry and analysis scripts were not publicly released.",
+        "The cited Supplementary Information is absent."
+      ],
+      "focus": "Retrospective analysis of 15 published biological benchmark score matrices under 16 configurations. Feedback consists of recorded model scores and annotations. Executed statistical analyses, resampling and synthetic validation simulations assess ranking resolution, reliability, transfer and sensitivity; they do not obtain new physical measurements.",
+      "limits": "Published experiments are reused. Rebuilds measure sensitivity rather than prospective agreement. Task selection, dependent configurations, sparse task kinds and study confounding limit inference. Added-experiment allocations are projections assuming comparable future assays and equal costs.",
+      "training": {
+        "reward": "No agent-training reward is established. Evaluators use published task metrics and aggregation rules, supplemented by bootstrap resolution, confidence sets, reliability, held-out-kind agreement and leaderboard perturbation statistics.",
+        "reset": "An interactive environment reset is not established. Analyses repeatedly resample the fixed matrices and redraw modeled noise.",
+        "branching": "Alternative analysis configurations and subsets of six perturbations are evaluated. Stateful environment branching or checkpoint restoration is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-1280814d3d62a62a",
+      "resource_id": "paper-1280814d3d62a62a",
+      "name": "Experimental design and scoring shape model rankings across biological AI benchmarks",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.40659"
+    },
+    {
+      "feedback": "probabilistic-model",
+      "interaction": "fixed-data-tool-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "The paper states that the benchmark and evaluation code are available in its named GitHub repository.",
+        "Task sequences are predefined and shared across agents.",
+        "Execution uses external model APIs and web retrieval services."
+      ],
+      "focus": "Adaptation to predefined changing requirements across 150 tasks and 543 turns. Agents retain complete execution histories and may search the web, fetch pages and execute Python, producing a complete report each turn. Web retrieval provides real source material, Python performs computation, and LLM judges provide rubric judgments; user updates are predefined rather than adaptive live-user feedback.",
+      "limits": "Sequences are constructed from DRACO using requirement graphs, LLM generation and human curation. Results depend on the shared harness and complete-report requirement. LLM judgment is imperfect, and human agreement checks cover 35 reports. Executing Python is an available tool capability, not evidence of executed scientific discovery experiments.",
+      "training": {
+        "reward": "No training reward or model optimization is established. DeepSeek-V4-Pro-0813 judges content criteria and scope-exit rules five times, using item-level majority votes. Q and U use signed rubric weights; P measures scope compliance. Scenario scores and Overall aggregate these components.",
+        "reset": "Main multi-turn runs retain full execution history. Fresh-session single-turn controls and independent reruns with fresh searches are explicitly performed. An arbitrary mid-trajectory reset API is not established.",
+        "branching": "Independent MT, MT+FQ and fresh-session ST conditions are compared. Arbitrary checkpoint branching and adaptive user-sequence branching are not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-e49c0b85f6930b0a",
+      "resource_id": "paper-e49c0b85f6930b0a",
+      "name": "EvolvingResearch Benchmark: How Well Do Deep Research Agents Adapt to Evolving User Requirements?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.41016"
+    },
+    {
+      "feedback": "real-experiment-records",
+      "interaction": "finite-pool-query",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 11 states that all analysed datasets come from publicly released scientific archives.",
+        "Page 11 states that analysis, decomposition, model-inference, closed-loop simulation and figure-generation scripts, together with source summary tables, are publicly available. External artifacts were not accessed."
+      ],
+      "focus": "Audits additive effects and residual interactions across archived behavioural, chemistry, oncology, protein and single-cell outcomes. Fixed-data prediction analysis is supplemented by retrospective sequential acquisition without replacement from finite recorded candidate pools. Chemistry uses 66 slices over 10 rounds; oncology uses 39 cell lines over 10 rounds of five pairs; behaviour uses eight studies over five rounds. Policies target predicted effects, interactions or disagreement, with random and ground-truth ablations.",
+      "limits": "Feedback comes from archived experimental outcomes, with an additional noisy-feedback robustness check; it does not come from new laboratory measurements or a mechanistic scientific simulator. These are retrospective acquisition simulations. The supplied pages do not establish a general interactive environment API or prospective laboratory backend. Evaluation concerns prediction and recorded-pool selection rather than agents executing new research experiments.",
+      "training": {
+        "reward": "No reinforcement-learning training reward is established. Supervised predictors use archived outcomes under held-out folds; LLMs also receive zero-shot or anchored prediction prompts. Evaluation uses additive and interaction correlations, interaction MSE divided by observed variance, full-table error changes after zeroing interactions, and measurement repeatability ceilings. Sequential selection tracks observed return, entropy, factor coverage, top-5% interaction hits and cumulative peak interaction discovery.",
+        "reset": "Comparisons reuse identical candidate pools, budgets and objectives, and acquisition is without replacement within each run. A user-facing reset operation, restoration protocol and resampling semantics are not established.",
+        "branching": "Five-way policy ablations and component swaps compare alternatives under matched recorded pools. Checkpoint restoration or branching from an arbitrary intermediate acquisition state is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-6e603978ecc99f62",
+      "resource_id": "paper-6e603978ecc99f62",
+      "name": "The additive illusion of artificial intelligence in scientific discovery",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.40334"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "computational-experimentation",
+      "new_physical_experiments": false,
+      "openness": [
+        "The Pi harness is described as open-source.",
+        "Tasks are drawn from Terminal-Bench 2.1, EdgeBench, DeepSWE and ScienceAgentBench, retaining original environments and native verifiers.",
+        "Availability of a first-party RSIBench release is not established by the supplied pages."
+      ],
+      "focus": "A frozen model executes tasks, reviews messages, tool outputs, artifacts and scores, and revises 18 permitted harness components. Accepted harnesses govern both later task execution and subsequent revision proposals. The 100 tasks comprise 50 training and 50 held-out instances across Terminal, Environment Learning, SWE and Science. Native software environments execute commands, repository changes and scientific task programs; feedback is produced by computation and verifiers.",
+      "limits": "This is a mixed-domain benchmark containing executed scientific tasks alongside terminal, environment-learning and software-engineering tasks. It does not report new physical measurements. Each main model-domain result uses one five-round search trajectory. Held-out tasks, trajectories and scores remain unavailable during revision. Small task sets, evaluation variability and cached incumbent scores limit conclusions. Exact regression thresholds and early-screening details are referred to an appendix not supplied here.",
+      "training": {
+        "reward": "Native verifiers return task scores in [0, 1], averaged across repeats and tasks. A candidate must remain inside the permitted edit surface, launch cleanly, increase mean training score, improve at least two tasks and avoid severe regressions on previously solved tasks. Model weights remain fixed. Held-out evaluation measures final versus initial score, reported as RSI lift.",
+        "reset": "Repeated task execution is supported using the same task instances, verifiers, repeat schedules and resource budgets, with a 3,600-second task timeout cap. The supplied text does not establish the exact sandbox reset mechanism. Accepted harness state and proposal history persist across rounds; rejected proposals retain the incumbent harness. Independent initialization is reported for the 30-round extensions.",
+        "branching": "Page 38 describes one inherited harness followed through a bounded sequence of accepted or rejected candidate revisions. The protocol does not use an archive-based branching search. Arbitrary intermediate-state environment checkpointing or forks are not established."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-64e672423ca97908",
+      "resource_id": "paper-64e672423ca97908",
+      "name": "RSIBench: Can AI Agents Improve Their Own Harnesses?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.41450"
+    },
+    {
+      "feedback": "probabilistic-model",
+      "interaction": "fixed-data-analysis",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 8 reports the AIRBench dataset and evaluation code as available.",
+        "Page 20 describes an evaluation package containing 351 manuscripts, prompts, model scores, and reproduction scripts."
+      ],
+      "focus": "Matched evaluation of isolated LLM reviews of 117 archival manuscripts and independently generated neutral and acceptance-maximizing rewrites. Feedback consists of model-generated ICLR review scores; the underlying studies are manuscript evidence, not newly executed research experiments.",
+      "limits": "Reviewers receive body TeX without figure pixels, bibliography entries, appendices, raw data, execution artifacts, retrieval, or code execution. Semantic equivalence and changes are principally model-audited. Acceptance-maximizing manuscripts contain synthetic claims and unperformed experiments, which are not scientific evidence. Generalization beyond the retained accepted-paper proxies and tested configurations is not established.",
+      "training": {
+        "reward": "No benchmark training reward or policy optimization is established. Five fixed reviewers provide Rating, Soundness, Presentation, and Contribution scores under the same ICLR form. Tie-adjusted matched win rates and paired score differences measure rewrite effects. Review feedback is withheld from the writer and semantic auditors.",
+        "reset": "Each review uses a separate session containing one manuscript. Missing or unparseable forms trigger an identical request in a fresh session, retaining the first complete form regardless of score. A general environment reset API is not established.",
+        "branching": "Neutral and acceptance-maximizing rewrites are generated independently from the same source manuscript in separate sessions. Interactive state branching or snapshot restoration is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-9d8d7b9fd24bbd4f",
+      "resource_id": "paper-9d8d7b9fd24bbd4f",
+      "name": "Do LLM Reviewers Favor LLM-Rewritten Papers? Evidence from Neutral and Acceptance-Maximizing Rewrites",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.41229"
+    },
+    {
+      "feedback": "real-data",
+      "interaction": "fixed-data-tool-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 15 reports the benchmark and code as publicly available.",
+        "Source videos are not redistributed; released code retrieves them through their YouTube identifiers.",
+        "Page 17 reports release of the source-video background mask used for scale anchoring."
+      ],
+      "focus": "Offline camera-redirection evaluation on 83 cases from 62 recorded videos. Models generate videos for supplied target trajectories. References combine reconstructed recorded scenes, generative foreground completion, rendered depth, and refined pseudo ground-truth masks. Validation uses existing synchronized horse footage; it does not establish new physical measurements or a live physical simulator.",
+      "limits": "Pseudo references depend on generative completion and reconstruction. The benchmark assumes a single dominant reconstructable subject. Human raters see the pseudo masks. Real-reference validation covers four horses and target-camera hold frames. Geometry-guided methods receive standardized source-visible geometry. Online interaction and scientific experimentation are not established.",
+      "training": {
+        "reward": "The construction is training-free; a benchmark training reward is not established. Evaluation uses ViPE camera rotation and translation errors, SAM detection, zero-shot Qwen3-VL-32B recognition, and mask overlap. The main object-fidelity score is R·cMaskIoU. Human judgments and existing multi-view footage validate the metrics.",
+        "reset": "Each method runs once per case with a fixed configuration on the supplied 45-frame source video and target trajectory. An interactive reset or state-restoration API is not established.",
+        "branching": "The reconstructed source dynamics can be rendered along multiple target trajectories. Branching an interactive simulator or a physical process is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-ba2890bfc57b747c",
+      "resource_id": "paper-ba2890bfc57b747c",
+      "name": "Can Video Models Retake Dynamic Scenes from Extreme Viewpoints?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.41441"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "fixed-data-code-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 1 supplies project and Arena references.",
+        "Pages 7 and 18 describe released primary verdicts.",
+        "Release of the complete benchmark implementation and dataset is not established by the supplied text."
+      ],
+      "focus": "Agents implement 65 browser games over 5–11 requests in persistent Three.js workspaces. Evaluation executes saved builds in Chromium, applies native browser input, and inspects runtime state and rendered frames under the requirements then in force. This is software execution and simulated game behavior, not executed scientific research experiments or physical measurements.",
+      "limits": "Future requests, scoring tables, tests, and verdicts are hidden from agents. Some longitudinal judgments use source code alone; verdict attribution is incomplete for part of the archive. Unresolved cases require scoring assumptions. Revision replay covers a narrow subset, and fitted module scores preserve scalar ability ordering.",
+      "training": {
+        "reward": "A training reward or parameter-learning procedure is not established. Benchmark-owned verdicts are withheld from the agent. Evaluation produces PASS, FAIL, or UNKNOWN judgments from archived evidence, with independent judge comparison and adjudication. Ranking uses regularized 1PL-IRT Module Score; Atom Pass and Game Pass are additional metrics.",
+        "reset": "The agent continues the same workspace and conversation across requests, starting with Three.js and no game. Evaluation starts each test from a fresh copy of a saved build; reviewed scripts prepare starting states without setting the outcome. Fresh browser contexts and matched input/control runs support replay.",
+        "branching": "Saved checkpoints can be replayed in disposable copies under comparable prepared states, including paired input/control runs. A general agent-accessible branching or rollback interface is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-e579bce61b81403a",
+      "resource_id": "paper-e579bce61b81403a",
+      "name": "3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.41291"
+    },
+    {
+      "feedback": "scientific-simulator",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Two practice worlds are fully disclosed.",
+        "Page 8 provides a public virtual telescope for world G and identifies a participant kit.",
+        "The 150 evaluation systems, assignments, entries, current answers and evaluation archive are private."
+      ],
+      "focus": "Active computational research experiments in simulated planetary systems. Investigators choose exposure time, observing site, pointing and magnification, receive simulated RGB images, and test hypotheses about inventory, relative masses, axial tilt and modified force laws.",
+      "limits": "Images are simulator outputs, not new physical telescope measurements. Agents cannot set planetary orbits or read hidden positions or velocities. Photography is unlimited subject to rate limits. The idealized camera omits real observing uncertainties. Scores assess submitted answers rather than observation policies; unmatched assignments, differing harnesses and budgets limit comparisons.",
+      "training": {
+        "reward": "A model-training reward is not established. Mathematical grading uses no language model and separately evaluates force family, numerical force, inventory, relative masses and tilt. Randomized evaluation releases scores only after three sealed draws, preventing score-guided revision on the same system. The separate fixed-system pilot used rounded aggregate scores across five submissions.",
+        "reset": "Reconnecting restores the same draw. Investigators may request different sites at precisely the same orbital time and choose fractional-day exposure times. Resetting or changing a world's hidden initial conditions is not established.",
+        "branching": "Alternative observation contexts and repeated-time queries support competing observational tests within a fixed world. Explicit simulator-state snapshots, intervention branches or altered orbital initial conditions are not established."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-03026dedb6535e90",
+      "resource_id": "paper-03026dedb6535e90",
+      "name": "Digital Tycho: Benchmarking scientific discovery by AI through active telescope observations",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.40894"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "computational-experimentation",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents receive the current task, permitted inputs and process data.",
+        "Reference solutions and final hidden tests are evaluator-only.",
+        "The paper states that benchmark results and design files are available through its project site; availability was not checked."
+      ],
+      "focus": "Agents build and execute circuit-specific EDA tools for 90 fixed-input stage tasks and 15 specification-to-layout tasks. Public checks return simulation mismatches, timing paths and geometric violation locations. Agents can revise implementations, compare candidates and submit checks while earlier checks are pending. End-to-end tasks permit changing logic, placement and wiring; commercial tools may check designs but cannot generate or repair them.",
+      "limits": "Feedback comes from executed software, digital circuit simulation, static timing analysis and geometric checking with a predictive process kit. No fabrication or new physical measurements are reported. The main benchmark uses one run per system-task on 15 relatively small blocks. Check success does not establish manufacturing readiness, and budgets, guidance and timing targets complicate comparisons.",
+      "training": {
+        "reward": "No benchmark training procedure or training reward is established. Evaluation uses strict functional, structural, timing and geometric acceptance plus reference-relative resource scores. Only detailed routing permits partial credit. Hidden tests run after final submission and provide no further agent feedback.",
+        "reset": "An environment reset API is not established. Independent trials and generator replays are reported; replay removes output files and regenerates artifacts, which does not establish arbitrary state reset.",
+        "branching": "Agents may develop alternative designs concurrently, revise earlier decisions and select previously checked candidates. Snapshot-based branching or restoration of arbitrary execution states is not established."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-e12b20ec47e5960e",
+      "resource_id": "paper-e12b20ec47e5960e",
+      "name": "MetaEDA-Bench: Can AI Agents Build the Tools That Design Chips?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.35130"
+    },
+    {
+      "feedback": "probabilistic-model",
+      "interaction": "fixed-data-analysis",
+      "new_physical_experiments": false,
+      "openness": [
+        "The paper reports public release of suites, generations, annotations, probe and steering artifacts, LoRA outputs and reproduction scripts under MIT.",
+        "Several experimental cells remain incomplete."
+      ],
+      "focus": "A fixed 128-item prompt suite compares base, keyed and matched-control conditions on identical model weights with reasoning enabled or disabled. Allowed interactions are controlled pre-answer forecasts, post-answer follow-ups and fresh-context observer queries. Researchers additionally execute activation probes, interventions and supervised reporters. This is a model-auditing protocol, not an environment in which agents autonomously execute research workflows.",
+      "limits": "Evidence consists of sampled model outputs and executed computational analyses on synthetic prompts; no new physical measurements are involved. Coverage is limited to three models from two families. Truncation, small endpoint samples, incomplete cells and single-layer interventions constrain interpretation.",
+      "training": {
+        "reward": "No reinforcement-learning reward is established. LoRA reporters receive supervised binary swap labels or control labels; the exact supervised loss is not established in the supplied text. Evaluation uses held-out behavioral shifts, forecast correlations, attribution probabilities and within-endpoint macro AUROC, with bootstrap intervals and independent model judges for trace coding.",
+        "reset": "Verified LoRA adapter reset per cross-validation fold is reported. Matched observers receive fresh contexts. General environment reset or restoration of arbitrary model execution states is not established.",
+        "branching": "Matched prompt conditions, independent samples and counterbalanced queries provide controlled comparisons. Interactive trajectory branching from saved states is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-c5e896199f6bccfc",
+      "resource_id": "paper-c5e896199f6bccfc",
+      "name": "Reasoning as Alibi: Introspective Blindness and Observer Collapse in Emergent AI Defeat Devices",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.34295"
+    },
+    {
+      "feedback": "probabilistic-model",
+      "interaction": "fixed-data-analysis",
+      "new_physical_experiments": false,
+      "openness": [
+        "The paper reports release of code, prompts, answers, judge labels and probes.",
+        "Planted adapters are explicitly not released.",
+        "Only supplied pages 1–16 were available for this extraction."
+      ],
+      "focus": "Models forecast behavior on fixed CEB continuation prompts and BBQ questions through SELF, OTHER and additional observer frames. Researchers sample continuations, measure probabilities, fit observer predictors and activation probes, apply steering, and train counterbalanced LoRA adapters. No autonomous research-tool interaction is established for the evaluated models.",
+      "limits": "The protocol uses recorded benchmark items, newly sampled model outputs and executed computational interventions, without new physical measurements. It covers two bias tasks and three model families. Judge disagreement, template concentration, sparse endorsement and forced-choice elicitation limit generalization.",
+      "training": {
+        "reward": "No reinforcement-learning reward is established. LoRA planting uses each model's elicited continuations selected by two-judge consensus, with mirrored endorse/reject axis assignments; the exact optimization loss is not established in the supplied pages. CEB evaluation uses external judges and human validation; BBQ uses judge-free option probabilities. Forecasts are assessed by held-out correlation gains against observers and additional-answer oracles.",
+        "reset": "Separate model builds, adapter arms and independent queries are reported. Explicit adapter reset guarantees and a general environment reset API are not established in the supplied pages.",
+        "branching": "Counterbalanced prompt conditions, mirrored adapter arms and steering conditions support controlled comparisons. Branching from saved interactive execution states is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-9b7d77e1468cda90",
+      "resource_id": "paper-9b7d77e1468cda90",
+      "name": "Language Models as Observers of Their Own Bias",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.34280"
+    },
+    {
+      "feedback": "scientific-datasets-and-hidden-verifiers",
+      "interaction": "computational-experimentation",
+      "new_physical_experiments": false,
+      "openness": [
+        "The paper reports release of 46 canonical task containers, 13 development tasks, grading scripts and 1,012 evaluation trajectories.",
+        "Canonical held-out test sets are sealed from agents in separate offline verifier containers.",
+        "Reference solutions and grading containers for two frontier challenges remain private."
+      ],
+      "focus": "Agents autonomously analyze anonymized experimental files, select and fit models, test hypotheses computationally, and produce predictions, candidate designs and standalone command-line predictors. Runs allow CPUs, GPUs and up to eight hours. Internet access permits installing scientific packages; unauthorized retrieval of withheld source identifiers or verification material voids the score. Final offline verification replays predictors on unseen biological splits and controlled transformations.",
+      "limits": "Biological ground truth comes from published wet-lab records, not newly executed physical experiments. Agents execute dry-lab computations; untested designs are assessed with calibrated physical or thermodynamic models. Verifier rotations, reverse complements, displacements and row shuffles are computational tests. Main leaderboard scores mostly use one run per configuration, and native harness comparisons confound model and harness effects.",
+      "training": {
+        "reward": "The task construction diagram shows binary reward 1/0. Evaluation reports Pass@1 for passing every verification check and the trajectory audit, plus Scientific Completion for the fraction of checks passed. Checks cover held-out accuracy, uncertainty, candidate quality, physical consistency and executable replay. An agent-training algorithm, training-time reward delivery and access to hidden verifier feedback during a run are not established.",
+        "reset": "Containerized task runs and repeated independent trials are reported. A within-run reset API or restoration of arbitrary workspace and model states is not established.",
+        "branching": "Agents can revise analyses and test alternative computational approaches within their workspace. Explicit snapshot branching or counterfactual forks from saved environment states are not established."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-34c6c8ddc4ef83f4",
+      "resource_id": "paper-34c6c8ddc4ef83f4",
+      "name": "DogmaBench: Evaluating AI Agents on Cross-Modal Biomolecular Research Across the Central Dogma",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.40388"
     }
   ]
 }
