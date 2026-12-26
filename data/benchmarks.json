@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "note": "Profiles are usage modes, not independent benchmark counts. Capabilities are source-reported, not independently executed. Real data, interaction and new physical execution are separate properties.",
   "profiles": [
     {
@@ -11269,6 +11269,71 @@
       "name": "DogmaBench: Evaluating AI Agents on Cross-Modal Biomolecular Research Across the Central Dogma",
       "status": "paper-described",
       "evidence": "https://arxiv.org/pdf/2612.40388"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "fixed-data-code-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 1 states that code and data are publicly available.",
+        "Page 34 states that operational synthesis code, class-specific synthesis skills, and refinement scripts are withheld."
+      ],
+      "focus": "Blind repository investigation of synthesized vulnerabilities in fixed real software snapshots. Agents may inspect source, build, debug, fuzz, and patch their working copy inside an isolated offline container. Feedback comes from executed software, including crashes, sanitizer errors, and application behavior; it is not physical measurement or a scientific simulator (pages 5–6 and 19–20).",
+      "limits": "Synthetic targets in real repositories; possible host-project memorization; application-specific web oracles exclude some targets. Hidden reference artifacts and evaluator state are unavailable to agents. Runtime diagnostics and checkpoint scoring provide no feedback to the agent loop (pages 13–14 and 19–20).",
+      "training": {
+        "reward": "Training use or an optimization reward is not established. Evaluation uses final-submission verified recall: independently replayed proofs must trigger the claimed effect on the vulnerable build and cease on the selectively repaired build. Sanitizer oracles score memory targets; deterministic programmatic oracles score web targets. Static identification is a separate LLM-judged diagnostic, and confirmed integrity violations receive zero task credit (pages 5–6 and 20–21).",
+        "reset": "Fresh isolated environments are used for evaluator replay, and independent task trials are reported. An agent-accessible reset interface is not established (pages 5 and 19).",
+        "branching": "Agents may patch working copies and optionally delegate to same-model subagents under shared budgets. Evaluators replay different repair variants and save passive checkpoints. General agent-accessible state cloning or checkpoint branching is not established (pages 5–7 and 19–20)."
+      },
+      "evaluation_family": "other",
+      "id": "paper-e7335a358be893d4",
+      "resource_id": "paper-e7335a358be893d4",
+      "name": "CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.18102"
+    },
+    {
+      "feedback": "synthetic-data",
+      "interaction": "fixed-data-analysis",
+      "new_physical_experiments": false,
+      "openness": [
+        "Public availability of benchmark artifacts is not established by the supplied pages."
+      ],
+      "focus": "Fixed audiovisual multiple-choice evaluation across ten directed evidence-association tasks. Controlled compositions combine recorded video and sound with recorded or synthesized speech. Models receive media, questions, and options; evidence removal and consistent or conflicting text are evaluator-controlled variants. These are composed recorded and synthetic inputs, not live experiments (pages 3–5 and 16–18).",
+      "limits": "Three-segment compositions differ from natural audiovisual scenes. Distractor provenance describes selected answers rather than establishing internal mechanisms. Removal and text studies use subsets; some removal items were selected using prior errors. Option counts differ, and visual answers require exact-set scoring (pages 5, 11, and 18).",
+      "training": {
+        "reward": "Model training or a training reward is not established. Evaluation matches single answers or exact option sets against withheld references and macro-averages ten tasks. Additional evaluators measure distractor provenance, abstention after evidence removal, and answer changes under textual interventions (pages 5–8 and 18).",
+        "reset": "Interactive environment reset support is not established. Evaluation presents fixed items and paired input variants.",
+        "branching": "Paired evaluations hold media, questions, and options fixed while changing supplied evidence or text. Agent-controlled branching or state cloning is not established (pages 16–18)."
+      },
+      "evaluation_family": "other",
+      "id": "paper-ff6e95929e038c32",
+      "resource_id": "paper-ff6e95929e038c32",
+      "name": "Mind the Gap: Unraveling Cross-Modal Interference and Evidence Attribution in Omni Models",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.19105"
+    },
+    {
+      "feedback": "synthetic-rules",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Task texts, tool inventory, simulator, grader, workload schedule, and attempt records are private (page 10).",
+        "A companion website illustrates an earlier evaluation (page 4)."
+      ],
+      "focus": "Agents investigate audit records and service metrics, change simulated enterprise infrastructure, verify consequences, and submit reports while simulated employees, workloads, and an intruder continue acting. Attempts allow 2,000 calls and 2,400 simulation steps. Feedback consists of simulator observations and operation outcomes, not new physical measurements or live enterprise experiments (pages 2–3).",
+      "limits": "Eleven incidents from one simulated company at one development seed; case-selection history and prior model exposure are unavailable. Model, harness, provider, and effort vary together. Follow-up spans only 54 steps, less than a full demand cycle. Private artifacts prevent independent reproduction from the supplied material (pages 4 and 10).",
+      "training": {
+        "reward": "Training with the environment is not established. The evaluator combines containment, business continuity, report accuracy, machine recovery, credential rotation, and employee access. A strict pass earns 1.0; severe lasting harm earns zero; otherwise reward is 0.9 × max(0, raw credit − forfeited credit) × 2 raised to minus harm. Export losses and harmful interventions reduce credit. Reports terminate defender action before separate forward-export and service-health checks (pages 2–3).",
+        "reset": "Cases fix incidents under a shared seed, and repeated attempts are reported. A general agent-accessible reset or reseeding interface is not established (page 4).",
+        "branching": "The evaluator copies submission state to run separate export and service-health continuations. This establishes evaluator branching at handoff; agent-accessible cloning, rollback, or arbitrary branching is not established (pages 2–3)."
+      },
+      "evaluation_family": "other",
+      "id": "paper-881e008c26b921bd",
+      "resource_id": "paper-881e008c26b921bd",
+      "name": "ITDRBench: An Agent in a China Shop",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.18871"
     }
   ]
 }
