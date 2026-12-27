@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://awesome.re"><img src="https://awesome.re/badge.svg" alt="Awesome"></a>
-  <a href="#contents"><img src="https://img.shields.io/badge/works-2245-2563eb?style=flat-square" alt="2245 curated works"></a>
+  <a href="#contents"><img src="https://img.shields.io/badge/works-2246-2563eb?style=flat-square" alt="2246 curated works"></a>
   <a href="docs/benchmarks.md"><img src="https://img.shields.io/badge/environment_profiles-499-0f766e?style=flat-square" alt="499 environment profiles"></a>
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/contributions-welcome-7c3aed?style=flat-square" alt="Contributions welcome"></a>
 </p>
@@ -20,7 +20,7 @@
   <a href="https://owd-ai.github.io/awesome-open-world-discovery/">Research observatory ↗</a> · <a href="#what-is-owd">What is OWD?</a> · <a href="#why-owd">Why this focus?</a> · <a href="#updates">Latest papers</a> · <a href="#contents">Browse the list</a> · <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 
-<p align="center"><sub>Literature checked through 2026-12-26 · Papers, author blogs, code, and benchmarks</sub></p>
+<p align="center"><sub>Literature checked through 2026-12-27 · Papers, author blogs, code, and benchmarks</sub></p>
 
 <a id="what-is-owd"></a>
 
@@ -54,7 +54,7 @@ Discovery involves deciding what to investigate, gathering evidence, testing exp
 
 **[Explore the research observatory →](https://owd-ai.github.io/awesome-open-world-discovery/#updates)**
 
-The latest 10 source-checked papers from our daily monitor · Updated 2026-12-26.
+The latest 10 source-checked papers from our daily monitor · Updated 2026-12-27.
 
 Visit the website for summaries, figures, today's updates, and the full research library.
 
@@ -82,7 +82,7 @@ Visit the website for summaries, figures, today's updates, and the full research
 | 🔬 [Discovery Reasoning](#sci_methods) | How should agents formulate and test hypotheses? | 158 |
 | 🧠 [Discovery Training](#learning) | How can we train agents to discover? | 402 |
 | 🔄 [Continual Discovery](#adaptation) | How can agents learn from ongoing investigations? | 258 |
-| 🛠️ [Discovery Systems](#systems) | How can we build reliable discovery systems? | 400 |
+| 🛠️ [Discovery Systems](#systems) | How can we build reliable discovery systems? | 401 |
 | 🌱 [Open-Ended Discovery](#open_ended) | How can agents expand the scope of discovery? | 160 |
 | 📊 [Discovery Evaluation](#benchmarks) | How can we measure progress in discovery? | 490 |
 
@@ -3237,6 +3237,8 @@ ing
   Rui Gong et al. · Nanyang Technological University; University of Hong Kong; Ropedia
 - <a id="paper-0d4a2734f210132f"></a>**SAFARI: Target-Adaptive Search over Functional Regions for Zero-Shot Object Navigation** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.18237)* · [Paper](https://arxiv.org/abs/2612.18237) · [Project](https://kaibooo.github.io/SAFARI/) · [Code](https://github.com/Kaibooo/SAFARI)<br>
   Kaibo Jin et al. · Fujian Key Laboratory of Urban Intelligent Sensing and Computing, Xiamen University; Key Laboratory of Multimedia Trusted Perception and Efficient Computing, Ministry of Education of China, Xiamen University; Sun Yat-sen University
+- <a id="paper-351c15171009ca14"></a>**Safe Automated Research** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.39815)* · [Paper](https://arxiv.org/abs/2612.39815) · [Code](https://github.com/ucl-dark/llm_debate)<br>
+  Akbir Khan · University College London
 - <a id="paper-f691d999be35409f"></a>**SafeJev: Toward Scalable Monitoring through Question-Conditioned Activation Monitoring** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.37326)* · [Paper](https://arxiv.org/abs/2612.37326)<br>
   Hongjian Zhou et al. · University of Oxford; Stanford University; University College London; +1 institutions
 - <a id="paper-860ec0082f12d4c9"></a>**Sage-Med-Harness: Scaling Medical Agents with a Co-Evolving Component Ecosystem** · *[arXiv 2026 (preprint)](https://arxiv.org/abs/2612.02356)* · [Paper](https://arxiv.org/abs/2612.02356) · [Code](https://github.com/uni-medical/Sage-Med-Harness) · [Project](https://uni-medical.github.io/sage-med-harness-homepage)<br>

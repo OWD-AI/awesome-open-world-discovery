@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "scope": "Targeted review of downloaded full texts: author/affiliation front matter and specified body, results, discussion or technical sections. Page references identify consulted PDF pages, including selected passages; this is not a claim of exhaustive line-by-line reading or independent reproduction. Downloads alone never establish review completion.",
   "reviews": {
     "f04": {
@@ -72449,6 +72449,39 @@
           1,
           6,
           20
+        ]
+      }
+    },
+    "paper-351c15171009ca14": {
+      "institutions": [
+        "University College London"
+      ],
+      "consulted_pdf_pages": [
+        1,
+        70,
+        85,
+        101,
+        147
+      ],
+      "sections": [
+        "Author and affiliation front matter",
+        "Targeted method, evaluation and limitations passages"
+      ],
+      "method": "SHAPER uses memory and batch-processing mechanisms to influence other agents' learning trajectories. Debate assigns expert models opposing answers, lets them exchange arguments over multiple rounds, and asks human or model judges without source-text access to select the correct answer; verified quotations ground the evidence. Adaptive control combines task-level micro-protocols with deployment-level macro-protocols that use historical behavior to adjust the safety-usefulness trade-off. Comparisons include opponent-shaping baselines, consultancy and naive judges, and trusted monitoring of untrusted programming outputs.",
+      "evidence": "The thesis reports SHAPER scoring 22.44 versus 15.49 for MFOS in IPD in the Matrix, with co-player rewards increasing by 300%. Its synthesis reports 88% human-judge accuracy with debate versus 67% with single-expert consultancy. Adaptive monitoring reportedly reduces harmful outputs by 80% while retaining 98% of capability in the evaluated programming setting. A substantive negative result is that inference-time debate generally underperforms the best single-model baseline when debaters and judges have symmetric information and capabilities.",
+      "discovery_use": "The thesis contributes multi-agent oversight mechanisms explicitly intended for automated researchers. Its concrete connection to discovery is verifying outputs beyond a judge's direct knowledge and maintaining trustworthy autonomous work. The experiments support component mechanisms; they do not establish end-to-end autonomous scientific discovery.",
+      "limits": "This is a targeted review of the supplied sections, not exhaustive reading of the 261-page thesis or independent reproduction. Debate experiments primarily test information asymmetry on short-story comprehension, rather than a reasoning-capability gap or novel scientific research. They depend on verifiable evidence and use RLHF-trained models; effectiveness against deceptive models remains uncertain. Control experiments involve roughly fifty-line programs, reference samples of benign and malicious outputs, and a memoryless untrusted model. Distribution shifts, correlated tasks, larger capability gaps, theoretical research, and coordinated researcher teams remain unresolved. The attached visuals contain a cover and figure-list captions, so underlying plots, axes, uncertainty, and numerical comparisons were not visually verified. The retained code release belongs to the Chapter 4 publication; the supplied Pax and control-evaluations links identify cited infrastructure rather than thesis-specific releases.",
+      "classification_review": {
+        "date": "2026-12-27",
+        "category": "systems",
+        "rationale": "The thesis contributes multi-agent oversight mechanisms explicitly intended for automated researchers. Its concrete connection to discovery is verifying outputs beyond a judge's direct knowledge and maintaining trustworthy autonomous work. The experiments support component mechanisms; they do not establish end-to-end autonomous scientific discovery.",
+        "pdf_sha256": "0b2c5138c382464755d5fda9044f0a80fa6819648666f9986d80b165dee1d507",
+        "evidence_pages": [
+          1,
+          70,
+          85,
+          101,
+          147
         ]
       }
     }
