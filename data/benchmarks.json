@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "note": "Profiles are usage modes, not independent benchmark counts. Capabilities are source-reported, not independently executed. Real data, interaction and new physical execution are separate properties.",
   "profiles": [
     {
@@ -11334,6 +11334,51 @@
       "name": "ITDRBench: An Agent in a China Shop",
       "status": "paper-described",
       "evidence": "https://arxiv.org/pdf/2612.18871"
+    },
+    {
+      "feedback": "scientific-datasets-and-hidden-verifiers",
+      "interaction": "fixed-data-code-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 1 lists code at https://github.com/yixuantt/BenchSage.",
+        "Page 19 describes offline task environments with bundled public datasets and protected grading materials."
+      ],
+      "focus": "Constructs and evaluates executable Coding and Scientific Discovery benchmarks. Scientific Discovery agents receive research questions, data dictionaries, and read-only public dataset tables in offline Python environments. They explore the supplied data, run analyses, and submit numerical findings, modeling scripts, predictions, or structured conclusions. Tool execution provides observations during solving; deterministic Python graders compare submissions with reference analyses, tolerance intervals, matching modeling specifications, and held-out predictions. These are executed computational research analyses of existing recorded data, without new physical measurements or an interactive scientific simulator (pages 3, 5 and 19).",
+      "limits": "Evaluation covers two domains using 20 tasks per constructed suite and 14 solver models. An LLM audit reports 77.3% overall validity and 67.9% outcome validity for Scientific Discovery, so grader correctness remains incomplete (pages 5 and 8). Public observational datasets do not establish live experimental access. Access to arbitrary new data collection, physical instruments, or simulator interventions is not established.",
+      "training": {
+        "reward": "No solver-training procedure or training reward is established. Evaluation returns a task score from the submitted output or environment state; page 20 defines scores as the fraction of grading checks passed. Scientific Discovery uses deterministic reference-based Python graders, while Coding uses hidden task-specific and regression tests. The separate benchmark-validity audit uses an LLM checklist evaluator (pages 3, 8, 19–21).",
+        "reset": "Initial software environments, offline containers, pinned repository states, and independent verification on clean copies are described. The audit checklist requires workspace cleanup and reset before each task run, but complete compliance and a solver-accessible reset operation are not established (pages 5, 19 and 22).",
+        "branching": "Snapshot restoration, cloning intermediate solver states, and counterfactual trajectory branching are not established. Testing clean benchmark copies and alternative submissions is described, but does not establish branching during a solver episode."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-93f082591e174e4a",
+      "resource_id": "paper-93f082591e174e4a",
+      "name": "BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.40707"
+    },
+    {
+      "feedback": "real-data",
+      "interaction": "offline-data",
+      "new_physical_experiments": false,
+      "openness": [
+        "History construction supports configurable profiles, history length, routine strength, and deviation rate.",
+        "Public availability of first-party benchmark code and data is not established in the supplied pages.",
+        "The authors state that source videos are not redistributed."
+      ],
+      "focus": "Memory evaluation over prerecorded egocentric clips composed into five 28-day histories. Observations are silent video at 1 fps with synthetic schedule timestamps. Online methods update memory causally and answer questions at designated timestamps; offline methods select evidence after receiving a question, using only preceding observations. Answers do not change the recorded history. This evaluates analysis of recorded data, rather than agent-executed research experiments or new physical measurements.",
+      "limits": "Histories combine existing recordings and generally do not preserve one wearer, companions, or objects across days. Coverage skips periods without video and questions cover four extracted fields. Model-generated labels can retain errors after verification. Profile and routine/deviation settings are confounded. Per-answer feedback exposed to the evaluated method is not established.",
+      "training": {
+        "reward": "A benchmark-specific training reward is not established. Answers are computed by rules over structured episode descriptions and checked automatically and by humans. The main evaluator measures four-option accuracy averaged across four rotations of answer positions. Diagnostic day descriptions are judged by Claude Sonnet 5.5 for activity recall and precision. Existing trained memory models are evaluated, but their training objectives are not established here.",
+        "reset": "An environment reset API is not established. Evaluation repeats recorded histories across runs; streaming memory persists across question timestamps within a history.",
+        "branching": "Interactive branching from a saved environment state is not established. Configurable history generation creates alternative schedules, and diagnostic analyses save memory states and ask questions again at later checkpoints; neither establishes action-dependent environment branching."
+      },
+      "evaluation_family": "other",
+      "id": "paper-46cc73c0bc396e6e",
+      "resource_id": "paper-46cc73c0bc396e6e",
+      "name": "Towards Everyday Egocentric Assistants: Benchmarking Memory Across Recurring Daily Experiences",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.32646"
     }
   ]
 }

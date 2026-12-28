@@ -2,7 +2,7 @@
 
 [← Main list](../README.md) · [Structured profiles](../data/benchmarks.json)
 
-**499 usage profiles** · Updated **2026-12-27**
+**501 usage profiles** · Updated **2026-12-28**
 
 Compare environments by feedback source and interaction. Each row describes a usage mode; a single project can appear in several groups. Expand the notes below each table for sources, limitations, and training interfaces.
 
@@ -3936,6 +3936,7 @@ Agents analyze fixed real or synthetic datasets. Code and tool execution do not 
 | [3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements](#paper-e579bce61b81403a) | Executed programs + evaluators | Analysis + code | Paper-described |
 | [CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery](#paper-e7335a358be893d4) | Executed programs + evaluators | Analysis + code | Paper-described |
 | [Mind the Gap: Unraveling Cross-Modal Interference and Evidence Attribution in Omni Models](#paper-ff6e95929e038c32) | Synthetic data | Data analysis | Paper-described |
+| [Towards Everyday Egocentric Assistants: Benchmarking Memory Across Recurring Daily Experiences](#paper-46cc73c0bc396e6e) | Real data | Offline data | Paper-described |
 
 <a id="discoverybench-real"></a>
 
@@ -9089,6 +9090,29 @@ Agents analyze fixed real or synthetic datasets. Code and tool execution do not 
 
 </details>
 
+<a id="paper-46cc73c0bc396e6e"></a>
+
+<details>
+<summary>Towards Everyday Egocentric Assistants: Benchmarking Memory Across Recurring Daily Experiences — details</summary>
+
+[Work](../README.md#paper-46cc73c0bc396e6e) · [Source](https://arxiv.org/pdf/2612.32646)
+
+**Focus:** Memory evaluation over prerecorded egocentric clips composed into five 28-day histories. Observations are silent video at 1 fps with synthetic schedule timestamps. Online methods update memory causally and answer questions at designated timestamps; offline methods select evidence after receiving a question, using only preceding observations. Answers do not change the recorded history. This evaluates analysis of recorded data, rather than agent-executed research experiments or new physical measurements.
+
+**Openness:** `History construction supports configurable profiles, history length, routine strength, and deviation rate.`, `Public availability of first-party benchmark code and data is not established in the supplied pages.`, `The authors state that source videos are not redistributed.`
+
+**New physical measurements:** No
+
+**Limits:** Histories combine existing recordings and generally do not preserve one wearer, companions, or objects across days. Coverage skips periods without video and questions cover four extracted fields. Model-generated labels can retain errors after verification. Profile and routine/deviation settings are confounded. Per-answer feedback exposed to the evaluated method is not established.
+
+| Training Interface | Source-Reported Support |
+| --- | --- |
+| Reward / evaluator | A benchmark-specific training reward is not established. Answers are computed by rules over structured episode descriptions and checked automatically and by humans. The main evaluator measures four-option accuracy averaged across four rotations of answer positions. Diagnostic day descriptions are judged by Claude Sonnet 5.5 for activity recall and precision. Existing trained memory models are evaluated, but their training objectives are not established here. |
+| Reset | An environment reset API is not established. Evaluation repeats recorded histories across runs; streaming memory persists across question timestamps within a history. |
+| Branching | Interactive branching from a saved environment state is not established. Configurable history generation creates alternative schedules, and diagnostic analyses save memory states and ask questions again at later checkpoints; neither establishes action-dependent environment branching. |
+
+</details>
+
 [↑ Contents](#contents)
 
 <a id="computational"></a>
@@ -9196,6 +9220,7 @@ Agents run, train, modify or replicate computational experiments. Feedback comes
 | [RSIBench: Can AI Agents Improve Their Own Harnesses?](#paper-64e672423ca97908) | Executed programs + evaluators | Computational experiments | Paper-described |
 | [MetaEDA-Bench: Can AI Agents Build the Tools That Design Chips?](#paper-e12b20ec47e5960e) | Executed programs + evaluators | Computational experiments | Paper-described |
 | [DogmaBench: Evaluating AI Agents on Cross-Modal Biomolecular Research Across the Central Dogma](#paper-34c6c8ddc4ef83f4) | Scientific data + verifiers | Computational experiments | Paper-described |
+| [BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests](#paper-93f082591e174e4a) | Scientific data + verifiers | Analysis + code | Paper-described |
 
 <a id="profile-mle-bench"></a>
 
@@ -11425,6 +11450,29 @@ Agents run, train, modify or replicate computational experiments. Feedback comes
 | Reward / evaluator | The task construction diagram shows binary reward 1/0. Evaluation reports Pass@1 for passing every verification check and the trajectory audit, plus Scientific Completion for the fraction of checks passed. Checks cover held-out accuracy, uncertainty, candidate quality, physical consistency and executable replay. An agent-training algorithm, training-time reward delivery and access to hidden verifier feedback during a run are not established. |
 | Reset | Containerized task runs and repeated independent trials are reported. A within-run reset API or restoration of arbitrary workspace and model states is not established. |
 | Branching | Agents can revise analyses and test alternative computational approaches within their workspace. Explicit snapshot branching or counterfactual forks from saved environment states are not established. |
+
+</details>
+
+<a id="paper-93f082591e174e4a"></a>
+
+<details>
+<summary>BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests — details</summary>
+
+[Work](../README.md#paper-93f082591e174e4a) · [Source](https://arxiv.org/pdf/2612.40707)
+
+**Focus:** Constructs and evaluates executable Coding and Scientific Discovery benchmarks. Scientific Discovery agents receive research questions, data dictionaries, and read-only public dataset tables in offline Python environments. They explore the supplied data, run analyses, and submit numerical findings, modeling scripts, predictions, or structured conclusions. Tool execution provides observations during solving; deterministic Python graders compare submissions with reference analyses, tolerance intervals, matching modeling specifications, and held-out predictions. These are executed computational research analyses of existing recorded data, without new physical measurements or an interactive scientific simulator (pages 3, 5 and 19).
+
+**Openness:** `Page 1 lists code at https://github.com/yixuantt/BenchSage.`, `Page 19 describes offline task environments with bundled public datasets and protected grading materials.`
+
+**New physical measurements:** No
+
+**Limits:** Evaluation covers two domains using 20 tasks per constructed suite and 14 solver models. An LLM audit reports 77.3% overall validity and 67.9% outcome validity for Scientific Discovery, so grader correctness remains incomplete (pages 5 and 8). Public observational datasets do not establish live experimental access. Access to arbitrary new data collection, physical instruments, or simulator interventions is not established.
+
+| Training Interface | Source-Reported Support |
+| --- | --- |
+| Reward / evaluator | No solver-training procedure or training reward is established. Evaluation returns a task score from the submitted output or environment state; page 20 defines scores as the fraction of grading checks passed. Scientific Discovery uses deterministic reference-based Python graders, while Coding uses hidden task-specific and regression tests. The separate benchmark-validity audit uses an LLM checklist evaluator (pages 3, 8, 19–21). |
+| Reset | Initial software environments, offline containers, pinned repository states, and independent verification on clean copies are described. The audit checklist requires workspace cleanup and reset before each task run, but complete compliance and a solver-accessible reset operation are not established (pages 5, 19 and 22). |
+| Branching | Snapshot restoration, cloning intermediate solver states, and counterfactual trajectory branching are not established. Testing clean benchmark copies and alternative submissions is described, but does not establish branching during a solver episode. |
 
 </details>
 
