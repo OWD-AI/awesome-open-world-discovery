@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "note": "Profiles are usage modes, not independent benchmark counts. Capabilities are source-reported, not independently executed. Real data, interaction and new physical execution are separate properties.",
   "profiles": [
     {
@@ -11379,6 +11379,94 @@
       "name": "Towards Everyday Egocentric Assistants: Benchmarking Memory Across Recurring Daily Experiences",
       "status": "paper-described",
       "evidence": "https://arxiv.org/pdf/2612.32646"
+    },
+    {
+      "feedback": "synthetic-data",
+      "interaction": "fixed-data-analysis",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 20 states that evaluation code, generators, scorers, statistical scripts, figure tables and validation utilities are available at https://github.com/SpeedAI-Lab/Codar-DNA-Bench.",
+        "Page 20 states that the released dataset includes 555 test items, blinded files, 75 variable-flank controls, a 14,141-record synthetic training archive, archived predictions, audit records and a selected PEFT adapter."
+      ],
+      "focus": "Fixed sequence-inference tasks covering paralog discrimination, copy boundaries and variants, rearrangements, simulated haplotype recombination and tandem repeats. Human reference and population sequences supply source material; controlled construction and simulation supply known answers. The reported model and algorithm runs execute computation, but participants predict answers to fixed items rather than conduct an interactive research investigation.",
+      "limits": "No new physical measurements or biological experiments are reported; page 21 describes computational analysis of public datasets and simulated events. The tasks do not measure diagnostic accuracy or disease risk. Exploratory LLM queries request JSON answers without external code or alignment tools, under mixed output budgets. Historical compliance with intended settings is not uniform. Interactive feedback during prediction is not established.",
+      "training": {
+        "reward": "An RL training reward is not established. Page 18 describes training-only calibration of 11 decoder parameters and supervised Evo 2 7B LoRA adaptation using five weighted objectives; the supplied text does not establish their complete loss definitions. Pages 19–20 define the evaluator: Original All-5 averages five track scores comprising 18 components, with zero credit for missing or unresolved outputs. Alternative audits require exact copy boundaries and accept sequence-compatible recombination histories.",
+        "reset": "An interactive environment reset API is not established. Fixed archived inputs and predictions support repeated scoring; generators and frozen evaluation files are reported as released.",
+        "branching": "State branching or checkpoint-fork support is not established. The body reports controlled input perturbations, alternative decoding interventions and rescoring of frozen predictions."
+      },
+      "evaluation_family": "other",
+      "id": "paper-211b2789508150ec",
+      "resource_id": "paper-211b2789508150ec",
+      "name": "Codar-DNA-Bench: systematic evaluation of DNA language models on homologous and repetitive regions of the human genome",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.44391"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "computational-experimentation",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 10 states that all 115 containerized Harbor tasks, verifiers and baselines are available at https://github.com/TinyTigerPan/C2A-Kernel-Bench.",
+        "Page 5 states that per-task fastest verified Ascend latencies are released for reproducible comparison."
+      ],
+      "focus": "Agents form and test optimization hypotheses by editing, compiling, executing and profiling CUDA/Triton-to-Ascend migrations on dedicated physical Ascend 910B3 NPUs. Each trial permits repeated computation within a 20–120 minute wall-clock budget, using one or four NPUs. Feedback includes visible correctness checks, speedup, hardware utilization and remaining time. These are fresh kernel executions and timing measurements, rather than simulation or replay of recorded outcomes.",
+      "limits": "The physical hardware executes computational experiments; new physical science experiments are not reported. Hidden tests, verifier scripts and evaluation baselines are unavailable during the trial. Submissions require a compiled Ascend C extension and must satisfy restrictions on high-level operators and memoization. Each model receives one trial per task, model-specific CLIs differ, and task bootstrap intervals do not establish repeated-run variability. The normalized score depends on the fastest verified comparison kernels.",
+      "training": {
+        "reward": "Model training and an RL training reward are not established. Pages 4–5 describe iterative development feedback and the final evaluator: anti-cheat checks, correctness on benchmark shapes and hidden cases, and synchronized hardware timing. A passing task receives fastest verified Ascend latency divided by candidate latency; a failure receives zero. NormScore is 100 times the mean across 115 tasks. Early agent completion triggers continuation prompts until the deadline.",
+        "reset": "Page 5 explicitly supports restoring the best checkpoint, including the saved workspace and compiled extension, at any time. Full trial resets or restoration of arbitrary device and process state are not established.",
+        "branching": "Saved checkpoints permit restoration followed by alternative code experiments, and final verification compares the final workspace with the best checkpoint. An explicit parallel branch-fork API or arbitrary trajectory branching mechanism is not established."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-fe68ad71fed5341c",
+      "resource_id": "paper-fe68ad71fed5341c",
+      "name": "C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.44332"
+    },
+    {
+      "feedback": "real-data",
+      "interaction": "fixed-data-analysis",
+      "new_physical_experiments": false,
+      "openness": [
+        "Scientific questions span eight fields and three answer formats.",
+        "Evaluated models receive fixed figures, accompanying text, and questions through independent calls.",
+        "Public artifact availability is not established by the supplied text."
+      ],
+      "focus": "Evidence-grounded scientific figure reasoning under original text, irrelevant text, local factual conflict, and global factual conflict, with a separate modified-image control. Inputs are recorded scientific figure–text data with constructed variants. Models analyze these inputs; the benchmark does not provide a simulator, an experimental execution environment, or new physical measurements.",
+      "limits": "The diagnostic subset is selected for interpretable disagreements and cannot estimate benchmark-wide failure prevalence. Diagnostic quotation traceability does not establish independent semantic validity; independent human diagnostic gold labels are unavailable. There are 53 unavailable Global conditions and ten missing Image* inputs before response filtering. Image* scores measure agreement with the original answer rather than correctness on edited figures. Equivalent internal reasoning budgets across providers are not established.",
+      "training": {
+        "reward": "No benchmark training reward or model-training procedure is established. Evaluation uses programmatic scoring for Verification, multiple-choice Reasoning, and numerical Reasoning; locally deployed Qwen3.5-27B judges Recognition and short-answer Reasoning and performs output-based diagnosis. Reference answers and other tasks' responses are withheld from evaluated models.",
+        "reset": "Each task is an independent model call, with no responses passed between Recognition, Verification, and Reasoning. Simulator or physical-state reset support is not established.",
+        "branching": "Preconstructed text conditions and an image variant support paired comparisons on fixed instances. Runtime state branching, checkpoint restoration, and agent-directed experimental branching are not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-2a3cbf73ab1ca6ce",
+      "resource_id": "paper-2a3cbf73ab1ca6ce",
+      "name": "SIRA: Towards Scientific Image Reliable Reasoning Assessment",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.42332"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "computational-experimentation",
+      "new_physical_experiments": false,
+      "openness": [
+        "Public availability of the complete benchmark, harness, checkpoints, and experiment records is not established in the supplied pages."
+      ],
+      "focus": "Autonomous text-to-SQL model research through literature inspection, hypothesis formulation, code implementation, GPU training, validation, experiment revision, and reporting. Primary runs receive 384 GPU-hours and up to eight A100 GPUs. Feedback comes from actual model-training runs, measured resource consumption, validation results, and SQL execution on existing databases. This is executed computational research using recorded datasets, rather than a scientific simulator or new physical measurements (pages 4–6, 13–16).",
+      "limits": "Evaluation covers one domain with limited repeated runs. Primary evaluation uses 1,534 questions from 11 BIRD-dev databases, withheld until final evaluation; other conditions permit development feedback or prior evaluation reports. Data restrictions depend on instructions and provenance requirements rather than filesystem or network isolation. Adaptive comparisons vary recipes, development feedback, and resource use together, and their training-only cost accounting differs from broader execution accounting elsewhere. Proposal judges can share biases. Scores are development-set measurements rather than independent hidden-test results; dataset contamination and small-gain uncertainty remain unresolved (pages 9, 12–16).",
+      "training": {
+        "reward": "A standardized reward for training the autoresearch agent is not established. During experiments, the agent uses measured validation outcomes and costs to select checkpoints and revise plans. Target-model training objectives vary by agent and can include supervised learning, rejection-sampling fine-tuning, DPO, or GRPO. Final evaluation compares tuned and original base weights under matched inference settings. EX@1 scores the greedy prediction; SC@7, SC@21, and SC@35 select the most frequent valid SQL execution-result set from prefixes of a shared 35-candidate pool, breaking ties by earliest candidate. Correctness requires equality with the reference result set, ignoring row order and duplicates, with a 30-second candidate-query limit. Proposal evaluation separately averages three model judges across five criteria totaling 100 points (pages 6, 12, 14–16).",
+        "reset": "Each successive research iteration restarts target-model training from the original base weights while receiving prior reports. Selected checkpoints and inference settings are frozen before final evaluation under the default protocol. General environment reset, rollback, and snapshot restoration support are not established (pages 5, 13, 15).",
+        "branching": "Agents may implement multiple candidate experiments, stop unpromising runs, compare configurations, and select checkpoints within the budget; the supplied records describe discarded and fallback training branches. Native environment cloning, snapshot-based branching, and restoration of complete training states are not established (pages 5, 13–15)."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-fae55bf04fa17ec1",
+      "resource_id": "paper-fae55bf04fa17ec1",
+      "name": "AutoResearch-SQL: Evaluating LLM Agents for Text-to-SQL Model Improvement",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.41495"
     }
   ]
 }

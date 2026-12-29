@@ -2,7 +2,7 @@
 
 [← Main list](../README.md) · [Structured profiles](../data/benchmarks.json)
 
-**501 usage profiles** · Updated **2026-12-28**
+**505 usage profiles** · Updated **2026-12-29**
 
 Compare environments by feedback source and interaction. Each row describes a usage mode; a single project can appear in several groups. Expand the notes below each table for sources, limitations, and training interfaces.
 
@@ -3937,6 +3937,8 @@ Agents analyze fixed real or synthetic datasets. Code and tool execution do not 
 | [CyberPlayground: A Controllable Benchmark for Repository-Level Agentic Vulnerability Discovery](#paper-e7335a358be893d4) | Executed programs + evaluators | Analysis + code | Paper-described |
 | [Mind the Gap: Unraveling Cross-Modal Interference and Evidence Attribution in Omni Models](#paper-ff6e95929e038c32) | Synthetic data | Data analysis | Paper-described |
 | [Towards Everyday Egocentric Assistants: Benchmarking Memory Across Recurring Daily Experiences](#paper-46cc73c0bc396e6e) | Real data | Offline data | Paper-described |
+| [Codar-DNA-Bench: systematic evaluation of DNA language models on homologous and repetitive regions of the human genome](#paper-211b2789508150ec) | Synthetic data | Data analysis | Paper-described |
+| [SIRA: Towards Scientific Image Reliable Reasoning Assessment](#paper-2a3cbf73ab1ca6ce) | Real data | Data analysis | Paper-described |
 
 <a id="discoverybench-real"></a>
 
@@ -9113,6 +9115,52 @@ Agents analyze fixed real or synthetic datasets. Code and tool execution do not 
 
 </details>
 
+<a id="paper-211b2789508150ec"></a>
+
+<details>
+<summary>Codar-DNA-Bench: systematic evaluation of DNA language models on homologous and repetitive regions of the human genome — details</summary>
+
+[Work](../README.md#paper-211b2789508150ec) · [Source](https://arxiv.org/pdf/2612.44391)
+
+**Focus:** Fixed sequence-inference tasks covering paralog discrimination, copy boundaries and variants, rearrangements, simulated haplotype recombination and tandem repeats. Human reference and population sequences supply source material; controlled construction and simulation supply known answers. The reported model and algorithm runs execute computation, but participants predict answers to fixed items rather than conduct an interactive research investigation.
+
+**Openness:** `Page 20 states that evaluation code, generators, scorers, statistical scripts, figure tables and validation utilities are available at https://github.com/SpeedAI-Lab/Codar-DNA-Bench.`, `Page 20 states that the released dataset includes 555 test items, blinded files, 75 variable-flank controls, a 14,141-record synthetic training archive, archived predictions, audit records and a selected PEFT adapter.`
+
+**New physical measurements:** No
+
+**Limits:** No new physical measurements or biological experiments are reported; page 21 describes computational analysis of public datasets and simulated events. The tasks do not measure diagnostic accuracy or disease risk. Exploratory LLM queries request JSON answers without external code or alignment tools, under mixed output budgets. Historical compliance with intended settings is not uniform. Interactive feedback during prediction is not established.
+
+| Training Interface | Source-Reported Support |
+| --- | --- |
+| Reward / evaluator | An RL training reward is not established. Page 18 describes training-only calibration of 11 decoder parameters and supervised Evo 2 7B LoRA adaptation using five weighted objectives; the supplied text does not establish their complete loss definitions. Pages 19–20 define the evaluator: Original All-5 averages five track scores comprising 18 components, with zero credit for missing or unresolved outputs. Alternative audits require exact copy boundaries and accept sequence-compatible recombination histories. |
+| Reset | An interactive environment reset API is not established. Fixed archived inputs and predictions support repeated scoring; generators and frozen evaluation files are reported as released. |
+| Branching | State branching or checkpoint-fork support is not established. The body reports controlled input perturbations, alternative decoding interventions and rescoring of frozen predictions. |
+
+</details>
+
+<a id="paper-2a3cbf73ab1ca6ce"></a>
+
+<details>
+<summary>SIRA: Towards Scientific Image Reliable Reasoning Assessment — details</summary>
+
+[Work](../README.md#paper-2a3cbf73ab1ca6ce) · [Source](https://arxiv.org/pdf/2612.42332)
+
+**Focus:** Evidence-grounded scientific figure reasoning under original text, irrelevant text, local factual conflict, and global factual conflict, with a separate modified-image control. Inputs are recorded scientific figure–text data with constructed variants. Models analyze these inputs; the benchmark does not provide a simulator, an experimental execution environment, or new physical measurements.
+
+**Openness:** `Scientific questions span eight fields and three answer formats.`, `Evaluated models receive fixed figures, accompanying text, and questions through independent calls.`, `Public artifact availability is not established by the supplied text.`
+
+**New physical measurements:** No
+
+**Limits:** The diagnostic subset is selected for interpretable disagreements and cannot estimate benchmark-wide failure prevalence. Diagnostic quotation traceability does not establish independent semantic validity; independent human diagnostic gold labels are unavailable. There are 53 unavailable Global conditions and ten missing Image* inputs before response filtering. Image* scores measure agreement with the original answer rather than correctness on edited figures. Equivalent internal reasoning budgets across providers are not established.
+
+| Training Interface | Source-Reported Support |
+| --- | --- |
+| Reward / evaluator | No benchmark training reward or model-training procedure is established. Evaluation uses programmatic scoring for Verification, multiple-choice Reasoning, and numerical Reasoning; locally deployed Qwen3.5-27B judges Recognition and short-answer Reasoning and performs output-based diagnosis. Reference answers and other tasks' responses are withheld from evaluated models. |
+| Reset | Each task is an independent model call, with no responses passed between Recognition, Verification, and Reasoning. Simulator or physical-state reset support is not established. |
+| Branching | Preconstructed text conditions and an image variant support paired comparisons on fixed instances. Runtime state branching, checkpoint restoration, and agent-directed experimental branching are not established. |
+
+</details>
+
 [↑ Contents](#contents)
 
 <a id="computational"></a>
@@ -9221,6 +9269,8 @@ Agents run, train, modify or replicate computational experiments. Feedback comes
 | [MetaEDA-Bench: Can AI Agents Build the Tools That Design Chips?](#paper-e12b20ec47e5960e) | Executed programs + evaluators | Computational experiments | Paper-described |
 | [DogmaBench: Evaluating AI Agents on Cross-Modal Biomolecular Research Across the Central Dogma](#paper-34c6c8ddc4ef83f4) | Scientific data + verifiers | Computational experiments | Paper-described |
 | [BenchSage: Building Executable Agent Benchmarks from Plain-Language Requests](#paper-93f082591e174e4a) | Scientific data + verifiers | Analysis + code | Paper-described |
+| [C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration](#paper-fe68ad71fed5341c) | Executed programs + evaluators | Computational experiments | Paper-described |
+| [AutoResearch-SQL: Evaluating LLM Agents for Text-to-SQL Model Improvement](#paper-fae55bf04fa17ec1) | Executed programs + evaluators | Computational experiments | Paper-described |
 
 <a id="profile-mle-bench"></a>
 
@@ -11473,6 +11523,52 @@ Agents run, train, modify or replicate computational experiments. Feedback comes
 | Reward / evaluator | No solver-training procedure or training reward is established. Evaluation returns a task score from the submitted output or environment state; page 20 defines scores as the fraction of grading checks passed. Scientific Discovery uses deterministic reference-based Python graders, while Coding uses hidden task-specific and regression tests. The separate benchmark-validity audit uses an LLM checklist evaluator (pages 3, 8, 19–21). |
 | Reset | Initial software environments, offline containers, pinned repository states, and independent verification on clean copies are described. The audit checklist requires workspace cleanup and reset before each task run, but complete compliance and a solver-accessible reset operation are not established (pages 5, 19 and 22). |
 | Branching | Snapshot restoration, cloning intermediate solver states, and counterfactual trajectory branching are not established. Testing clean benchmark copies and alternative submissions is described, but does not establish branching during a solver episode. |
+
+</details>
+
+<a id="paper-fe68ad71fed5341c"></a>
+
+<details>
+<summary>C2A-Kernel-Bench: Benchmarking Continuous Kernel Evolution for CUDA-to-Ascend Migration — details</summary>
+
+[Work](../README.md#paper-fe68ad71fed5341c) · [Source](https://arxiv.org/pdf/2612.44332)
+
+**Focus:** Agents form and test optimization hypotheses by editing, compiling, executing and profiling CUDA/Triton-to-Ascend migrations on dedicated physical Ascend 910B3 NPUs. Each trial permits repeated computation within a 20–120 minute wall-clock budget, using one or four NPUs. Feedback includes visible correctness checks, speedup, hardware utilization and remaining time. These are fresh kernel executions and timing measurements, rather than simulation or replay of recorded outcomes.
+
+**Openness:** `Page 10 states that all 115 containerized Harbor tasks, verifiers and baselines are available at https://github.com/TinyTigerPan/C2A-Kernel-Bench.`, `Page 5 states that per-task fastest verified Ascend latencies are released for reproducible comparison.`
+
+**New physical measurements:** No
+
+**Limits:** The physical hardware executes computational experiments; new physical science experiments are not reported. Hidden tests, verifier scripts and evaluation baselines are unavailable during the trial. Submissions require a compiled Ascend C extension and must satisfy restrictions on high-level operators and memoization. Each model receives one trial per task, model-specific CLIs differ, and task bootstrap intervals do not establish repeated-run variability. The normalized score depends on the fastest verified comparison kernels.
+
+| Training Interface | Source-Reported Support |
+| --- | --- |
+| Reward / evaluator | Model training and an RL training reward are not established. Pages 4–5 describe iterative development feedback and the final evaluator: anti-cheat checks, correctness on benchmark shapes and hidden cases, and synchronized hardware timing. A passing task receives fastest verified Ascend latency divided by candidate latency; a failure receives zero. NormScore is 100 times the mean across 115 tasks. Early agent completion triggers continuation prompts until the deadline. |
+| Reset | Page 5 explicitly supports restoring the best checkpoint, including the saved workspace and compiled extension, at any time. Full trial resets or restoration of arbitrary device and process state are not established. |
+| Branching | Saved checkpoints permit restoration followed by alternative code experiments, and final verification compares the final workspace with the best checkpoint. An explicit parallel branch-fork API or arbitrary trajectory branching mechanism is not established. |
+
+</details>
+
+<a id="paper-fae55bf04fa17ec1"></a>
+
+<details>
+<summary>AutoResearch-SQL: Evaluating LLM Agents for Text-to-SQL Model Improvement — details</summary>
+
+[Work](../README.md#paper-fae55bf04fa17ec1) · [Source](https://arxiv.org/pdf/2612.41495)
+
+**Focus:** Autonomous text-to-SQL model research through literature inspection, hypothesis formulation, code implementation, GPU training, validation, experiment revision, and reporting. Primary runs receive 384 GPU-hours and up to eight A100 GPUs. Feedback comes from actual model-training runs, measured resource consumption, validation results, and SQL execution on existing databases. This is executed computational research using recorded datasets, rather than a scientific simulator or new physical measurements (pages 4–6, 13–16).
+
+**Openness:** `Public availability of the complete benchmark, harness, checkpoints, and experiment records is not established in the supplied pages.`
+
+**New physical measurements:** No
+
+**Limits:** Evaluation covers one domain with limited repeated runs. Primary evaluation uses 1,534 questions from 11 BIRD-dev databases, withheld until final evaluation; other conditions permit development feedback or prior evaluation reports. Data restrictions depend on instructions and provenance requirements rather than filesystem or network isolation. Adaptive comparisons vary recipes, development feedback, and resource use together, and their training-only cost accounting differs from broader execution accounting elsewhere. Proposal judges can share biases. Scores are development-set measurements rather than independent hidden-test results; dataset contamination and small-gain uncertainty remain unresolved (pages 9, 12–16).
+
+| Training Interface | Source-Reported Support |
+| --- | --- |
+| Reward / evaluator | A standardized reward for training the autoresearch agent is not established. During experiments, the agent uses measured validation outcomes and costs to select checkpoints and revise plans. Target-model training objectives vary by agent and can include supervised learning, rejection-sampling fine-tuning, DPO, or GRPO. Final evaluation compares tuned and original base weights under matched inference settings. EX@1 scores the greedy prediction; SC@7, SC@21, and SC@35 select the most frequent valid SQL execution-result set from prefixes of a shared 35-candidate pool, breaking ties by earliest candidate. Correctness requires equality with the reference result set, ignoring row order and duplicates, with a 30-second candidate-query limit. Proposal evaluation separately averages three model judges across five criteria totaling 100 points (pages 6, 12, 14–16). |
+| Reset | Each successive research iteration restarts target-model training from the original base weights while receiving prior reports. Selected checkpoints and inference settings are frozen before final evaluation under the default protocol. General environment reset, rollback, and snapshot restoration support are not established (pages 5, 13, 15). |
+| Branching | Agents may implement multiple candidate experiments, stop unpromising runs, compare configurations, and select checkpoints within the budget; the supplied records describe discarded and fallback training branches. Native environment cloning, snapshot-based branching, and restoration of complete training states are not established (pages 5, 13–15). |
 
 </details>
 
