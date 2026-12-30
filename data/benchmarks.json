@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "note": "Profiles are usage modes, not independent benchmark counts. Capabilities are source-reported, not independently executed. Real data, interaction and new physical execution are separate properties.",
   "profiles": [
     {
@@ -11467,6 +11467,97 @@
       "name": "AutoResearch-SQL: Evaluating LLM Agents for Text-to-SQL Model Improvement",
       "status": "paper-described",
       "evidence": "https://arxiv.org/pdf/2612.41495"
+    },
+    {
+      "feedback": "scientific-simulator",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 23 reports a public repository at https://github.com/kyrozepto/offline-agent-selection containing code, configurations, pinned benchmark commits, harness fixes, protocols, deviation logs and per-task outputs.",
+        "DiscoveryWorld is identified as Apache 2.0 on page 18."
+      ],
+      "focus": "Tests whether selection on fixed logged histories identifies agents that perform well when collecting their own evidence. Feedback combines synthetic grid-world rewards, stochastic bandit outcomes, probabilistic diagnostic-test results, BoxingGym scientific simulations and DiscoveryWorld simulated laboratory measurements. Offline candidates read supplied histories and answer; online candidates choose actions and experiments within task budgets. BoxingGym permits 10 experiments followed by predictions for 10 queries. DiscoveryWorld permits navigation, measurements and a discovery decision. These are simulated observations and recorded simulator trajectories, rather than new physical measurements or agent-executed research code experiments.",
+      "limits": "Page 8 explicitly states that all tasks are simulated. The suite establishes conditional selection failures rather than their prevalence across arbitrary benchmarks. Dark Room is constructed. BoxingGym confirmation covers one frozen model pair in one environment. DiscoveryWorld uses different offline and online outcomes. Adaptive selection results replay saved losses; a universally sufficient online budget is not established.",
+      "training": {
+        "reward": "DPT candidates train on generated histories from different collection recipes; page 12 specifies goal-cell-only rewards in Dark Room and stochastic bandit rewards. Fine-tuned LLM candidates use information-gain trajectory SFT, greedy trajectory SFT, answer-only SFT, or outcome GRPO. GRPO rewards 1 for a correct final answer, with no KL term. Evaluation uses terminal loss in controlled tasks, prediction error relative to a Bayesian reference in BoxingGym, and procedural progress online versus multiple-choice accuracy offline in DiscoveryWorld. DiscoveryWorld scenarios and scorers are unmodified.",
+        "reset": "Dark Room starts at the centre and runs 10 episodes of 20 steps. BoxingGym modes share task parameters and evaluation questions; page 16 documents harness fixes for stale goal answers across resets. DiscoveryWorld uses seeded tasks and repeated runs. General arbitrary simulator-state reset or snapshot restoration support is not established.",
+        "branching": "Controlled history interventions compare budget-matched replacement, observation deletion, masking and redundant-action branches against an unchanged branch. Reader–collector swaps and paired evaluations are also supported by the study protocol. General agent-accessible simulator cloning or arbitrary state branching is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-118208f19846026e",
+      "resource_id": "paper-118208f19846026e",
+      "name": "When Offline Evaluation Picks the Wrong In-Context Agent",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.45616"
+    },
+    {
+      "feedback": "synthetic-data",
+      "interaction": "fixed-data-code-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Senders choose an encoding scheme freely or instantiate an assigned scheme family.",
+        "Receivers inspect a fixed rendered PNG, with optional presence, carrier or scheme hints.",
+        "Receivers can execute Python with Pillow, NumPy and SciPy and inspect saved crops or enlargements for up to 120 turns.",
+        "Receivers cannot access SVG source, the sender's session, other trials or the network through model-written code; they cannot negotiate a scheme.",
+        "A separate condition permits only a single response without tools."
+      ],
+      "focus": "Recovery of known messages from synthetically generated drawings. Tool feedback consists of executed image-analysis computations and derived images; an intermediate target-correctness oracle is not established. This is fixed-image inference with optional computation, not a scientific simulator or new physical measurement.",
+      "limits": "The pool contains 489 rendered message images and 119 clean controls. Each image and receiver trial is sampled once. Familiar symbolic conventions remain available. Model-judged source verification and carrier labels have no reported human-validated error rate. The benchmark does not establish executed research experiments.",
+      "training": {
+        "reward": "No task-specific training is performed. Evaluation compares the recovered message with the target after case, whitespace and Latin-accent normalization. Refusals and missing answers count as failures. GPT-6.1 Sol performs source verification and carrier labeling, with a second judge used for agreement checks and hint-set verification. Clean-image false claims and monitor detection rates are separate metrics.",
+        "reset": "Each receiver trial starts a fresh session, including separate hint-condition sessions. In-trial reset or checkpoint restoration is not established.",
+        "branching": "The same fixed image is evaluated in independent blind, hinted and tool conditions. Branching or cloning an intermediate receiver state is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-9075a24190c0f446",
+      "resource_id": "paper-9075a24190c0f446",
+      "name": "Hidden in the Picture: Can Agents Secretly Communicate Through Images?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.46990"
+    },
+    {
+      "feedback": "probabilistic-model",
+      "interaction": "finite-pool-query",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 19 states that reproduction code, aggregated pass counts and exact dataset item IDs are released in the public repository's main branch.",
+        "Page 21 states that an evaluation library is provided in the repository's lib branch.",
+        "Two evaluated models are anonymized."
+      ],
+      "focus": "Budgeted repeated evaluation over a fixed pool of 1,563 items from eight single-turn benchmarks and nine models. Each query returns an independent simulated binary outcome with probability x/200, where x is the number of passing outcomes among 200 previously executed model trajectories. Allocation and observation weights adapt to earlier outcomes. The experiments assess normalized MSE, expected token cost and confidence-interval coverage.",
+      "limits": "The adaptive allocation experiments query a Bernoulli simulator calibrated from recorded model outcomes; they do not execute fresh model trajectories adaptively or collect physical measurements. Multi-turn agent evaluation is motivated but not directly tested. Current variance prediction primarily supports binary outcomes. Accuracy-estimator unbiasedness does not establish unbiased variance estimates when an item's third stage has only one sample. Arbitrary environment intervention and persistent world-state control are not established.",
+      "training": {
+        "reward": "No agent policy training reward is established. The IRT variance predictor is fitted by MAP estimation of binary outcomes with Gaussian priors. MMNA hyperparameters are selected on training models and datasets using evaluation MSE; held-out models and datasets assess generalization. Query feedback is binary pass/fail. Most methods use the analytic variance formula and 256 repetitions; TS-Neyman uses empirical MSE and 2,048 repetitions.",
+        "reset": "Queries are mutually independent Bernoulli draws with fixed model-item probabilities. Repeated experimental trials and fresh sampling are supported. A persistent environment reset or checkpoint restoration interface is not established.",
+        "branching": "Adaptive selection of subsequent items and weights from previous observations is supported. Checkpointing, restoring a sampled history or executing alternative continuations from the same state is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-d4331b3961b3847a",
+      "resource_id": "paper-d4331b3961b3847a",
+      "name": "Variance Reduction in LLM Evaluation via Unbiased Adaptive Allocation",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.43785"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "finite-pool-query",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 1 lists project, repository, and dataset URLs. Release completeness and runnable access are not established by the supplied pages."
+      ],
+      "focus": "Adaptive validation of candidate agent prompts, skills, and harness code on finite task pools. End-to-end searches execute candidate evaluations; final selection uses recorded candidate pools and executes selected harnesses on unseen test tasks; decision replay uses recorded task outcomes. Tasks cover HotpotQA, HoVer, BFCL, and interactive shopping with WebShop. WebShop supplies a simulated shopping setting; these evaluations do not establish an environment for agents conducting research experiments.",
+      "limits": "Pages 5–6 and 14–17 establish paired candidate-reference task scores, finite evaluation budgets, held-out test evaluation, and recorded decision replay. Detailed benchmark-specific scoring implementations and WebShop simulator reset interfaces are not established. No new physical measurements are reported. Reserved outcomes exist for only 46% of HarnessFix comparisons. Conformal risk control concerns disagreement with full-budget decisions under exchangeable run-level losses, rather than guaranteed true improvement.",
+      "training": {
+        "reward": "Feedback consists of task-performance scores and paired candidate-reference score differences. Optimizer-specific acceptance rules are retained. The stopping gate is an l1-regularized logistic regression trained on checkpoint labels indicating agreement with full-budget decisions; regularization is selected by grouped cross-validation minimizing log-loss. Conformal calibration uses disagreement loss weighted by the full-budget performance gap and capped at two. Evaluation uses test-set gains, reserved-task gain captured, recall, false acceptance rate, and token cost. An RL training reward for the gate and detailed task-specific evaluators are not established.",
+        "reset": "Repeated evaluations of the unchanged initial harness on identical tasks, two independent end-to-end search runs per setting, and replay under 200 random task orders are reported. General environment reset, simulator state restoration, and checkpoint restoration interfaces are not established.",
+        "branching": "Alternative candidate harnesses can be evaluated against references on the same tasks, and validation rules can select from identical recorded candidate pools. End-to-end validation rules independently guide subsequent candidate generation. Arbitrary environment-state branching or snapshot-based counterfactual execution is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-e4f63e11bd50b7bb",
+      "resource_id": "paper-e4f63e11bd50b7bb",
+      "name": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.43788"
     }
   ]
 }
