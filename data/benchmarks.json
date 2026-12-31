@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "note": "Profiles are usage modes, not independent benchmark counts. Capabilities are source-reported, not independently executed. Real data, interaction and new physical execution are separate properties.",
   "profiles": [
     {
@@ -11558,6 +11558,214 @@
       "name": "Ruler-SI: Noise-Calibrated Adaptive Validation for Agent Self-Improvement",
       "status": "paper-described",
       "evidence": "https://arxiv.org/pdf/2612.43788"
+    },
+    {
+      "feedback": "synthetic-rules",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents receive partial public rulebooks and a restricted play interface; environment source and held-out test seeds are inaccessible.",
+        "The paper lists code and dataset destinations and describes public artifacts with withheld mechanism variants; release accessibility was not checked."
+      ],
+      "focus": "Experimental discovery of hidden mechanisms in 12 deterministic, CPU-only synthetic game environments. Agents write probes, inspect feedback, revise code, and submit separate executable predictors and policies. Feedback ranges from detailed step logs to coarse or confounded observations and simulated historical records. The reported live trials are simulator interactions, not new physical measurements.",
+      "limits": "Each main session has a one-hour limit and an episode or credit allowance: generally 200 episodes, 230 credits for PressLine, 112 credits for ReedHall, or 30 archived synthetic storms plus five simulator trials for DrawDown. Internet, environment source, held-out seeds, cross-session memory, and subagents are unavailable. Transfer to noisy physical research is not established.",
+      "training": {
+        "reward": "No model-training procedure or training reward is established. For evaluation, fresh offline containers grade predictors against exact engine outcomes on unseen cases without LLM judges. Primary understanding is max(-1, 1 - predictor error / public-rules reference error), aggregated by category or test-type weights. Policy performance is graded separately: Foundational tasks use 100 held-out episodes normalized against a full-rules reference solver; Standard tasks retain environment-specific Exam scores.",
+        "reset": "The episode interface starts a fresh engine process per episode and retains no engine state. Development seeds may be repeated for A/B experiments. Early session completion receives no extra prompts or restarts.",
+        "branching": "Repeated seeds support matched A/B probes. Offline grading compares alternative actions from the same unseen state. Archived workspace snapshots support selected decision-point replays in fresh sessions. General agent-controlled cloning or arbitrary simulator-state branching is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-e874cbd9fd76fe3e",
+      "resource_id": "paper-e874cbd9fd76fe3e",
+      "name": "Lab-Games: Evaluating Experimental Discovery in Coding Agents with Exact Mechanism Ground Truth",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.09581"
+    },
+    {
+      "feedback": "synthetic-rules",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Entrants receive game rules, APIs or SDKs, local practice opponents, and their own logs.",
+        "Development web access and strategic hints vary by game; peer artifacts are restricted during development.",
+        "The paper reports public policies, prompts, replays, and leaderboards; their accessibility was not checked."
+      ],
+      "focus": "Coding agents iteratively write, execute, inspect, and revise standalone game policies before evaluation. Feedback consists of game-state observations, match outcomes, execution traces, logs, and replays. Four tracks use native game software and three use simulators or rules engines, which supply 97.9% of matches. These are executed digital games, not physical experiments or recorded scientific datasets.",
+      "limits": "Development budgets are generally 60–150 minutes, with one development trajectory per entrant and condition. Model and coding harness are evaluated together. Conditions differ across games; Warcraft III is incomplete and Hearthstone is an unsealed trial. Base-H uses one development-accessible heuristic opponent type. The benchmark evaluates game strategy synthesis rather than executed scientific research experiments.",
+      "training": {
+        "reward": "No model-weight training is performed. Agents optimize policy code using practice outcomes as an imperfect proxy for final performance. Evaluation uses frozen policies in balanced competitions with game-specific win rates, match points, cumulative wins, or placement scores. Base-H evaluates each frozen Battlegrounds policy against seven identical heuristic bots over eight heroes and 64 shared unseen seeds. A separate general-purpose training reward is not established.",
+        "reset": "The protocol supports repeated whole-game practice and evaluation, with sides, seats, or heroes swapped and seeds reused for matched policy comparisons. Battlegrounds uses stateless per-turn Python execution. A general midgame reset interface is not established.",
+        "branching": "Development records include paired candidate comparisons on reused seeds and trace-based regression checks. MTG Commander permits policy revision between rounds. Arbitrary game-state cloning, checkpoint restoration, or counterfactual branching from a saved state is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-f2d6a907710b5404",
+      "resource_id": "paper-f2d6a907710b5404",
+      "name": "Return to the Rules: Black-Box LLMs Synthesizing Self-Evolving White-Box Decision Strategies on AI-Esport Bench",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.49047"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "fixed-data-tool-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "The paper states that workflows, the unified runtime, and host-side verifiers are released.",
+        "Public availability, release completeness, and licensing are not established by the supplied pages."
+      ],
+      "focus": "88 professional audio-visual workflows using fixed recorded media and other task materials. Agents execute software to analyze evidence and produce verifiable artifacts. Feedback comes from tool execution and independent host-side artifact evaluation. These are software workflows, not new physical measurements or scientific research experiments.",
+      "limits": "Each run has a five-hour limit in a shared Ubuntu GPU container configuration, with 24 local specialist models and optional desktop access for 23 tasks. Inputs and weights are read-only; scratch and output directories are writable. Documentation and dependency retrieval are allowed, while external perception services, additional general-purpose foundation models, and searches for source answers or reference solutions are prohibited. Hidden references, held-out media, and evaluators remain outside the agent workspace. Access to host grading during a run is not established. Perceptual scoring uses a model judge; independent human agreement is not established in the supplied pages.",
+      "training": {
+        "reward": "No benchmark-specific policy training or training reward is established. Evaluation assigns task-specific scores from 0 to 100. Submission integrity and project-replay gates can force zero; subsequent grading combines deterministic domain metrics and, where applicable, Gemini Helium perceptual judgments. Confirmed infrastructure or API failures are recorded as null and excluded.",
+        "reset": "Three independent evaluation rounds are reported. Runs with confirmed prohibited searches are repeated from scratch. Agent-controlled environment reset, checkpoint restoration, and a reset API are not established.",
+        "branching": "Subagent delegation is observed in evaluated configurations. Environment cloning, snapshot branching, and counterfactual continuations from a shared execution state are not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-e80cfcba6f258f7f",
+      "resource_id": "paper-e80cfcba6f258f7f",
+      "name": "Omni Agents' Last Exam",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.48994"
+    },
+    {
+      "feedback": "synthetic-scm",
+      "interaction": "fixed-data-analysis",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 7 states that simulation and evaluation code is available on GitHub.",
+        "Page 7 states that the benchmark is available on Hugging Face.",
+        "Predictor inputs withhold generating graphs and conditional distributions."
+      ],
+      "focus": "Recover hidden causal graphs from variable semantics and supplied simulated observational or interventional tables. Evaluated models receive fixed evidence and return a graph directly or revise an HC-BIC estimate. Adaptive requests for samples or statistical tests are proposed future work, not an evaluated interaction interface.",
+      "limits": "Evidence comes from simulated known causal models, not recorded physical experiments or new physical measurements. Most comparisons freeze one dataset per graph; repeated responses measure output variability. Context limits alter sample budgets. Controlled intervention and graph-edit studies cover five structures. Public-graph familiarity and assumptions excluding unobserved confounding limit generalization.",
+      "training": {
+        "reward": "Evaluation uses directed-edge F1, skeleton F1, structural Hamming distance, introduced-edge recall, obsolete-edge retention and output validity against hidden generating graphs. Invalid outputs receive empty-graph scores. LLM reward training is not established; page 17 proposes supervised examples and verifiable reinforcement-learning rewards. ENCO is trained separately per dataset as a baseline.",
+        "reset": "Fresh model mechanisms and sample draws are generated for controlled studies, and fixed datasets are reused for repeated prompts. An agent-facing environment reset or checkpoint restoration interface is not established.",
+        "branching": "Controlled comparisons reuse samples or pair original and edited causal models while preserving specified factors. Agent-controlled rollout branching or checkpoint branching is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-44c7f2c662394730",
+      "resource_id": "paper-44c7f2c662394730",
+      "name": "CausalMix: Benchmarking Hybrid Causal Discovery with Language Models",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.47348"
+    },
+    {
+      "feedback": "synthetic-data",
+      "interaction": "fixed-data-analysis",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 6 states that prompts, raw responses and scoring scripts are released.",
+        "Page 6 identifies a public software artifact and archival release.",
+        "Reported scores can be reproduced from saved response JSONL without GPU access."
+      ],
+      "focus": "Evaluate whether models combine supplied incident fragments into a valid single-event recall or abstain. Four deterministic retrieval abstractions provide fixed evidence or summaries; the model returns structured recall. Separate similarity-retrieval checks measure exposure, and post-hoc verifiers test trusted or reconstructed co-membership information.",
+      "limits": "The corpus contains seeded synthetic incidents, not recorded operational incidents, physical simulation or new physical measurements. Model inference and scoring are executed computations, but evaluated agents do not conduct research experiments. Headline failure rates are conditional on constructed exposure. Two safe retrieval rungs duplicate the same exposure regime. Three corpora, two models, dependent responses and a non-blind audit limit generalization. Exact verification shares matching rules and trusted metadata with scoring.",
+      "training": {
+        "reward": "Training reward is not established; evaluated instruction-tuned models are used for inference. The main evaluator applies the HARDENED substring matching rule and tests whether supplying fragments span tenant boundaries using trusted store metadata. Auxiliary event invalidity, EXACT and LOOSE scorers, abstention, parse failures and BCESV verifier decisions are also evaluated. Boundary-aware training is proposed but not evaluated.",
+        "reset": "The corpus and probes can be regenerated deterministically from seeds, and saved responses can be rescored. An agent-facing environment reset or persistent-memory restoration interface is not established.",
+        "branching": "The same probes are compared across retrieval, prompt, presentation and verifier conditions. Agent-controlled branching, checkpoint cloning or alternative interactive action trajectories are not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-8c67ebfbd40c3cc1",
+      "resource_id": "paper-8c67ebfbd40c3cc1",
+      "name": "MnemBound: Fragment-Faithful, Event-False Recall in Multi-Tenant Agent Memory",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.46914"
+    },
+    {
+      "feedback": "scientific-simulator",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents choose navigation actions from current camera views and supplied maps.",
+        "A shared MCP server exposes observe and step; selected settings supply pose feedback or one pose query.",
+        "Additional methods or localization modules can connect through additional MCP servers.",
+        "Page 1 supplies a project address for code, data and run records; availability was not independently checked."
+      ],
+      "focus": "Diagnose map-guided navigation under map abstraction, omitted routes, stale corridors and simulated construction stages. Feedback consists of simulated RGB views, maps and text graphs, with oracle pose information in controlled settings.",
+      "limits": "Simulation ground truth is measured in NVIDIA Isaac Sim 5.1. The environment stays static within each trip. Principal model evaluation covers 31 trips to 22 goals in six held-out areas; nine-embodiment ground truth does not establish equivalent model evaluation across all bodies and worlds. Construction evaluation is a pilot. Physical robot trials are planned, not reported.",
+      "training": {
+        "reward": "Training reward is not established; no policy-training experiment is reported. Evaluation uses success rate, success weighted by path length and map value. Arrival requires a declaration within 3 m outdoors or 1 m indoors. Runs also terminate on giving up, leaving the area or exhausting a resource or walking budget.",
+        "reset": "Repeated evaluations on matched trips are reported. An agent-accessible reset operation or arbitrary state restoration is not established.",
+        "branching": "Agents choose routes during a trip. Checkpoint cloning, counterfactual replay and branching from an intermediate simulator state are not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-c8a04fbfa85f3723",
+      "resource_id": "paper-c8a04fbfa85f3723",
+      "name": "MapNavBench: Diagnosing Navigation with Vision-Language Models under Map-to-World Gaps",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.45578"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "fixed-data-code-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents inspect fixed technical reference bundles and optional starter projects through command-line and Python/bpy access.",
+        "Agents can construct, render, inspect and revise Blender projects using different object names, hierarchies and modeling representations.",
+        "Page 1 supplies project, code and dataset addresses; availability was not independently checked."
+      ],
+      "focus": "Evaluate specification-driven construction, animation and scene repair through executed Blender computation. Archival drawings and manuals supply recorded specifications; agents produce digital projects whose geometry, driven motion and preservation are checked computationally.",
+      "limits": "This is digital engineering work, with no new physical measurements. Each task receives one attempt in headless CPU Blender 5.1 with four CPU threads and a four-hour timeout. Model families use different harnesses. Semantic binding and form audits use one VLM and weaken under dense, uniformly anonymized names.",
+      "training": {
+        "reward": "No training experiment or training reward protocol is established. The evaluator performs zero-scoring part binding, 487 deterministic bpy checks and 18 VLM form audits. Build scores average target checks; Animate scores apply an 80% preservation gate; Revise scores multiply repair and preservation rates. Strict full pass requires every check to pass. Agent access to hidden evaluation checks during solving is not established.",
+        "reset": "Tasks begin with a supplied starter project or an empty scene, supporting reproducible initial inputs. An explicit reset API or arbitrary intermediate-state restoration protocol is not established.",
+        "branching": "Agents can edit and inspect their digital projects within an attempt. Explicit checkpoint branching, parallel candidate evaluation or a benchmark-managed branching API is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-a829ccd1dfe29cf2",
+      "resource_id": "paper-a829ccd1dfe29cf2",
+      "name": "BlenderWorks: Can Multimodal Agents Do Real Work in Blender?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.43824"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "fixed-data-code-execution",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents autonomously inspect and modify a base repository using coding-agent tools inside a frozen task container.",
+        "Agents receive the consolidated task statement; hidden tests, quality rubrics, gold patches and source sessions are withheld.",
+        "General internet access is disabled; only LLM API access is allowed.",
+        "CropChat, framework code and rollout traces have a planned release. CropEnterprise remains internal and will not be released."
+      ],
+      "focus": "Evaluate executable software-engineering tasks reconstructed from recorded developer–agent sessions and repository history. Source logs are recorded data; solving and functional verification execute new code in containers.",
+      "limits": "No physical execution or new physical measurements are involved. LLM judgments contribute to construction and quality assessment, and calibrated tests retain false acceptances and false rejections. TypeScript and Go dominate CropChat; enterprise evidence covers one private monorepo. Experience-driven learning, user simulation and reinforcement learning are proposed future uses.",
+      "training": {
+        "reward": "No agent-training experiment or implemented training reward protocol is established. Proposed RL rewards use functional correctness and engineering quality. Evaluation requires all hidden functional tests plus a three-judge quality gate covering Clarity, Design and Repository fit. Construction calibrates tests against gold patches, base states, requirement-breaking mutants and an independently reviewed solver patch.",
+        "reset": "Established for independent evaluations: every rollout starts from a fresh base repository snapshot in a fresh container, with three independent runs per task and configuration. The solve limit is 2,700 seconds. An agent-accessible reset within a rollout is not established.",
+        "branching": "Independent repeated runs are supported. Checkpoint cloning or branching from intermediate solver states is not established. Chronological experience and interactive user-simulator protocols are proposed rather than evaluated."
+      },
+      "evaluation_family": "other",
+      "id": "paper-d1d32082ac6a704f",
+      "resource_id": "paper-d1d32082ac6a704f",
+      "name": "Harvesting SWE Benchmarks from Wild Vibe Coding Sessions",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2611.02440"
+    },
+    {
+      "feedback": "scientific-simulator",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Page 45 states that benchmark environments and the evaluation harness are available at https://github.com/robovif/robovif.",
+        "Page 45 states that datasets are available at https://huggingface.co/robovif.",
+        "Page 45 identifies the project page as https://robovif.github.io.",
+        "Page 45 describes the BC-Aux implementation as a future open-source release; its availability is not established by the supplied text."
+      ],
+      "focus": "Visual instruction following across 22 simulated robotic manipulation families. Policies infer missions from demonstrations and execute actions with ongoing simulated observations. Tests separate held-out environments, held-out missions and unseen combinations. Counterfactual cases pair a shared environment with mutually exclusive missions.",
+      "limits": "The environment executes simulated manipulation with relaxed physics; no new physical measurements are reported. Instruction videos and training records come from scripted simulator oracles, rather than recorded physical robot experiments. Policies may use video, language and selected goal-image or schematic instructions. Agent interfaces include movement, grasp and release tools; direct and generated controllers also use images and public robot state. Reference labels and evaluator scores are excluded from frontier-controller execution inputs. A general online reward-feedback interface for arbitrary training algorithms is not established. Simulation execution here evaluates robot behavior, so evaluation_family is other.",
+      "training": {
+        "reward": "Pages 2–3 define the base environment without reward and each mission-specific decision problem with terminal binary reward 1 when the rollout satisfies its finite-trace temporal-logic formula. Family evaluators compute state predicates; evaluation reports success and partial progress, with discrete progress c/(nm + w) and continuous proximity scores on page 6. Reported learned policies train from recorded simulated demonstrations. BC-Aux uses action imitation and task-specific auxiliary supervision, detailed on page 45; its reported training is not reward-driven reinforcement learning. Scripted privileged-state oracles verify test-case solvability and sibling exclusivity on page 3.",
+        "reset": "Episodes start from a defined environment initial state on page 2, and page 3 evaluates sibling instructions in the same fixed environment. Page 48 explicitly describes generated policies receiving video arrays at reset. Arbitrary simulator-state restoration, mid-episode reset and a general training reset API are not established.",
+        "branching": "Page 3 explicitly supports separate counterfactual rollouts from a shared environment under different mutually exclusive mission instructions. Branching from arbitrary intermediate states, simulator snapshots or continuation trees is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-e03fdc4a3674cea8",
+      "resource_id": "paper-e03fdc4a3674cea8",
+      "name": "RoboVIF: Do Robots Follow What They Are Shown?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.35352"
     }
   ]
 }
