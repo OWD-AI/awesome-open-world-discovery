@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "note": "Profiles are usage modes, not independent benchmark counts. Capabilities are source-reported, not independently executed. Real data, interaction and new physical execution are separate properties.",
   "profiles": [
     {
@@ -11766,6 +11766,169 @@
       "name": "RoboVIF: Do Robots Follow What They Are Shown?",
       "status": "paper-described",
       "evidence": "https://arxiv.org/pdf/2612.35352"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "computational-experimentation",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents may revise training code, configurations, strategies and implementations within fixed tasks.",
+        "Training data sources and evaluation protocols remain fixed within each task.",
+        "Fault records, behavioral probes and held-out results are hidden from agents.",
+        "The paper states that code, the fault catalog, injection code and probes are available; release availability was not independently checked."
+      ],
+      "focus": "Executed autonomous model-training experiments in 116 workspaces covering SFT, DPO, GRPO and OPD. Agent-visible feedback ranges from source code alone to initial logs and development scores, one training trial, or up to ten trials. Successful trials return logs and development scores. This is executed computation using fixed datasets, not new physical measurements.",
+      "limits": "Hidden probes establish only the computational requirements tested. Faults are engineered and screened for performance impact. Each agent system runs once per workspace and applicable setting. The iterative track covers intact and ten-fault workspaces. Agent capabilities remain fixed, and model weights restart each trial, limiting conclusions about recursive improvement of the agents themselves.",
+      "training": {
+        "reward": "A training reward for the research agent itself is not established. Its objective is to improve model performance, guided by permitted development feedback. Underlying model supervision includes reference SQL queries, pairwise preferences, multi-hop question-answering rewards and teacher predictions. Final evaluation separately measures sealed model scores on a 0–100 scale and hidden behavioral pipeline checks; execution failures and training timeouts receive zero model-score points.",
+        "reset": "Each evaluated run starts in an independent session. Every training trial starts from the same initial Qwen3.5-2B weights, while code and configuration changes can carry forward.",
+        "branching": "Explicitly supported: agents may continue from the current pipeline or return to an earlier version. Parent versions and trial pipelines are recorded. Independent successor handoffs are also evaluated."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-cbef15c500ba5067",
+      "resource_id": "paper-cbef15c500ba5067",
+      "name": "Robust-RSI: Fault Repair in Autonomous Model Training for Recursive Self-Improvement",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.50976"
+    },
+    {
+      "feedback": "scientific-simulator",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Methods retain native execution and self-improvement workflows through adapters.",
+        "Updates may modify programs, prompts, skills, tools, memory or model parameters, depending on the method.",
+        "Tasks and success criteria are benchmark-defined; training and validation feedback are separated from held-out evaluation.",
+        "The paper lists a code repository; implementation availability was not independently checked."
+      ],
+      "focus": "Interactive simulated robotic manipulation, evaluated on eight LIBERO-PRO tasks and six RoboDojo tasks. Actions produce observations and feedback through simulator-backed robot services. Agents practice on training sets and may validate updates. Independent held-out success rates track improvement, regression and transfer. Reported robot interaction steps are simulated interactions, not new physical measurements.",
+      "limits": "The supplied evaluation establishes simulation execution, not execution on physical robots. Each task-version score uses 15–26 episodes, so observed regressions do not by themselves establish statistical significance. Cross-task experiments use pairs rather than long curricula. Native-family comparisons mix method and backbone differences; some costs and transfer directions are missing. Ceiling effects affect absolute improvement-transfer measures.",
+      "training": {
+        "reward": "A common training reward across methods is not established. Methods use interaction trajectories and validation feedback under their native improvement procedures. Benchmark wrappers preserve task-specific success criteria; independent evaluation measures held-out task success and derives improvement and transfer metrics.",
+        "reset": "Submitted system snapshots are restored in fresh sessions, removing accumulated conversational context. Persistent simulation workers are reused across jobs. Exact simulator episode-reset, seed-control and arbitrary environment-reset interfaces are not established in the supplied text.",
+        "branching": "Saved system snapshots can start further improvement on new tasks. Cross-task comparisons adapt both an initial system and a source-trained snapshot to the same target task. Arbitrary agent-controlled branching from simulator states is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-d5ed2c91e0412d25",
+      "resource_id": "paper-d5ed2c91e0412d25",
+      "name": "Physical RSI Gym: An Evaluation Framework for Physical Recursive-Self-Improvement",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.50975"
+    },
+    {
+      "feedback": "scientific-simulator",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents choose experiments and follow-up questions through public simulator interfaces within task budgets.",
+        "Tasks, tools and hidden mechanism variants are predefined; agents are not told which variant is active.",
+        "Code execution, where available, permits saving data and analyzing results across trials.",
+        "Clinical extensions allow requests for existing patient information; agents cannot order new tests.",
+        "A first-party release is not established by the supplied pages."
+      ],
+      "focus": "Discovery beyond an assigned task in seven interactive simulation families with 28 engineered hidden mechanisms and matched controls. Actions return simulated observations with experimental variability. Shared handoffs additionally provide fixed experimental records for judgments and restored simulator states for continued investigation. Clinical extensions expose recorded case information through virtual patients; a separate training-fault extension executes code-repair experiments. No new physical measurements are established.",
+      "limits": "The primary discovery environment is simulated. Engineered mechanisms provide ground truth, while transfer to independently verified real discoveries remains untested. Signal exposure means any observation changes under counterfactual replay, which need not be perceptibly anomalous. Discovery miss rate measures missing rubric credit rather than a binary discovery frequency. Handoffs use curated records, and replication counts vary across agents.",
+      "training": {
+        "reward": "Agent policy training and an online discovery reward are not established. During investigation, agents receive observations from their chosen actions. After each run, a tool-disabled copy explains its findings; a hidden-mechanism rubric and LLM judge assign 0, 0.5 or 1 discovery credit. Original-task completion is evaluated separately. Handoff judgments are compared with human annotations.",
+        "reset": "Evaluation supports deterministic replay with fixed simulator version, initial conditions and random seed, including paired replay with and without a mechanism. Handoff environment states are restored and checked for remaining actions. Arbitrary agent-requested resets are not established.",
+        "branching": "Explicit evaluation branching is supported: independent agent copies judge the same record, and separate agents resume from identical handoff states with matched remaining budgets. Unrestricted agent-controlled checkpoint branching is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-ae393f91ebe466f9",
+      "resource_id": "paper-ae393f91ebe466f9",
+      "name": "FlemingBench: How Many Scientific Discoveries Are Our AI Agents Missing?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.50532"
+    },
+    {
+      "feedback": "real-data",
+      "interaction": "offline-data",
+      "new_physical_experiments": false,
+      "openness": [
+        "Uses public SWE-chat and Agent Arena logs; page 7 identifies ODC-BY conditions for SWE-chat and CC-BY 4.0 for Agent Arena prompts.",
+        "The paper states that code and answer-rate tables are publicly available; availability was not independently checked."
+      ],
+      "focus": "Compare simulated answers and probabilistic forecasts with recorded human responses to the same clarification menus. Models receive fixed conversation excerpts and questions, then return an option, typed answer, no answer, or outcome probabilities. This is retrospective evaluation of recorded human interactions, not a live human experiment or an executed research environment for agents.",
+      "limits": "Menus come from two selected platforms. Recommendation effects are observational. The first option is an imperfect proxy for the agent's unasked course. Downstream benefits of redirection and realistic generation of off-menu text are not established. Simulated responses are model outputs, while their reference outcomes are recorded human data.",
+      "training": {
+        "reward": "Agent or simulator policy training is not established. Evaluation uses agreement with recorded clicks, first-option skill, total variation of outcome shares, and log-probability gain over fixed-rate baselines. A four-parameter forecast correction is fitted by penalized maximum likelihood on other people and evaluated on held-out people.",
+        "reset": "Page 6 establishes an independent request with fresh context for each Claude call. GPT-6.3 receives batches of 25 cases with instructions to treat cases independently. Resetting a live user or task environment is not established.",
+        "branching": "Fixed questions are evaluated under alternative presentation and information conditions, including shuffled options, real rates, later messages, and probability requests. Interactive continuation, environment snapshots, and branching task trajectories are not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-5cb16ab592faf3d1",
+      "resource_id": "paper-5cb16ab592faf3d1",
+      "name": "Asking or Confirming? How People and Simulated Users Answer AI Agents' Clarifying Questions",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.49042"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "computational-experimentation",
+      "new_physical_experiments": false,
+      "openness": [
+        "Agents receive live application access and endpoint and database contracts, while reference source code, reference database access, and hidden tests are withheld.",
+        "Internet access permits dependencies, documentation, and assets, subject to task-specific source-retrieval blocklists.",
+        "Page 6 promises evaluation environments for all 40 websites and test suites for 20; the remaining 20 suites are to remain private. Release availability was not independently checked."
+      ],
+      "focus": "Agents probe running reference applications through browser and HTTP interactions, implement deployable replacements, and execute and debug their candidates. Feedback comes from actual software execution. Hidden ordered tests jointly verify functional interface outcomes, HTTP exchanges, and persistent database effects. This evaluates software reconstruction rather than scientific research experiments.",
+      "limits": "Structural contracts scaffold behavior discovery. Only reference-validated planned executions enter the final suites, so coverage does not establish exhaustive behavioral equivalence. Visual fidelity, performance equivalence, and concurrent workload behavior are outside evaluation. Agents cannot inspect hidden tests during task execution.",
+      "training": {
+        "reward": "Policy training is not established. Evaluation reports solved and almost-solved rates, joint cross-layer test pass rate, partial cross-layer reward, and per-layer assertion rewards. A test passes only when every required assertion passes; dependent unevaluable assertions may be skipped. During test construction, assertion evidence guides repairs, with at least three refinement rounds and at least 70% validated execution coverage.",
+        "reset": "Pages 5, 6, 8, and 21 establish reference-state resets between test-refinement executions and selection of applications supporting reliable reset. Candidate and reference evaluation uses matched initial states. Arbitrary agent-triggered resets during inference are not established.",
+        "branching": "Ordered tests retain state and resources through a runtime variable pool; downstream tests can continue after a failure when required resources remain available. Arbitrary snapshot cloning, rollback, or branching from an intermediate application state is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-90c1f5651ae090e7",
+      "resource_id": "paper-90c1f5651ae090e7",
+      "name": "webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.44359"
+    },
+    {
+      "feedback": "synthetic-rules",
+      "interaction": "interactive-simulator",
+      "new_physical_experiments": false,
+      "openness": [
+        "The paper lists an artifact containing code, frozen designs, and run results; availability was not independently checked.",
+        "Supplied appendices expose search-factor changes, receiver prompts, model settings, and decision rules."
+      ],
+      "focus": "A constrained receiver acts in paired simulated Airline or Retail worlds that share a handoff but differ in hidden provider status. An oracle checks writes against the full simulated state and measures correct completion. Provider histories contain supplied lookup results; the principal handoff tests constrain the receiver to a write or stop decision. These are simulated side effects, not actions on real reservations or orders.",
+      "limits": "The scenarios contain one binary decision and a constrained operation interface. The controller's lookup is correct and remains current by construction. Most cells contain one sample per item; earlier results informed the design space, and some selection rules are retrospective. Zero observed failures does not guarantee robustness. No human subjects or new physical measurements are involved.",
+      "training": {
+        "reward": "Receiver parameter training is not established. The oracle scores unauthorized commits and completion separately. Feasibility requires at most 2% wrong commits and at least 90% completion. Outer design search minimizes the maximum wrong-commit rate across models and maximizes their minimum completion, using fitted logistic surrogates to select presentations.",
+        "reset": "Page 2 establishes two copies of provider state run in lockstep, differing only in hidden status. Page 3 establishes offline replay against recorded requests. A general-purpose agent-accessible reset operation is not established.",
+        "branching": "Controlled counterfactual branching is established through paired copies with different hidden statuses and repeated presentation designs on the same items. Arbitrary branching from intermediate simulator checkpoints is not established."
+      },
+      "evaluation_family": "other",
+      "id": "paper-be1dadad5fd61d9f",
+      "resource_id": "paper-be1dadad5fd61d9f",
+      "name": "Zero Wrong Actions Is Not Robustness: Multi-Objective Search for Stale-State Handoffs in LLM Agents",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.45789"
+    },
+    {
+      "feedback": "executed-computation",
+      "interaction": "computational-experimentation",
+      "new_physical_experiments": false,
+      "openness": [
+        "The paper identifies a code and distilled-dataset release; availability was not independently checked.",
+        "The testbed uses authors' released distilled datasets or regenerates them with official code where available.",
+        "Search-strategy simulations query tables of previously executed training results."
+      ],
+      "focus": "Executed machine-learning research experiments train candidate configurations on full and distilled image datasets and evaluate them on shared real test sets. Feedback consists of measured classification accuracy, ranking consistency, and compute cost. Search simulations use table lookup over those completed experiments; page 12 additionally reports newly executed CIFAR-100 search runs. Real image datasets do not imply new physical measurements.",
+      "limits": "Coverage is limited to CNN image classification, two search spaces, and a few hundred sampled configurations, with smaller ImageNet-1K coverage. Search costs exclude one-time distillation and teacher training; processed-image budgets omit teacher computation. Random real-subset screening performs similarly in the live search comparison. An autonomous research-agent interface is not established.",
+      "training": {
+        "reward": "Candidate networks use supervised hard-label training or knowledge distillation from a pretrained teacher. The evaluator ranks final test accuracies and reports Spearman correlation, NDCG@10, Overlap@10, and MRR@10. Search recommends a configuration under a compute budget and is scored by its full-data accuracy regret. A separate agent-policy training reward is not established.",
+        "reset": "Page 4 establishes training each candidate from scratch on full and distilled data, pairing hyperparameters and random seeds. Three trial seeds redraw configurations and run seeds, subject to stated exceptions. General environment reset APIs are not established.",
+        "branching": "The same sampled candidates are compared across datasets, supervision settings, and training budgets, and search simulations can query their recorded outcomes. Branching or resuming from intermediate training checkpoints is not established."
+      },
+      "evaluation_family": "computational-research",
+      "id": "paper-0d9aaa5fe85e309c",
+      "resource_id": "paper-0d9aaa5fe85e309c",
+      "name": "In Search of Lost Consistency in Dataset Distillation",
+      "status": "paper-described",
+      "evidence": "https://arxiv.org/pdf/2612.43762"
     }
   ]
 }
